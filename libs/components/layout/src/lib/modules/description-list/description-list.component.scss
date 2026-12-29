@@ -1,0 +1,167 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-description-list') {
+  --sky-override-description-list-term-color: #{$sky-text-color-deemphasized};
+  --sky-override-description-list-term-font-size: #{$sky-text-size-150};
+  --sky-override-description-list-term-font-weight: 400;
+  --sky-override-description-list-term-font-line-height: normal;
+  --sky-override-description-list-term-bottom-margin: #{$sky-space-xxs};
+  --sky-override-description-list-pair-bottom-margin: #{$sky-space-lg};
+  --sky-override-description-list-horizontal-pair-padding-right: 60px;
+  --sky-override-description-list-long-bottom-margin: #{$sky-margin-stacked-default};
+  --sky-override-description-list-long-term-font-weight: 600;
+  --sky-override-description-list-long-term-font-size: #{$sky-text-size-200};
+  --sky-override-description-list-long-term-font-color: #{$sky-text-color-default};
+  --sky-override-description-list-long-term-right-margin: #{$sky-space-xl};
+  --sky-override-description-list-long-term-bottom-margin-xs: 3px;
+  --sky-override-description-list-long-pair-bottom-margin: 10px;
+}
+
+:host {
+  display: block;
+}
+
+.sky-description-list {
+  margin: 0;
+  padding: 0;
+
+  dt {
+    color: var(
+      --sky-override-description-list-term-color,
+      var(--sky-color-text-deemphasized)
+    );
+    font-size: var(
+      --sky-override-description-list-term-font-size,
+      var(--sky-font-size-body-s)
+    );
+    font-weight: var(
+      --sky-override-description-list-term-font-weight,
+      var(--sky-font-style-body-s)
+    );
+    line-height: var(
+      --sky-override-description-list-term-font-line-height,
+      var(--sky-font-line_height-body-s)
+    );
+    margin: 0 0
+      var(
+        --sky-override-description-list-term-bottom-margin,
+        var(--sky-space-gap-label-xs)
+      );
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0;
+    padding: 0;
+  }
+
+  // Vertical mode
+  &.sky-description-list-vertical-mode {
+    .sky-description-list-content {
+      width: auto;
+
+      &:not(:last-child) {
+        margin: 0 0
+          var(
+            --sky-override-description-list-pair-bottom-margin,
+            var(--sky-space-stacked-m)
+          );
+      }
+    }
+  }
+
+  // Horizontal mode
+  &.sky-description-list-horizontal-mode {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(
+      --sky-override-description-list-pair-bottom-margin,
+      var(--sky-space-stacked-m)
+    );
+
+    .sky-description-list-content {
+      padding: 0
+        var(
+          --sky-override-description-list-horizontal-pair-padding-right,
+          var(--sky-space-inline-xxl)
+        )
+        0 0;
+      min-width: 100px;
+      width: auto;
+    }
+
+    // Create 50% grid columns when parent hits sm breakpoint.
+    &.sky-responsive-container-xs,
+    &.sky-responsive-container-sm {
+      .sky-description-list-content {
+        width: 50%;
+      }
+    }
+  }
+
+  // Term description mode
+  &.sky-description-list-long-description-mode {
+    .sky-description-list-content {
+      display: flex;
+
+      &:not(:last-child) {
+        margin: 0 0
+          var(
+            --sky-override-description-list-long-bottom-margin,
+            var(--sky-space-stacked-s)
+          );
+      }
+
+      dt {
+        color: var(
+          --sky-override-description-list-long-term-font-color,
+          inherit
+        );
+        font-size: var(
+          --sky-override-description-list-long-term-font-size,
+          inherit
+        );
+        font-weight: var(
+          --sky-override-description-list-long-term-font-weight,
+          var(--sky-font-style-emphasized)
+        );
+        margin: 0
+          var(
+            --sky-override-description-list-long-term-right-margin,
+            var(--sky-space-inline-l)
+          )
+          0 0;
+        width: 25%;
+        overflow-wrap: break-word;
+      }
+
+      dd {
+        flex: 1;
+      }
+    }
+
+    &.sky-responsive-container-xs {
+      .sky-description-list-content {
+        flex-direction: column;
+
+        dt {
+          margin: 0 0
+            var(
+              --sky-override-description-list-long-term-bottom-margin-xs,
+              var(--sky-space-stacked-xs)
+            );
+          width: 100%;
+        }
+
+        dd {
+          margin: 0 0
+            var(
+              --sky-override-description-list-long-pair-bottom-margin,
+              var(--sky-space-stacked-l)
+            );
+        }
+      }
+    }
+  }
+}

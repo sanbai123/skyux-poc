@@ -1,0 +1,102 @@
+import { JsonPipe } from '@angular/common';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { SkyIdModule } from '@skyux/core';
+import { SkyButton, SkyInputBoxModule } from '@skyux/forms';
+import { SkyWaitService } from '@skyux/indicators';
+import {
+  SkyAutocompleteSearchAsyncArgs,
+  SkyLookupAddClickEventArgs,
+  SkyLookupModule,
+  SkyLookupShowMoreConfig,
+} from '@skyux/lookup';
+import { SkyModalService } from '@skyux/modals';
+
+import { map } from 'rxjs/operators';
+
+import { AddItemModalComponent } from './add-item-modal.component';
+import { DemoService } from './example.service';
+import { Person } from './person';
+
+/**
+ * @title Lookup with add item button
+ */
+@Component({
+  selector: 'app-lookup-add-item-example',
+  templateUrl: './example.component.html',
+  imports: [
+    JsonPipe,
+    ReactiveFormsModule,
+    SkyButton,
+    SkyIdModule,
+    SkyInputBoxModule,
+    SkyLookupModule,
+  ],
+})
+export class LookupAddItemExampleComponent {
+  protected readonly favoritesForm = new FormGroup({
+    favoriteNames: new FormControl<Person[]>([{ id: '16', name: 'Shirley' }]),
+  });
+
+  protected readonly showMoreConfig: SkyLookupShowMoreConfig = {
+    nativePickerConfig: {
+      selectionDescriptor: 'names',
+    },
+  };
+
+  readonly #destroyRef = inject(DestroyRef);
+  readonly #svc = inject(DemoService);
+  readonly #modalSvc = inject(SkyModalService);
+  readonly #waitSvc = inject(SkyWaitService);
+
+  constructor() {
+    // If you need to execute some logic after the lookup values change,
+    // subscribe to Angular's built-in value changes observable.
+    this.favoritesForm.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe((changes) => {
+        console.log('Lookup value changes:', changes);
+      });
+  }
+
+  protected onSubmit(): void {
+    alert('Form submitted with: ' + JSON.stringify(this.favoritesForm.value));
+  }
+
+  protected searchAsync(args: SkyAutocompleteSearchAsyncArgs): void {
+    // In a real-world application the search service might return an Observable
+    // created by calling HttpClient.get(). Assigning that Observable to the result
+    // allows the lookup component to cancel the web request if it does not complete
+    // before the user searches again.
+    args.result = this.#svc.search(args.searchText).pipe(
+      map((result) => ({
+        hasMore: result.hasMore,
+        items: result.people,
+        totalCount: result.totalCount,
+      })),
+    );
+  }
+
+  protected addClick(args: SkyLookupAddClickEventArgs): void {
+    const modal = this.#modalSvc.open(AddItemModalComponent);
+
+    modal.closed
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe((close) => {
+        if (close.reason === 'save') {
+          const person = close.data as Person;
+
+          this.#waitSvc
+            .blockingWrap(this.#svc.addPerson(person))
+            .pipe(takeUntilDestroyed(this.#destroyRef))
+            .subscribe((data) => {
+              args.itemAdded({
+                item: person,
+                data,
+              });
+            });
+        }
+      });
+  }
+}

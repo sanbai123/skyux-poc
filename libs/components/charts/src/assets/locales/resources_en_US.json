@@ -1,0 +1,102 @@
+{
+  "skyux_charts.chart.bar.accessible_summary": {
+    "_description": "The accessible summary announced for a bar chart figure, describing its shape and noting that a data table alternative is available",
+    "message": "Bar chart. Number of series: {0}. Number of categories: {1}. A data table is available from the chart's context menu.",
+    "_0": "The number of series",
+    "_1": "The number of categories"
+  },
+  "skyux_charts.chart.bar.series_summary_plural": {
+    "_description": "The accessible description of one series in a bar chart with multiple series, when the series has zero or several values",
+    "message": "{0}, bar series {1} of {2} with {3} bars.",
+    "_0": "The series label",
+    "_1": "The series number",
+    "_2": "The number of series",
+    "_3": "The number of values in the series"
+  },
+  "skyux_charts.chart.bar.series_summary_singular": {
+    "_description": "The accessible description of one series in a bar chart with multiple series, when the series has one value",
+    "message": "{0}, bar series {1} of {2} with {3} bar.",
+    "_0": "The series label",
+    "_1": "The series number",
+    "_2": "The number of series",
+    "_3": "The number of values in the series"
+  },
+  "skyux_charts.chart.controls.context_menu.accessible_name": {
+    "_description": "The accessible name for the chart component's controls dropdown menu",
+    "message": "Context menu for {0}",
+    "_0": "The chart heading text"
+  },
+  "skyux_charts.chart.controls.context_menu.view_data_table": {
+    "_description": "The label for the 'View data table' chart menu item",
+    "message": "View data table"
+  },
+  "skyux_charts.chart.donut.accessible_summary": {
+    "_description": "The accessible summary announced for a donut chart figure, describing its shape and noting that a data table alternative is available",
+    "message": "Donut chart. Number of slices: {0}. Number of slices shown: {1}. A data table is available from the chart's context menu.",
+    "_0": "The number of slices",
+    "_1": "The number of slices drawn on the chart, excluding slices hidden from the legend and slices without a positive value"
+  },
+  "skyux_charts.chart.legend.accessible_name": {
+    "_description": "The accessible name for the chart's legend, which lists each series as a button that shows or hides it",
+    "message": "Legend for {0}",
+    "_0": "The chart heading text"
+  },
+  "skyux_charts.chart.line.accessible_summary": {
+    "_description": "The accessible summary announced for a line chart figure, describing its shape and noting that a data table alternative is available",
+    "message": "Line chart. Number of series: {0}. Number of categories: {1}. A data table is available from the chart's context menu.",
+    "_0": "The number of series",
+    "_1": "The number of categories"
+  },
+  "skyux_charts.chart.line.emphasized_series_summary_plural": {
+    "_description": "The accessible description of one emphasized (highlighted) series in a line chart with multiple series, when the series has zero or several values",
+    "message": "{0}, line {1} of {2}, highlighted, with {3} data points.",
+    "_0": "The series label",
+    "_1": "The series number",
+    "_2": "The number of series",
+    "_3": "The number of values in the series"
+  },
+  "skyux_charts.chart.line.emphasized_series_summary_singular": {
+    "_description": "The accessible description of one emphasized (highlighted) series in a line chart with multiple series, when the series has one value",
+    "message": "{0}, line {1} of {2}, highlighted, with {3} data point.",
+    "_0": "The series label",
+    "_1": "The series number",
+    "_2": "The number of series",
+    "_3": "The number of values in the series"
+  },
+  "skyux_charts.chart.line.series_summary_plural": {
+    "_description": "The accessible description of one series in a line chart with multiple series, when the series has zero or several values",
+    "message": "{0}, line {1} of {2} with {3} data points.",
+    "_0": "The series label",
+    "_1": "The series number",
+    "_2": "The number of series",
+    "_3": "The number of values in the series"
+  },
+  "skyux_charts.chart.line.series_summary_singular": {
+    "_description": "The accessible description of one series in a line chart with multiple series, when the series has one value",
+    "message": "{0}, line {1} of {2} with {3} data point.",
+    "_0": "The series label",
+    "_1": "The series number",
+    "_2": "The number of series",
+    "_3": "The number of values in the series"
+  },
+  "skyux_charts.chart.pie.accessible_summary": {
+    "_description": "The accessible summary announced for a pie chart figure, describing its shape and noting that a data table alternative is available",
+    "message": "Pie chart. Number of slices: {0}. Number of slices shown: {1}. A data table is available from the chart's context menu.",
+    "_0": "The number of slices",
+    "_1": "The number of slices drawn on the chart, excluding slices hidden from the legend and slices without a positive value"
+  },
+  "skyux_charts.data_table_modal.close_button": {
+    "_description": "The label for the close button",
+    "message": "Close"
+  },
+  "skyux_charts.data_table_modal.emphasized_series_label": {
+    "_description": "The column header that screen readers read for an emphasized (highlighted) series in a chart's data table",
+    "message": "{0}, highlighted",
+    "_0": "The series label"
+  },
+  "skyux_charts.data_table_modal.table_region_label": {
+    "_description": "The accessible name for the scrollable region containing the chart's data table",
+    "message": "Data table for {0}",
+    "_0": "The chart heading text"
+  }
+}

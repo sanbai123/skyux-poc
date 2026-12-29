@@ -1,0 +1,15 @@
+<h3>Body Bottom</h3>
+
+<div class="dock-form-group sky-form-group">
+  <input
+    class="sky-form-control sky-theme-margin-right-s"
+    placeholder="Stack order"
+    type="number"
+    [(ngModel)]="stackOrder"
+  />
+  <sky-button
+    buttonStyle="primary"
+    labelText="Add item"
+    (buttonClick)="onAddItemClick()"
+  />
+</div>

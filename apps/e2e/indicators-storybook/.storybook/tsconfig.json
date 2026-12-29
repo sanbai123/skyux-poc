@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true
+  },
+  "exclude": ["../**/*.spec.ts", "jest.config.ts"],
+  "include": ["../src/**/*", "*.js", "./*"]
+}

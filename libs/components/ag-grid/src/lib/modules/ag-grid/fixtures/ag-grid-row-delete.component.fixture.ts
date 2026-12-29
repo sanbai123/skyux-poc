@@ -1,0 +1,201 @@
+import {
+  Component,
+  ViewEncapsulation,
+  computed,
+  inject,
+  input,
+  model,
+} from '@angular/core';
+
+import { AgGridAngular } from 'ag-grid-angular';
+import {
+  AllCommunityModule,
+  GridApi,
+  GridOptions,
+  GridReadyEvent,
+  ModuleRegistry,
+} from 'ag-grid-community';
+import { firstValueFrom } from 'rxjs';
+
+import { fromGridEvent } from '../ag-grid-event-utils';
+import { SkyAgGridRowDeleteDirective } from '../ag-grid-row-delete.directive';
+import { SkyAgGridWrapperComponent } from '../ag-grid-wrapper.component';
+import { SkyAgGridService } from '../ag-grid.service';
+import { SkyAgGridRowDeleteCancelArgs } from '../types/ag-grid-row-delete-cancel-args';
+import { SkyAgGridRowDeleteConfirmArgs } from '../types/ag-grid-row-delete-confirm-args';
+import { SkyCellType } from '../types/cell-type';
+
+import {
+  SKY_AG_GRID_DATA,
+  SKY_AG_GRID_LONG_DATA,
+} from './ag-grid-data.fixture';
+import { AG_GRID_FIXTURE_TEST_OPTIONS } from './ag-grid-fixture-test-options';
+
+ModuleRegistry.registerModules([AllCommunityModule]);
+
+@Component({
+  selector: 'sky-ag-grid-row-delete-component-fixture',
+  templateUrl: './ag-grid-row-delete.component.fixture.html',
+  encapsulation: ViewEncapsulation.None,
+  imports: [
+    SkyAgGridWrapperComponent,
+    SkyAgGridRowDeleteDirective,
+    AgGridAngular,
+  ],
+})
+export class SkyAgGridRowDeleteFixtureComponent {
+  public readonly allColumnWidth = input(0);
+  public readonly hideFirstColumn = input(false);
+  public readonly domLayout = input<GridOptions['domLayout'] | undefined>(
+    undefined,
+  );
+
+  readonly #agGridService = inject(SkyAgGridService);
+
+  public readonly columnDefs = computed(() => {
+    const width = this.allColumnWidth();
+    const hide = this.hideFirstColumn();
+    return [
+      {
+        field: 'selected',
+        headerName: '',
+        maxWidth: 50,
+        sortable: false,
+        type: SkyCellType.RowSelector,
+        width,
+        hide,
+      },
+      {
+        field: 'name',
+        headerName: 'First Name',
+        width,
+        filter: 'agTextColumnFilter',
+      },
+      {
+        field: 'nickname',
+        headerName: 'Nickname',
+        editable: true,
+        type: SkyCellType.Text,
+        width,
+      },
+      {
+        field: 'value',
+        headerName: 'Current Value',
+        editable: true,
+        type: SkyCellType.Number,
+        width,
+      },
+      {
+        field: 'target',
+        headerName: 'Goal',
+        type: SkyCellType.Number,
+        width,
+      },
+      {
+        field: 'date',
+        headerName: 'Completed Date',
+        editable: true,
+        type: SkyCellType.Date,
+        width,
+      },
+    ];
+  });
+
+  public gridApi: GridApi | undefined;
+  public gridData = SKY_AG_GRID_DATA;
+
+  public readonly gridOptions = computed(() =>
+    this.#agGridService.getEditableGridOptions({
+      gridOptions: {
+        ...AG_GRID_FIXTURE_TEST_OPTIONS,
+        columnDefs: this.columnDefs(),
+        domLayout: this.domLayout(),
+        onGridReady: (gridReadyEvent) => this.onGridReady(gridReadyEvent),
+      },
+    }),
+  );
+
+  public rowDeleteIds = model<string[] | undefined>(undefined);
+
+  public addDataPoint(): void {
+    this.gridApi?.applyTransaction({
+      add: [
+        {
+          id: '4',
+          name: 'John',
+          target: 11,
+          selected: false,
+        },
+      ],
+    });
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  public cancelRowDelete(args: SkyAgGridRowDeleteCancelArgs): void {
+    return;
+  }
+
+  public changeToLongData(): void {
+    this.gridData = SKY_AG_GRID_LONG_DATA;
+    this.gridApi?.setGridOption('rowData', this.gridData);
+  }
+
+  public async filterName(filter: string): Promise<void> {
+    const filterChangedPromise = firstValueFrom(
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+      fromGridEvent(this.gridApi!, 'filterChanged'),
+    );
+    this.gridApi?.setFilterModel({
+      name: {
+        filterType: 'text',
+        type: 'startsWith',
+        filter,
+      },
+    });
+    await filterChangedPromise.then(() => undefined);
+  }
+
+  public async clearFilter(): Promise<void> {
+    const filterChangedPromise = firstValueFrom(
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+      fromGridEvent(this.gridApi!, 'filterChanged'),
+    );
+    this.gridApi?.destroyFilter('name');
+    await filterChangedPromise.then(() => undefined);
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  public finishRowDelete(args: SkyAgGridRowDeleteConfirmArgs): void {
+    return;
+  }
+
+  public onGridReady(gridReadyEvent: GridReadyEvent): void {
+    this.gridApi = gridReadyEvent.api;
+  }
+
+  public async removeFirstItem(): Promise<void> {
+    const dataChangedPromise = firstValueFrom(
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+      fromGridEvent(this.gridApi!, 'rowDataUpdated'),
+    );
+    this.gridData = this.gridData.slice(1);
+    this.gridApi?.setGridOption('rowData', this.gridData);
+    await dataChangedPromise.then(() => undefined);
+  }
+
+  public async sortName(): Promise<void> {
+    const sortChangedPromise = firstValueFrom(
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+      fromGridEvent(this.gridApi!, 'sortChanged'),
+    );
+    this.gridApi?.applyColumnState({
+      state: [
+        {
+          colId: 'name',
+          sort: 'desc',
+        },
+      ],
+    });
+    await sortChangedPromise.then(() => undefined);
+  }
+}

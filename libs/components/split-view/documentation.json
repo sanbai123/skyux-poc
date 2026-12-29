@@ -1,0 +1,39 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "split-view": {
+      "summary": "The split view component displays a list alongside a workspace where users can view details and take actions.",
+      "development": {
+        "docsIds": [
+          "SkySplitViewModule",
+          "SkySplitViewComponent",
+          "SkySplitViewDrawerComponent",
+          "SkySplitViewWorkspaceComponent",
+          "SkySplitViewWorkspaceContentComponent",
+          "SkySplitViewWorkspaceFooterComponent",
+          "SkySplitViewDockType",
+          "SkySplitViewMessage",
+          "SkySplitViewMessageType"
+        ],
+        "primaryDocsId": "SkySplitViewModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkySplitViewHarness",
+          "SkySplitViewHarnessFilters",
+          "SkySplitViewDrawerHarness",
+          "SkySplitViewWorkspaceHarness",
+          "SkySplitViewWorkspaceContentHarness",
+          "SkySplitViewWorkspaceFooterHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "SplitViewBasicExampleComponent",
+          "SplitViewPageBoundExampleComponent",
+          "PagesPageDataManagerSplitViewFitLayoutExampleComponent"
+        ]
+      }
+    }
+  }
+}

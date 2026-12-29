@@ -1,0 +1,70 @@
+<div
+  class="sky-summary-action-bar"
+  [ngClass]="{
+    'sky-summary-action-bar-summary-collapsible': isCollapsible(),
+    'sky-summary-action-bar-modal': type() === 1 || type() === 2,
+    'sky-summary-action-bar-split-view': type() === 4
+  }"
+>
+  <div class="sky-summary-action-bar-actions">
+    <div aria-live="polite">
+      @if (formErrors) {
+        @if (formErrors.length > 0) {
+          <div
+            class="sky-summary-action-bar-errors sky-margin-stacked-lg sky-errors-overflow"
+          >
+            @for (formError of formErrors; track formError.message) {
+              <div class="sky-summary-action-bar-form-error-stacked">
+                <sky-status-indicator
+                  descriptionType="error"
+                  indicatorType="danger"
+                >
+                  {{ formError.message }}
+                </sky-status-indicator>
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
+    <ng-content select="sky-summary-action-bar-actions" />
+  </div>
+  @if (summaryContentExists()) {
+    <div class="sky-summary-action-bar-summary" [id]="summaryId">
+      <sky-animation-slide
+        [opened]="slideDirection() === 'down'"
+        (transitionEnd)="summaryTransitionEnd()"
+      >
+        <div class="sky-summary-action-bar-summary-body">
+          <div
+            aria-live="polite"
+            aria-atomic="true"
+            class="sky-summary-action-bar-summary-items"
+          >
+            <ng-content select="sky-summary-action-bar-summary" />
+          </div>
+          @if (isCollapsible() && !isSummaryCollapsed()) {
+            <div class="sky-summary-action-bar-details-collapse">
+              <ng-container *ngTemplateOutlet="chevron" />
+            </div>
+          }
+        </div>
+      </sky-animation-slide>
+    </div>
+    @if (isCollapsible() && isSummaryCollapsed()) {
+      <div class="sky-summary-action-bar-details-expand">
+        <ng-container *ngTemplateOutlet="chevron" />
+      </div>
+    }
+  }
+</div>
+
+<ng-template #chevron>
+  <sky-chevron
+    #chevronEl
+    [attr.aria-controls]="summaryId"
+    [ariaLabel]="'skyux_summary_action_bar_expand' | skyLibResources"
+    [direction]="isSummaryCollapsed() ? 'up' : 'down'"
+    (directionChange)="onDirectionChange($event)"
+  />
+</ng-template>

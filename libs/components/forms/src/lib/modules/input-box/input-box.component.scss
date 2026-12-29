@@ -1,0 +1,831 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-input-box') {
+  --sky-override-button-width: 33px;
+  --sky-override-input-box-error-margin-top: 5px;
+  --sky-override-input-box-form-errors-margin-left: 0;
+  --sky-override-input-box-hint-margin-left: 0;
+  --sky-override-input-box-hint-margin-top: var(--sky-margin-stacked-xs);
+  --sky-override-input-box-select-border-radius: 0;
+  --sky-override-input-box-select-background: #fff
+    url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDEwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCI+Cgk8c3R5bGU+CgkJdHNwYW4geyB3aGl0ZS1zcGFjZTpwcmUgfQoJCS5zaHAwIHsgZmlsbDogIzQ0NDQ0NCB9IAoJPC9zdHlsZT4KCTxwYXRoIGlkPSJMYXllciIgY2xhc3M9InNocDAiIGQ9Ik0xLjQxIDQuNjdMMi40OCAzLjE4TDMuNTQgNC42N0wxLjQxIDQuNjdMMS40MSA0LjY3WiIgLz4KCTxwYXRoIGlkPSJMYXllciIgY2xhc3M9InNocDAiIGQ9Ik0zLjU0IDUuMzNMMi40OCA2LjgyTDEuNDEgNS4zM0wzLjU0IDUuMzNMMy41NCA1LjMzWiIgLz4KPC9zdmc+)
+    no-repeat right / 15px 30px;
+  --sky-override-input-box-select-background-disabled: var(
+      --sky-background-color-disabled
+    )
+    url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDEwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCI+Cgk8c3R5bGU+CgkJdHNwYW4geyB3aGl0ZS1zcGFjZTpwcmUgfQoJCS5zaHAwIHsgZmlsbDogIzQ0NDQ0NCB9IAoJPC9zdHlsZT4KCTxwYXRoIGlkPSJMYXllciIgY2xhc3M9InNocDAiIGQ9Ik0xLjQxIDQuNjdMMi40OCAzLjE4TDMuNTQgNC42N0wxLjQxIDQuNjdMMS40MSA0LjY3WiIgLz4KCTxwYXRoIGlkPSJMYXllciIgY2xhc3M9InNocDAiIGQ9Ik0zLjU0IDUuMzNMMi40OCA2LjgyTDEuNDEgNS4zM0wzLjU0IDUuMzNMMy41NCA1LjMzWiIgLz4KPC9zdmc+)
+    no-repeat right / 15px 30px;
+  --sky-override-input-box-select-option-background-color: auto;
+  --sky-override-input-box-select-option-text-color: auto;
+  --sky-override-input-box-select-padding-right: 23px;
+}
+
+// default theme initial input box background colors (also set by ag-grid and search)
+sky-input-box {
+  --sky-comp-override-input-box-group-background-color: transparent;
+  --sky-comp-override-input-box-group-background-color-active: transparent;
+  --sky-comp-override-input-box-group-background-color-hover: transparent;
+  --sky-comp-override-input-box-group-background-color-focused: transparent;
+}
+
+.sky-input-box {
+  --sky-input-box-button-width: var(
+    --sky-override-button-width,
+    var(--sky-input-box-height)
+  );
+}
+
+// modern theme initial input box background colors with overrides (also set by ag-grid and search)
+.sky-theme-modern {
+  sky-input-box {
+    --sky-comp-override-input-box-group-background-color: var(
+      --sky-color-background-input-base
+    );
+    --sky-comp-override-input-box-group-background-color-active: var(
+      --sky-color-background-input-base
+    );
+    --sky-comp-override-input-box-group-background-color-disabled: var(
+      --sky-color-background-input-disabled
+    );
+    --sky-comp-override-input-box-group-background-color-hover: var(
+      --sky-color-background-input-base
+    );
+    --sky-comp-override-input-box-group-background-color-focused: var(
+      --sky-color-background-input-base
+    );
+  }
+}
+
+sky-input-box {
+  display: block;
+
+  // default and modern; spacing for the old way of displaying errors
+  .sky-error-indicator {
+    margin-top: var(
+      --sky-override-input-box-error-margin-top,
+      var(--sky-space-gap-stacked_supplemental-s)
+    );
+  }
+
+  sky-form-error,
+  .sky-error-label,
+  .sky-error-indicator {
+    margin-left: var(
+      --sky-override-input-box-form-errors-margin-left,
+      var(--sky-comp-input-label-space-inset-left)
+    );
+    display: block;
+  }
+
+  // default and modern; display properties and background color
+  .sky-form-group {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: var(--sky-comp-override-input-box-group-background-color);
+
+    &:has(:active) {
+      background-color: var(
+        --sky-comp-override-input-box-group-background-color-active
+      );
+    }
+
+    &:hover:not(:has(:active)) {
+      background-color: var(
+        --sky-comp-override-input-box-group-background-color-hover
+      );
+    }
+
+    &:focus-within:not(:has(:active)) {
+      background-color: var(
+        --sky-comp-override-input-box-group-background-color-focused
+      );
+    }
+
+    .sky-input-box-label-wrapper {
+      display: flex;
+      width: 100%;
+    }
+
+    // The global select styles add a border radius to select elements. This ensures it is not visible when the field is disabled within an input box.
+    select.sky-form-control {
+      border-radius: var(
+        --sky-override-input-box-select-border-radius,
+        var(--sky-border-radius-s)
+      );
+      background: var(
+        --sky-override-input-box-select-background,
+        var(--sky-color-background-input-base) var(--sky-image-select_icon-base)
+          no-repeat right/var(--sky-size-icon-m) var(--sky-size-icon-m)
+      );
+      // This rule is not specific enough for modern theme. The modern theme version is specified in the modern section below.
+      padding-right: var(--sky-override-input-box-select-padding-right);
+      &:disabled {
+        background: var(
+          --sky-override-input-box-select-background-disabled,
+          var(--sky-color-background-input-base)
+            var(--sky-image-select_icon-disabled) no-repeat
+            right/var(--sky-size-icon-m) var(--sky-size-icon-m)
+        );
+      }
+
+      // The dropdown popup is a floating surface, not an input field, so it
+      // uses the menu/container token (a solid color) rather than the input
+      // token (a semi-transparent overlay meant to sit on an existing surface).
+      option {
+        background-color: var(
+          --sky-override-input-box-select-option-background-color,
+          var(--sky-color-background-container-menu)
+        );
+        color: var(
+          --sky-override-input-box-select-option-text-color,
+          var(--sky-color-text-default)
+        );
+      }
+    }
+  }
+
+  // default; visual input styling
+  .sky-input-box-input-group-inner {
+    display: flex;
+    background-color: #fff;
+    width: 100%;
+    z-index: 1;
+
+    &:not(.sky-field-status-active):not(.sky-field-status-invalid) {
+      @include mixins.sky-border(dark, top, bottom, left, right);
+    }
+  }
+
+  // default; inset button styling (search, phone field search dismiss)
+  .sky-input-box-btn-inset {
+    .sky-btn {
+      background-color: transparent;
+      border: none;
+    }
+  }
+
+  // default; button styling (datepicker, timepicker)
+  .sky-input-group-btn .sky-btn {
+    padding: 4.5px 12px;
+  }
+
+  // default and modern
+  .sky-input-box-icon-inset-wrapper,
+  .sky-input-box-icon-inset-left-wrapper {
+    display: flex;
+
+    .sky-input-group-icon {
+      width: var(--sky-input-box-button-width);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  // default; disabled inset button background colors/colors
+  .sky-input-box-disabled {
+    .sky-input-box-icon-inset-wrapper,
+    .sky-input-box-icon-inset-left-wrapper {
+      background-color: $sky-background-color-disabled;
+
+      .sky-icon {
+        color: $sky-text-color-deemphasized;
+      }
+    }
+  }
+
+  // default and modern, except margin bottom
+  sky-input-box-character-limit,
+  sky-character-counter-indicator {
+    text-align: right;
+    margin-bottom: $sky-margin-half;
+    margin-left: auto;
+  }
+
+  // default and modern
+  .sky-control-label + sky-input-box-character-limit,
+  .sky-control-label + sky-character-counter-indicator {
+    flex-shrink: 0.001;
+  }
+
+  // default and modern
+  .sky-form-control,
+  .sky-form-control:focus {
+    border: none;
+    flex-basis: 100%;
+
+    &:focus,
+    &.ng-invalid.ng-touched {
+      border: none;
+      box-shadow: none;
+    }
+  }
+
+  // default
+  .sky-input-box-icon-inset-left-wrapper {
+    .sky-input-box-icon-inset-left {
+      padding: 0 0 0 $sky-space-md;
+      width: initial;
+    }
+  }
+
+  // default and modern
+  .sky-input-box-hint-text {
+    flex-basis: 100%;
+    margin-left: var(
+      --sky-override-input-box-hint-margin-left,
+      var(--sky-comp-input-label-space-inset-left)
+    );
+    margin-top: var(
+      --sky-override-input-box-hint-margin-top,
+      var(--sky-space-gap-stacked_supplemental-s)
+    );
+    text-align: left;
+
+    &.sky-input-box-hint-text-hidden {
+      visibility: hidden;
+    }
+  }
+}
+
+.sky-theme-modern {
+  /* Styles applied to both enabled and disabled input boxes */
+  .sky-input-box {
+    // calculate the size of the input top spacing (padding or border). (label line height * label font size) + label padding top + label padding bottom.
+    --sky-input-box-space-top: calc(
+      calc(
+          var(--sky-font-line_height-input-label) *
+            var(--sky-font-size-input-label)
+        ) +
+        var(--sky-comp-input-label-space-inset-top) +
+        var(--sky-comp-input-label-space-inset-bottom)
+    );
+    // calculate the size of the input top margin. -1 * the padding.
+    --sky-input-box-margin-top: calc(var(--sky-input-box-space-top) * -1);
+
+    // calculate the height of the input box. Input bottom padding + (input line height * input font size) + input top padding
+    --sky-input-box-height: calc(
+      var(--sky-comp-input-value-space-inset-bottom) +
+        calc(
+          var(--sky-font-size-input-val) * var(--sky-font-line_height-input-val)
+        ) +
+        var(--sky-input-box-space-top)
+    );
+
+    .sky-input-box-group {
+      display: flex;
+    }
+
+    .sky-input-box-group-form-control {
+      flex-grow: 1;
+      /*
+        The combination of position: relative here and z-index on the focused form
+        control allows the drop shadow on the focused input group to display above the
+        input group buttons.
+      */
+      position: relative;
+
+      &:first-child {
+        .sky-form-group {
+          border-top-left-radius: var(--sky-border-radius-s);
+          border-bottom-left-radius: var(--sky-border-radius-s);
+        }
+      }
+
+      &:last-child {
+        .sky-form-group {
+          border-top-right-radius: var(--sky-border-radius-s);
+          border-bottom-right-radius: var(--sky-border-radius-s);
+        }
+      }
+    }
+
+    .sky-input-box-form-group-inner {
+      display: flex;
+      flex-grow: 1;
+      flex-wrap: wrap;
+    }
+
+    .sky-input-group-btn {
+      .sky-btn {
+        border-radius: 0;
+        --sky-comp-override-icon-color: var(--sky-color-icon-input-action);
+        margin: 0;
+        padding: 0;
+        position: relative;
+        transition: $sky-form-border-and-color-transitions;
+        width: var(--sky-input-box-button-width);
+
+        // we need to leave this for input boxes that may still be using font-based icons
+        .sky-icon {
+          font-size: 24px;
+        }
+      }
+
+      &:first-child {
+        .sky-btn {
+          border-top-left-radius: var(--sky-border-radius-s);
+          border-bottom-left-radius: var(--sky-border-radius-s);
+          // makes the borders between the button and input appear to be a single 1px border, while allowing both to have hover effect
+          margin-right: calc(var(--sky-border-width-input-base) * -1);
+
+          &:focus {
+            z-index: 1;
+          }
+        }
+      }
+
+      &:last-child {
+        .sky-btn {
+          border-top-right-radius: var(--sky-border-radius-s);
+          border-bottom-right-radius: var(--sky-border-radius-s);
+        }
+      }
+    }
+
+    .sky-input-group-icon {
+      .sky-icon {
+        color: var(--sky-color-icon-input-action);
+        // we need to leave this for input boxes that may still be using font-based icons
+        font-size: 24px;
+      }
+    }
+
+    .sky-input-box-group-form-control-focus:not(:last-child),
+    .sky-input-box-group-form-control-invalid:not(:last-child),
+    .sky-input-group-btn:focus-within:not(:last-child) {
+      z-index: 1;
+    }
+
+    .sky-input-box-group-form-control-focus:not(:active)
+      + .sky-input-group-btn {
+      .sky-btn {
+        // makes the borders between the input and button appear to be a single 1px border, while allowing both to have hover effect
+        margin-left: calc(var(--sky-border-width-input-focus) * -1);
+      }
+    }
+
+    .sky-input-box-group-form-control:active + .sky-input-group-btn {
+      .sky-btn {
+        // makes the borders between the input and button appear to be a single 1px border, while allowing both to have hover effect
+        margin-left: calc(var(--sky-border-width-input-active) * -1);
+      }
+    }
+
+    .sky-input-box-group-form-control + .sky-input-group-btn {
+      .sky-btn {
+        // makes the borders between the input and button appear to be a single 1px border, while allowing both to have hover effect
+        margin-left: calc(var(--sky-border-width-input-base) * -1);
+      }
+    }
+
+    .sky-input-box-group-form-control + .sky-input-group-btn {
+      .sky-btn {
+        // makes the borders between the input and button appear to be a single 1px border, while allowing both to have hover effect
+        margin-left: calc(var(--sky-border-width-input-base) * -1);
+      }
+    }
+
+    .sky-input-group-btn + .sky-input-group-btn {
+      .sky-btn {
+        // makes the borders between two buttons appear to be a single 1px border, while allowing both to have hover effect
+        margin-left: calc(var(--sky-border-width-input-base) * -1);
+      }
+    }
+
+    .sky-form-group {
+      color: var(--sky-color-text-default);
+      flex-wrap: nowrap;
+      margin-bottom: 0;
+      padding: 0;
+
+      .sky-input-box-label-wrapper {
+        padding: 0 var(--sky-comp-input-value-space-inset-right) 0
+          var(--sky-comp-input-value-space-inset-left);
+
+        .sky-control-label,
+        sky-input-box-character-limit,
+        sky-character-counter-indicator {
+          margin-bottom: 0;
+          position: relative;
+          /*
+            The label elements should be above input elements so clicking on it will focus on the
+            input element. It is important the user be able to click on the label rather
+            than the input element's top padding, because clicking the label will place
+            the cursor where the user last left it, while clicking the input's padding
+            always places the cursor at the beginning of the text.
+          */
+          z-index: 2;
+        }
+
+        .sky-control-help {
+          /*
+          The help button should be above the input element to ensure it is clickable.
+          Select inputs have a z-index of 3 so that clicking the label area still opens the select.
+          */
+          z-index: 4;
+        }
+
+        .sky-control-label {
+          padding-top: var(--sky-comp-input-label-space-inset-top);
+          padding-bottom: var(--sky-comp-input-label-space-inset-bottom);
+          font-style: var(--sky-font-style-input-label);
+          font-weight: var(--sky-font-style-input-label);
+
+          &:has(
+            + sky-input-box-character-limit,
+            + sky-character-counter-indicator
+          ) {
+            margin-right: var(--sky-comp-input-label-space-inset-right);
+          }
+        }
+
+        .sky-control-label,
+        .sky-character-count-label,
+        .sky-input-box-character-limit-label {
+          font-size: var(--sky-font-size-input-label);
+          letter-spacing: var(--sky-font-letter_spacing-input-label);
+          line-height: var(--sky-font-line_height-input-label);
+          display: inline-block;
+        }
+
+        .sky-control-help {
+          margin: 3px 0 -3px var(--sky-space-gap-text_action-xs);
+
+          &:not(:last-child) {
+            margin-right: var(--sky-comp-input-value-space-inset-right);
+          }
+        }
+
+        sky-input-box-character-limit,
+        sky-character-counter-indicator {
+          margin-left: auto;
+          padding: var(--sky-comp-input-label-space-inset-top) 0
+            var(--sky-comp-input-label-space-inset-bottom);
+          font-size: var(--sky-font-size-input-label);
+        }
+      }
+
+      .sky-form-control {
+        margin-top: var(--sky-input-box-margin-top);
+        padding-top: var(--sky-input-box-space-top);
+      }
+
+      .sky-form-control {
+        background-color: transparent;
+        border: none;
+        border-radius: var(--sky-border-radius-s);
+        font-size: var(--sky-font-size-input-val);
+        /*
+          Allow the height of the control to be determined by the line height instead of the
+          browser's pre-defined height for the element. This is particularly important for the
+          select element since its height is normally larger than desired for controls in
+          an input box.
+        */
+        height: auto;
+        line-height: var(--sky-font-line_height-input-val);
+        padding-right: var(--sky-comp-input-value-space-inset-right);
+        padding-bottom: var(--sky-comp-input-value-space-inset-bottom);
+        padding-left: var(--sky-comp-input-value-space-inset-left);
+        position: relative;
+
+        &:autofill,
+        &:-webkit-autofill {
+          box-shadow: none !important;
+          clip-path: inset(
+            var(--sky-input-box-input-border-width) round
+              var(--sky-border-radius-s)
+          ) !important;
+
+          &:hover {
+            clip-path: inset(
+              var(--sky-input-box-input-border-width) round
+                var(--sky-border-radius-s)
+            ) !important;
+          }
+        }
+
+        &:focus,
+        &.ng-invalid {
+          box-shadow: none;
+          outline: none;
+        }
+
+        // Placeholder text
+        &::-webkit-input-placeholder {
+          font-size: var(--sky-font-size-input-val);
+        }
+
+        &::-moz-placeholder {
+          /* Firefox 19+ */
+          font-size: var(--sky-font-size-input-val);
+        }
+
+        &input:-moz-placeholder {
+          /* Firefox 18- */
+          font-size: var(--sky-font-size-input-val);
+        }
+      }
+
+      // This style is needed to ensure that the autofill clip path is properly applied when the label is hovered.
+      // Without it - the clip path will revert to 2px when the label is hovered instead of the correct hover clip path of 1px.
+      .sky-input-box-label-wrapper:hover + .sky-form-control {
+        &:autofill,
+        &:-webkit-autofill {
+          clip-path: inset(
+            var(--sky-input-box-input-border-width) round
+              var(--sky-border-radius-s)
+          ) !important;
+        }
+      }
+
+      .sky-input-group-btn.sky-input-box-btn-inset {
+        .sky-btn {
+          background-color: transparent;
+          border-top-right-radius: var(--sky-border-radius-s);
+          border-bottom-right-radius: var(--sky-border-radius-s);
+          transition-property: none;
+
+          &:not(:active):not(:focus):not(:hover) {
+            box-shadow: none;
+          }
+        }
+      }
+
+      .sky-input-box-label-wrapper:empty + .sky-form-control,
+      .sky-input-box-label-wrapper:empty + * .sky-form-control {
+        margin-top: 0;
+
+        &:not(textarea) {
+          padding-top: var(--sky-comp-input-value-space-inset-top);
+        }
+      }
+
+      .sky-input-box-label-wrapper:empty + textarea.sky-form-control,
+      .sky-input-box-label-wrapper:empty + * textarea.sky-form-control {
+        border-top: var(--sky-comp-input-value-space-inset-top) solid
+          transparent;
+      }
+
+      select.sky-form-control {
+        // Position the icon to be .75rem from the right to effectively give us that visual "padding"
+        background-position-x: calc(100% - 0.75rem);
+        /*
+          Clicking on the label of a select element doesn't expand the select element;
+          placing the select element above the label, in addition to the padding, effectively
+          opens the select element when the label clicked.
+        */
+        z-index: 3;
+        // We want the padding to add up to bè the size of the icon plus .25rem of padding on the left and .75rem of padding on the right.
+        padding-right: calc(var(--sky-size-icon-m) + 1rem);
+      }
+
+      textarea.sky-form-control {
+        margin-top: var(--sky-input-box-margin-top);
+        padding-top: 0;
+        resize: vertical;
+        // The input box border is an inset box-shadow on .sky-form-group, which the
+        // textarea's scrollbar would otherwise paint over.
+        clip-path: inset(
+          var(--sky-input-box-input-border-width) round
+            var(--sky-border-radius-s)
+        );
+        border-top: var(--sky-input-box-space-top) solid transparent;
+
+        &:autofill,
+        &:-webkit-autofill {
+          border-top: var(--sky-input-box-space-top) solid transparent !important;
+        }
+      }
+    }
+
+    .sky-input-box-icon-inset-left-wrapper {
+      .sky-input-box-icon-inset-left {
+        padding: 0 0 0 var(--sky-comp-input-value-space-inset-left);
+        width: initial;
+      }
+    }
+
+    // apply input border
+    .sky-input-box-group-form-control .sky-form-group {
+      border: none;
+      box-shadow: var(
+        --sky-input-box-box-shadow-with-elevation,
+        inset 0 0 0 var(--sky-input-box-input-border-width)
+          var(--sky-comp-override-input-box-input-border-color),
+        var(--sky-comp-override-input-box-input-elevation-shadow)
+      );
+    }
+  }
+
+  // border styling for enabled inputs
+  .sky-input-box:not(.sky-input-box-disabled) {
+    // default border and background values for inputs and buttons
+    --sky-comp-override-input-box-input-border-color: var(
+      --sky-color-border-input-base
+    );
+    --sky-input-box-input-border-width: var(--sky-border-width-input-base);
+    --sky-comp-override-input-box-input-elevation-shadow: var(
+      --sky-elevation-input-base
+    );
+    --sky-input-box-button-border-color: var(
+      --sky-color-border-action-input-base
+    );
+    --sky-input-box-button-border-width: var(--sky-border-width-action-base);
+    --sky-input-box-button-background-color: var(
+      --sky-color-background-action-input-base
+    );
+    --sky-input-box-button-elevation-shadow: var(
+      --sky-elevation-action-input-base
+    );
+
+    // apply button border and background color
+    .sky-input-group-btn .sky-btn {
+      border: none;
+      box-shadow: var(
+        --sky-input-box-button-box-shadow-with-focus-elevation,
+        inset 0 0 0 var(--sky-input-box-button-border-width)
+          var(--sky-input-box-button-border-color),
+        var(--sky-input-box-button-elevation-shadow)
+      );
+      background-color: var(--sky-input-box-button-background-color);
+    }
+
+    // input border states
+    .sky-input-box-group-form-control {
+      &:hover {
+        --sky-comp-override-input-box-input-border-color: var(
+          --sky-color-border-input-hover
+        );
+        --sky-input-box-input-border-width: var(--sky-border-width-input-hover);
+
+        z-index: 1;
+      }
+
+      &:active {
+        --sky-comp-override-input-box-input-border-color: var(
+          --sky-color-border-input-active
+        );
+        --sky-input-box-input-border-width: var(
+          --sky-border-width-input-active
+        );
+
+        .sky-form-group {
+          color: var(--sky-color-text-action);
+        }
+      }
+    }
+
+    // input focus state
+    .sky-input-box-group-form-control-focus:not(:active),
+    .sky-input-box-group-form-control-focus:not(
+        :active
+      ).sky-input-box-group-form-control-invalid {
+      --sky-comp-override-input-box-input-border-color: var(
+        --sky-color-border-input-focus
+      );
+      --sky-input-box-input-border-width: var(--sky-border-width-input-focus);
+      --sky-input-box-box-shadow-with-elevation:
+        inset 0 0 0 var(--sky-input-box-input-border-width)
+          var(--sky-comp-override-input-box-input-border-color),
+        var(--sky-elevation-input-base);
+
+      z-index: 1;
+      .sky-form-group {
+        color: var(--sky-color-text-action);
+      }
+    }
+
+    .sky-input-box-group-form-control-invalid {
+      --sky-comp-override-input-box-input-border-color: var(
+        --sky-color-border-input-error
+      );
+      --sky-input-box-input-border-width: var(--sky-border-width-input-error);
+
+      .sky-form-group {
+        color: var(--sky-color-text-danger);
+      }
+    }
+
+    // button border states
+    .sky-input-group-btn .sky-btn {
+      &:hover {
+        --sky-input-box-button-border-color: var(
+          --sky-color-border-action-input-hover
+        );
+        --sky-input-box-button-border-width: var(
+          --sky-border-width-action-hover
+        );
+        --sky-input-box-button-background-color: var(
+          --sky-color-background-action-input-hover
+        );
+        --sky-input-box-button-elevation-shadow: var(
+          --sky-elevation-action-input-hover
+        );
+
+        z-index: 1;
+      }
+
+      &:active {
+        --sky-input-box-button-border-color: var(
+          --sky-color-border-action-input-active
+        );
+        --sky-input-box-button-border-width: var(
+          --sky-border-width-action-active
+        );
+        --sky-input-box-button-background-color: var(
+          --sky-color-background-action-input-active
+        );
+        --sky-input-box-button-elevation-shadow: var(
+          --sky-elevation-action-input-active
+        );
+
+        --sky-comp-override-icon-color: var(--sky-color-icon-default);
+        z-index: 2;
+      }
+
+      &:focus:not(:active) {
+        --sky-input-box-button-border-color: var(
+          --sky-color-border-action-input-focus
+        );
+        --sky-input-box-button-border-width: var(
+          --sky-border-width-action-focus
+        );
+        --sky-input-box-button-background-color: var(
+          --sky-color-background-action-input-focus
+        );
+        --sky-input-box-button-box-shadow-with-focus-elevation:
+          inset 0 0 0 var(--sky-input-box-button-border-width)
+            var(--sky-input-box-button-border-color),
+          var(--sky-elevation-action-input-focus);
+        --sky-input-box-button-elevation-shadow: var(
+          --sky-elevation-action-input-focus
+        );
+
+        --sky-comp-override-icon-color: var(--sky-color-icon-default);
+        outline: none;
+        z-index: 2;
+      }
+    }
+
+    .sky-form-group {
+      transition: $sky-form-border-and-color-transitions;
+
+      .sky-control-label {
+        transition: $sky-form-border-and-color-transitions;
+      }
+    }
+  }
+
+  // disabled styling
+  .sky-input-box.sky-input-box-disabled {
+    .sky-form-group {
+      border: none;
+      --sky-comp-override-input-box-input-border-color: var(
+        --sky-color-border-input-disabled
+      );
+      --sky-input-box-input-border-width: var(
+        --sky-border-width-input-disabled
+      );
+      --sky-comp-override-input-box-input-elevation-shadow: var(
+        --sky-elevation-input-disabled
+      );
+    }
+
+    .sky-input-group-btn .sky-btn {
+      border: none;
+      --sky-comp-override-icon-color: var(--sky-color-icon-deemphasized);
+      box-shadow:
+        inset 0 0 0 var(--sky-border-width-action-disabled)
+          var(--sky-color-border-action-input-disabled),
+        var(--sky-elevation-action-input-disabled);
+      background-color: var(
+        --sky-comp-override-input-box-group-background-color-disabled
+      );
+    }
+
+    .sky-form-control,
+    .sky-control-label,
+    .sky-input-group-btn {
+      cursor: not-allowed;
+    }
+
+    .sky-input-box-icon-inset-wrapper,
+    .sky-input-box-icon-inset-left-wrapper {
+      background-color: transparent;
+    }
+
+    .sky-form-group,
+    .sky-input-group-btn .sky-btn {
+      background-color: var(
+        --sky-comp-override-input-box-group-background-color-disabled
+      );
+    }
+
+    .sky-input-group-icon {
+      color: var(--sky-color-icon-deemphasized);
+    }
+  }
+}

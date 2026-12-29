@@ -1,0 +1,81 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-progress-indicator-item') {
+  --sky-override-progress-indicator-item-body-empty-padding: #{$sky-margin} 0
+    #{$sky-margin-triple};
+  --sky-override-progress-indicator-item-body-margin-bottom: 0;
+  --sky-override-progress-indicator-item-body-min-height: #{$sky-margin-double};
+  --sky-override-progress-indicator-item-body-padding-bottom: #{$sky-margin-triple};
+  --sky-override-progress-indicator-item-body-padding-top: #{$sky-margin};
+  --sky-override-progress-indicator-item-heading-wrapper-margin-top: 0;
+  --sky-override-progress-indicator-item-margin: 0 0 -1px;
+}
+
+.sky-progress-indicator-item {
+  display: flex;
+  margin: var(--sky-override-progress-indicator-item-margin, 0);
+}
+
+.sky-progress-indicator-item-content {
+  flex: 1 1 100%;
+}
+
+.sky-progress-indicator-item-body {
+  min-height: var(--sky-override-progress-indicator-item-body-min-height, 0);
+  padding-top: var(
+    --sky-override-progress-indicator-item-body-padding-top,
+    var(--sky-space-stacked-l)
+  );
+  padding-bottom: var(
+    --sky-override-progress-indicator-item-body-padding-bottom,
+    var(--sky-space-stacked-xl)
+  );
+
+  &:empty {
+    padding: var(--sky-override-progress-indicator-item-body-empty-padding, 0);
+    margin-bottom: var(
+      --sky-override-progress-indicator-item-body-margin-bottom,
+      var(--sky-space-stacked-l)
+    );
+  }
+}
+
+.sky-progress-indicator-item-heading-wrapper {
+  margin-top: var(
+    --sky-override-progress-indicator-item-heading-wrapper-margin-top,
+    calc(
+      calc(
+          calc(
+              var(--sky-font-size-display-3) *
+                var(--sky-font-line_height-display-3)
+            ) - var(--sky-size-progress_step)
+        ) /
+        2 * -1
+    )
+  );
+}
+
+.sky-progress-indicator-item-status-complete {
+  .sky-progress-indicator-item-heading-wrapper {
+    margin-top: var(
+      --sky-override-progress-indicator-item-heading-wrapper-margin-top,
+      calc(
+        calc(
+            calc(
+                var(--sky-font-size-display-3) *
+                  var(--sky-font-line_height-display-3)
+              ) - var(--sky-size-icon-m)
+          ) /
+          2 * -1
+      )
+    );
+  }
+}
+
+.sky-progress-indicator-item-status-incomplete {
+  // Incomplete items should have reduced height.
+  .sky-progress-indicator-item-body {
+    padding: 0;
+  }
+}

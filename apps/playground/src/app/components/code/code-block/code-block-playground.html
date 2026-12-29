@@ -1,0 +1,63 @@
+<sky-page layout="blocks">
+  <sky-page-content>
+    <sky-box class="sky-margin-stacked-xl" headingText="File name label">
+      <sky-box-content>
+        <sky-code-block
+          labelText="app.component.ts"
+          languageType="typescript"
+          [code]="typescriptCode"
+        />
+      </sky-box-content>
+    </sky-box>
+
+    <sky-box class="sky-margin-stacked-xl" headingText="All syntax colors">
+      <sky-box-content>
+        <sky-code-block
+          labelText="greeting.component.ts"
+          languageType="typescript"
+          [code]="allColorsCode"
+        />
+      </sky-box-content>
+    </sky-box>
+
+    <sky-box class="sky-margin-stacked-xl" headingText="Descriptive label">
+      <sky-box-content>
+        <sky-code-block
+          labelText="Sample response"
+          languageType="json"
+          [code]="jsonCode"
+        />
+      </sky-box-content>
+    </sky-box>
+
+    <sky-box class="sky-margin-stacked-xl" headingText="HTML">
+      <sky-box-content>
+        <sky-code-block
+          labelText="box.html"
+          languageType="html"
+          [code]="htmlCode"
+        />
+      </sky-box-content>
+    </sky-box>
+
+    <sky-box class="sky-margin-stacked-xl" headingText="Install command">
+      <sky-box-content>
+        <sky-code-block
+          labelText="Install command"
+          languageType="bash"
+          code="npm install @skyux/code"
+        />
+      </sky-box-content>
+    </sky-box>
+
+    <sky-box headingText="Long line">
+      <sky-box-content>
+        <sky-code-block
+          labelText="message.js"
+          languageType="javascript"
+          [code]="longCode"
+        />
+      </sky-box-content>
+    </sky-box>
+  </sky-page-content>
+</sky-page>

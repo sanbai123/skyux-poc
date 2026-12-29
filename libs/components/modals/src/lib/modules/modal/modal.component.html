@@ -1,0 +1,99 @@
+<div
+  class="sky-modal-dialog"
+  aria-modal="true"
+  [attr.aria-describedby]="ariaDescribedBy || modalContentId.id"
+  [attr.aria-labelledby]="ariaLabelledBy || headerId.id"
+  [attr.aria-owns]="ariaOwns"
+  [attr.role]="ariaRoleOrDefault"
+  (window:resize)="windowResize()"
+>
+  <div
+    class="sky-modal sky-shadow sky-box sky-elevation-16 sky-modal-{{ size }}"
+    tabindex="-1"
+    [ngClass]="{
+      'sky-modal-tiled': tiledBody,
+      'sky-modal-viewkeeper': viewkeeperEnabled()
+    }"
+    [ngStyle]="{
+      zIndex: modalZIndex
+    }"
+  >
+    <div
+      class="sky-modal-header"
+      [hidden]="headingHidden()"
+      [ngClass]="{
+        'sky-modal-header-shadow-enabled': scrollShadow?.topShadow !== 'none'
+      }"
+      [ngStyle]="{
+        'box-shadow': scrollShadow?.topShadow
+      }"
+    >
+      <div #headerId="skyId" class="sky-modal-header-content" skyId>
+        @if (headingText) {
+          <sky-modal-header-internal
+            [headingText]="headingText"
+            [helpKey]="helpKey"
+            [helpPopoverContent]="helpPopoverContent"
+            [helpPopoverTitle]="helpPopoverTitle"
+          />
+        }
+      </div>
+      <div class="sky-modal-header-buttons">
+        @if (legacyHelpKey) {
+          <button
+            class="sky-btn sky-btn-borderless sky-modal-btn-help"
+            name="help-button"
+            type="button"
+            [attr.aria-label]="'skyux_modal_open_help' | skyLibResources"
+            (click)="helpButtonClick()"
+          >
+            <sky-icon iconName="question-circle" />
+          </button>
+        }
+
+        <button
+          type="button"
+          class="sky-btn sky-modal-btn-close"
+          [attr.aria-label]="'skyux_modal_close' | skyLibResources"
+          [skyThemeClass]="{
+            'sky-btn-borderless': 'default',
+            'sky-btn-icon-borderless': 'modern'
+          }"
+          (click)="closeButtonClick()"
+        >
+          <sky-icon iconName="close" />
+        </button>
+      </div>
+    </div>
+    <div
+      #modalContentId="skyId"
+      #modalContentWrapper
+      class="sky-modal-content"
+      role="region"
+      tabindex="0"
+      skyId
+      skyLayoutHost
+      [layout]="layout()"
+      [attr.aria-labelledby]="headerId.id"
+      [skyScrollShadowEnabled]="scrollShadowEnabled"
+      [skyThemeClass]="{
+        'sky-theme-padding-inset-balanced-m': 'default'
+      }"
+      (skyScrollShadow)="scrollShadowChange($event)"
+    >
+      <ng-content select="sky-modal-banner" />
+      <ng-content select="sky-modal-content" />
+    </div>
+    <div
+      class="sky-modal-footer"
+      [ngClass]="{
+        'sky-modal-footer-shadow-enabled': scrollShadow?.bottomShadow !== 'none'
+      }"
+      [ngStyle]="{
+        'box-shadow': scrollShadow?.bottomShadow
+      }"
+    >
+      <ng-content select="sky-modal-footer" />
+    </div>
+  </div>
+</div>

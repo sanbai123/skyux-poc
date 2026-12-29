@@ -1,0 +1,9 @@
+@use '../../variables' as *;
+
+.sky-theme-modern {
+  .sky-box {
+    background-color: var(--sky-color-background-container-base);
+    border-radius: var(--sky-border-radius-s);
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,213 @@
+<div
+  *skyThemeIf="'default'"
+  class="sky-input-box"
+  [ngClass]="{
+    'sky-input-box-disabled': isDisabled
+  }"
+>
+  <div class="sky-form-group">
+    <div class="sky-input-box-label-wrapper">
+      <ng-container *ngTemplateOutlet="labelTemplate" /><ng-container
+        *ngTemplateOutlet="inlineHelpTemplate"
+      />
+      <ng-container *ngTemplateOutlet="characterCountTemplate" />
+    </div>
+    <div class="sky-input-group">
+      <ng-container *ngTemplateOutlet="buttonsLeftTemplate" />
+      <div
+        class="sky-input-box-input-group-inner"
+        [ngClass]="{
+          'sky-field-status-active': formControlHasFocus,
+          'sky-field-status-invalid': hasErrorsComputed
+        }"
+        (focusin)="formControlFocusIn()"
+        (focusout)="formControlFocusOut()"
+      >
+        <ng-container *ngTemplateOutlet="iconsInsetLeftTemplate" />
+        <ng-container *ngTemplateOutlet="inputTemplate" />
+        <ng-container *ngTemplateOutlet="buttonsInsetTemplate" />
+        <ng-container *ngTemplateOutlet="iconsInsetTemplate" />
+      </div>
+      <ng-container *ngTemplateOutlet="buttonsTemplate" />
+    </div>
+    <ng-container *ngTemplateOutlet="hintTextTemplate" />
+    <ng-container *ngTemplateOutlet="errorLabelTemplate" />
+  </div>
+</div>
+
+<div
+  *skyThemeIf="'modern'"
+  class="sky-input-box"
+  [ngClass]="{
+    'sky-input-box-disabled': isDisabled
+  }"
+>
+  <div class="sky-input-box-group">
+    <ng-container *ngTemplateOutlet="buttonsLeftTemplate" />
+    <div
+      class="sky-input-box-group-form-control"
+      [ngClass]="{
+        'sky-input-box-group-form-control-focus': formControlHasFocus,
+        'sky-input-box-group-form-control-invalid': hasErrorsComputed
+      }"
+      (focusin)="formControlFocusIn()"
+      (focusout)="formControlFocusOut()"
+    >
+      <div class="sky-form-group">
+        <ng-container *ngTemplateOutlet="iconsInsetLeftTemplate" />
+        <div class="sky-input-box-form-group-inner">
+          <div class="sky-input-box-label-wrapper">
+            <ng-container *ngTemplateOutlet="labelTemplate" /><ng-container
+              *ngTemplateOutlet="inlineHelpTemplate"
+            />
+            <ng-container *ngTemplateOutlet="characterCountTemplate" />
+          </div>
+          <ng-container *ngTemplateOutlet="inputTemplate" />
+        </div>
+        <ng-container *ngTemplateOutlet="buttonsInsetTemplate" />
+        <ng-container *ngTemplateOutlet="iconsInsetTemplate" />
+      </div>
+    </div>
+    <ng-container *ngTemplateOutlet="buttonsTemplate" />
+  </div>
+  <ng-container *ngTemplateOutlet="hintTextTemplate" />
+  <ng-container *ngTemplateOutlet="errorLabelTemplate" />
+</div>
+
+<ng-template #labelTemplate>
+  <ng-content select=".sky-control-label" />
+  @if (labelText) {
+    <label
+      class="sky-control-label"
+      [attr.aria-label]="
+        characterLimit !== undefined
+          ? labelText +
+            ' ' +
+            ('skyux_character_count_message'
+              | skyLibResources: characterCountScreenReader : characterLimit)
+          : null
+      "
+      [for]="controlId"
+      [id]="labelId"
+      [ngClass]="{
+        'sky-control-label-required': required
+      }"
+      >{{ labelText }}</label
+    >
+  }
+</ng-template>
+
+<ng-template #inlineHelpTemplate>
+  @if ((helpPopoverContent || helpKey) && labelText) {
+    <sky-help-inline
+      class="sky-control-help"
+      [helpKey]="helpKey"
+      [labelText]="labelText"
+      [popoverContent]="helpPopoverContent"
+      [popoverTitle]="helpPopoverTitle"
+    />
+  }
+  <ng-content select=".sky-control-help" />
+</ng-template>
+
+<ng-template #characterCountTemplate>
+  @if (characterLimit !== undefined) {
+    <sky-input-box-character-limit
+      [characterCount]="controlDir?.value?.length ?? 0"
+      [characterLimit]="characterLimit"
+    />
+  }
+  <ng-content select="sky-character-counter-indicator" />
+</ng-template>
+
+<ng-template #inputTemplate>
+  <ng-content
+    select="input,select,.sky-form-control:not(textarea),sky-autocomplete,sky-text-editor"
+  />
+  @if (hostInputTemplate) {
+    <ng-container [ngTemplateOutlet]="hostInputTemplate" />
+  }
+  <ng-content select="textarea" />
+</ng-template>
+
+<ng-template #buttonsLeftTemplate>
+  <ng-content
+    select=".sky-input-group-btn.sky-input-box-btn-left, sky-input-box-button[position='left']"
+  />
+  @if (hostButtonsLeftTemplate) {
+    <ng-container [ngTemplateOutlet]="hostButtonsLeftTemplate" />
+  }
+</ng-template>
+
+<ng-template #buttonsTemplate>
+  <ng-content
+    select=".sky-input-group-btn:not(.sky-input-box-btn-left):not(.sky-input-box-btn-inset), sky-input-box-button:not([position='left']):not([buttonStyle='inset'])"
+  />
+  @if (hostButtonsTemplate) {
+    <ng-container [ngTemplateOutlet]="hostButtonsTemplate" />
+  }
+</ng-template>
+
+<ng-template #buttonsInsetTemplate>
+  <ng-content
+    select=".sky-input-group-btn.sky-input-box-btn-inset, sky-input-box-button[buttonStyle='inset']"
+  />
+  @if (hostButtonsInsetTemplate) {
+    <ng-container [ngTemplateOutlet]="hostButtonsInsetTemplate" />
+  }
+</ng-template>
+
+<ng-template #iconsInsetTemplate>
+  <div class="sky-input-box-icon-inset-wrapper" (click)="onInsetIconClick()">
+    <ng-content select=".sky-input-group-icon.sky-input-box-icon-inset" />
+    @if (hostIconsInsetTemplate) {
+      <ng-container [ngTemplateOutlet]="hostIconsInsetTemplate" />
+    }
+  </div>
+</ng-template>
+
+<ng-template #iconsInsetLeftTemplate>
+  <div
+    class="sky-input-box-icon-inset-left-wrapper"
+    (click)="onInsetIconClick()"
+  >
+    <ng-content select=".sky-input-group-icon.sky-input-box-icon-inset-left" />
+    @if (hostIconsInsetLeftTemplate) {
+      <ng-container [ngTemplateOutlet]="hostIconsInsetLeftTemplate" />
+    }
+  </div>
+</ng-template>
+
+<ng-template #errorLabelTemplate>
+  <sky-form-errors
+    [id]="errorId"
+    [errors]="controlDir?.errors"
+    [labelText]="labelText"
+    [touched]="controlDir?.touched"
+    [dirty]="controlDir?.dirty"
+  >
+    <ng-content
+      select="sky-form-error,span.sky-input-box-descendent-form-error"
+    />
+  </sky-form-errors>
+  <ng-content select=".sky-error-label,.sky-error-indicator" />
+</ng-template>
+
+<ng-template #hintTextTemplate>
+  @if (hintText || hostHintText) {
+    <div
+      class="sky-input-box-hint-text"
+      [skyThemeClass]="{
+        'sky-font-deemphasized': 'default',
+        'sky-font-hint-text-s': 'modern'
+      }"
+      [ngClass]="{
+        'sky-input-box-hint-text-hidden': hintTextHidden,
+        'sky-screen-reader-only': hintTextScreenReaderOnly
+      }"
+      [id]="hintTextId"
+    >
+      {{ hintText | skyInputBoxHintText: hostHintText }}
+    </div>
+  }
+</ng-template>

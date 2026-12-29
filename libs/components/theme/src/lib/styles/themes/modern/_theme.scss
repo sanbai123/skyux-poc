@@ -1,0 +1,167 @@
+@use '../../variables' as *;
+
+html:has(.sky-theme-modern) {
+  font-size: initial;
+}
+
+.sky-theme-modern {
+  font-size: var(--sky-font-size-body-m);
+  font-weight: var(--sky-font-style-body-m);
+  font-family: var(--sky-font-family-primary);
+  color: var(--sky-color-text-default);
+  background-color: var(--sky-color-background-page);
+
+  transition:
+    background-color var(--sky-global-duration-short),
+    color var(--sky-global-duration-short);
+}
+
+.sky-theme-modern form {
+  font-size: var(--sky-font-size-body-m);
+  font-family: var(--sky-font-family-primary);
+
+  transition:
+    background-color var(--sky-global-duration-short),
+    color var(--sky-global-duration-short);
+}
+
+body.sky-theme-modern {
+  line-height: var(--sky-font-line_height-body-m);
+}
+
+.sky-theme-modern {
+  a {
+    color: var(
+      --sky-comp-override-inline-link-color,
+      var(--sky-ctx-override-link-color, var(--sky-color-text-action))
+    );
+    border-radius: var(--sky-border-radius-s);
+    text-decoration-line: var(
+      --sky-comp-override-inline-link-text-decoration-line,
+      var(
+        --sky-ctx-override-link-text-decoration,
+        var(--sky-font-text_decoration-inline_link-base)
+      )
+    );
+    text-underline-offset: var(--sky-size-text_underline-offset);
+    text-decoration-thickness: var(--sky-size-text_underline-thickness);
+
+    &:hover {
+      text-decoration-line: var(
+        --sky-comp-override-inline-link-text-decoration-line-hover,
+        var(
+          --sky-ctx-override-link-text-decoration,
+          var(--sky-font-text_decoration-inline_link-hover)
+        )
+      );
+    }
+
+    &:active {
+      text-decoration-line: var(
+        --sky-comp-override-inline-link-text-decoration-line-active,
+        var(
+          --sky-ctx-override-link-text-decoration,
+          var(--sky-font-text_decoration-inline_link-active)
+        )
+      );
+    }
+
+    // Excludes anchors styled as buttons (.sky-btn-default/-primary/-danger/
+    // -borderless/-link/-link-inline, and anything else carrying the base
+    // .sky-btn marker class) — those already own their own color at every
+    // state via their own rules; this rule is only for genuine inline links.
+    &:hover:not(.sky-btn) {
+      color: var(
+        --sky-comp-override-inline-link-color,
+        var(
+          --sky-ctx-override-link-color,
+          var(--sky-color-text-action_contrast)
+        )
+      );
+    }
+
+    &:active:not(.sky-btn) {
+      color: var(
+        --sky-comp-override-inline-link-color,
+        var(
+          --sky-ctx-override-link-color,
+          var(--sky-color-text-action_contrast)
+        )
+      );
+    }
+
+    &:focus-visible:not(:active) {
+      outline: none;
+      box-shadow: 0 0 0 var(--sky-border-width-action-focus)
+        var(
+          --sky-ctx-override-link-focus-color,
+          var(--sky-color-border-action-tertiary-focus)
+        );
+      text-decoration-line: var(
+        --sky-comp-override-inline-link-text-decoration-line-focus,
+        var(
+          --sky-ctx-override-link-text-decoration,
+          var(--sky-font-text_decoration-inline_link-focus)
+        )
+      );
+    }
+  }
+
+  .sky-font-heading-1 {
+    color: var(--sky-color-text-heading);
+    font-family: var(--sky-font-family-primary);
+    font-size: var(--sky-font-size-heading-1);
+    font-weight: var(--sky-font-style-heading-1);
+    line-height: var(--sky-font-line_height-heading-1);
+  }
+
+  .sky-font-heading-2 {
+    color: var(--sky-color-text-heading);
+    font-family: var(--sky-font-family-primary);
+    font-size: var(--sky-font-size-heading-2);
+    font-weight: var(--sky-font-style-heading-2);
+    line-height: var(--sky-font-line_height-heading-2);
+  }
+
+  .sky-font-heading-3 {
+    color: var(--sky-color-text-heading);
+    font-size: var(--sky-font-size-heading-3);
+    font-weight: var(--sky-font-style-heading-3);
+    line-height: var(--sky-font-line_height-heading-3);
+  }
+
+  .sky-font-heading-4 {
+    color: var(--sky-color-text-heading);
+    font-size: var(--sky-font-size-heading-4);
+    font-weight: var(--sky-font-style-heading-4);
+    text-transform: none;
+    line-height: var(--sky-font-line_height-heading-4);
+  }
+
+  .sky-font-heading-5 {
+    color: var(--sky-color-text-deemphasized);
+    font-size: var(--sky-font-size-heading-5);
+    font-weight: var(--sky-font-style-heading-5);
+    text-transform: none;
+    line-height: var(--sky-font-line_height-heading-5);
+  }
+
+  p {
+    line-height: var(--sky-font-line_height-body-m);
+  }
+
+  mark.sky-highlight-mark {
+    background-color: var(--sky-color-background-text_highlight);
+    color: var(--sky-color-text-default);
+    border-bottom: var(--sky-border-width-text_highlight)
+      var(--sky-border-style-accent) var(--sky-color-border-text_highlight);
+  }
+
+  :is(a, .sky-btn-link-inline) mark.sky-highlight-mark {
+    color: var(--sky-color-text-action_contrast);
+  }
+
+  .sky-rounded-corners {
+    border-radius: var(--sky-border-radius-s);
+  }
+}

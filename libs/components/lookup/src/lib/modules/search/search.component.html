@@ -1,0 +1,118 @@
+<div class="sky-search-container">
+  <div class="sky-search-button-container">
+    <button
+      class="sky-btn sky-btn-default sky-btn-icon sky-search-btn-open"
+      type="button"
+      [attr.aria-label]="'skyux_search_open' | skyLibResources"
+      [hidden]="!searchButtonShown"
+      [ngClass]="{ 'sky-search-btn-open-applied': clearButtonShown }"
+      (click)="toggleSearchInput(true)"
+    >
+      <ng-container *ngTemplateOutlet="searchIconTemplate" />
+    </button>
+  </div>
+  <div
+    class="sky-search-dismiss-container"
+    [hidden]="searchButtonShown"
+    [ngClass]="{
+      'sky-search-dismiss-absolute': mobileSearchShown || isFullWidth
+    }"
+  >
+    <div class="sky-search-item-input">
+      <div
+        class="sky-search-input-container"
+        skyTransitionEndHandler
+        transitionPropertyToTrack="opacity"
+        [class.sky-search-input-hidden]="!inputShown"
+        [ngClass]="{
+          'sky-search-input-container-has-value': searchText?.trim()
+        }"
+        [transitionTrigger]="inputShown"
+        (transitionEnd)="onInputTransitionEnd()"
+      >
+        <sky-input-box [disabled]="disabled">
+          <input
+            #searchInput="skyId"
+            class="sky-form-control sky-search-input sky-rounded-corners"
+            type="text"
+            skyId
+            [attr.aria-label]="
+              ariaLabelledBy
+                ? undefined
+                : ariaLabel ||
+                  ((contentInfoObs | async)?.descriptor?.type === 'text'
+                    ? ('skyux_search_aria_label_descriptor'
+                      | skyLibResources
+                        : (contentInfoObs | async)?.descriptor?.value)
+                    : ('skyux_search_label' | skyLibResources))
+            "
+            [attr.aria-labelledby]="ariaLabelledBy"
+            [attr.placeholder]="
+              placeholderText || ('skyux_search_placeholder' | skyLibResources)
+            "
+            [disabled]="disabled"
+            [ngModel]="searchText"
+            (keyup)="enterPress($event, searchText)"
+            (ngModelChange)="searchTextChanged($event)"
+          />
+          <span
+            class="sky-input-group-btn sky-input-group-clear sky-input-box-btn-inset"
+            [hidden]="!clearButtonShown"
+          >
+            <button
+              aria-hidden="true"
+              class="sky-btn sky-btn-default sky-search-btn sky-search-btn-clear"
+              tabindex="-1"
+              type="button"
+              [disabled]="disabled"
+              (click)="clearSearchText()"
+            >
+              <sky-icon iconName="close" />
+            </button>
+          </span>
+          <span
+            *skyThemeIf="'default'"
+            class="sky-input-group-btn sky-input-box-btn-inset"
+          >
+            <button
+              class="sky-btn sky-btn-default sky-search-btn sky-search-btn-apply"
+              type="button"
+              [attr.aria-label]="'skyux_search_label' | skyLibResources"
+              [disabled]="disabled"
+              (click)="applySearchText(searchText)"
+            >
+              <ng-container *ngTemplateOutlet="searchIconTemplate" />
+            </button>
+          </span>
+          <div
+            *skyThemeIf="'modern'"
+            aria-hidden="true"
+            class="sky-input-group-icon sky-input-box-icon-inset-left"
+          >
+            <ng-container *ngTemplateOutlet="searchIconTemplate" />
+          </div>
+        </sky-input-box>
+      </div>
+    </div>
+    <div class="sky-search-item-dismiss">
+      @if (mobileSearchShown) {
+        <button
+          class="sky-btn sky-search-btn-dismiss"
+          type="button"
+          [attr.title]="'skyux_search_dismiss' | skyLibResources"
+          [skyThemeClass]="{
+            'sky-btn-icon-borderless': 'modern'
+          }"
+          (click)="toggleSearchInput(false)"
+        >
+          <sky-icon *skyThemeIf="'default'" iconName="chevron-left" />
+          <sky-icon *skyThemeIf="'modern'" iconName="chevron-double-left" />
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<ng-template #searchIconTemplate>
+  <sky-icon iconName="search" />
+</ng-template>

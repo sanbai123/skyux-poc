@@ -1,0 +1,29 @@
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('button') {
+  --sky-override-ag-grid-header-button-margin-left: var(--sky-margin-inline-sm);
+}
+
+:host {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  align-content: center;
+}
+
+.header-group-text {
+  flex-grow: 0;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button {
+  cursor: pointer;
+  margin-left: var(
+    --sky-override-ag-grid-header-button-margin-left,
+    var(--sky-space-gap-text_action-xs)
+  );
+  flex-grow: 0;
+  flex-shrink: 1;
+}

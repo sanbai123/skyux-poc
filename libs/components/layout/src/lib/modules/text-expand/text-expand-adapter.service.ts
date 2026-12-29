@@ -1,0 +1,39 @@
+import {
+  ElementRef,
+  Injectable,
+  Renderer2,
+  RendererFactory2,
+  inject,
+} from '@angular/core';
+
+/**
+ * @internal
+ */
+@Injectable()
+export class SkyTextExpandAdapterService {
+  #renderer: Renderer2;
+
+  constructor() {
+    this.#renderer = inject(RendererFactory2).createRenderer(undefined, null);
+  }
+
+  public getContainerHeight(containerEl: ElementRef): number {
+    return containerEl.nativeElement.offsetHeight;
+  }
+
+  public removeContainerMaxHeight(containerEl: ElementRef): void {
+    this.#renderer.removeStyle(containerEl.nativeElement, 'max-height');
+  }
+
+  public setContainerMaxHeight(containerEl: ElementRef, height: number): void {
+    this.#renderer.setStyle(
+      containerEl.nativeElement,
+      'max-height',
+      `${height}px`,
+    );
+  }
+
+  public setText(textEl: ElementRef, text: string): void {
+    textEl.nativeElement.textContent = text;
+  }
+}

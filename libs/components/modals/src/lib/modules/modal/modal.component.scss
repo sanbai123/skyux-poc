@@ -1,0 +1,334 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-modal') {
+  --sky-override-modal-background-color: #fff;
+  --sky-override-modal-tiled-body-background-color: #{$sky-background-color-neutral-light};
+  --sky-override-modal-border: 1px solid #{$sky-border-color-neutral-medium};
+  --sky-override-modal-dock-bottom: #{-$sky-padding-plus-half};
+  --sky-override-modal-dock-margin-left-right-bottom: #{-$sky-margin-plus-half};
+  --sky-override-modal-dock-padding-top: #{$sky-padding-plus-half};
+  --sky-override-modal-dock-width: calc(100% + 30px);
+  --sky-override-modal-footer-top-border: none;
+  --sky-override-modal-full-page-margin-xs: 0;
+  --sky-override-modal-full-page-margin: 0;
+  --sky-override-modal-full-page-width: 100%;
+  --sky-override-modal-header-align-items: baseline;
+  --sky-override-modal-header-bottom-border: #{1px solid
+    $sky-border-color-neutral-light};
+  --sky-override-modal-header-padding: #{9px 3px 9px $sky-padding-plus-half};
+  --sky-override-modal-help-close-display: inline-block;
+  --sky-override-modal-margin: 20px auto;
+  --sky-override-modal-viewkept-toolbar-box-shadow: none;
+  --sky-override-modal-viewkept-toolbar-padding-horizontal: 10px;
+  --sky-override-modal-width-l: 900px;
+  --sky-override-modal-width-m: 600px;
+  --sky-override-modal-width-s: 300px;
+  --sky-override-modal-xs-margin: 30px #{$sky-margin} #{$sky-margin}
+    #{$sky-margin};
+}
+
+:host {
+  --sky-viewport-top: 0;
+  --sky-viewport-bottom: 0;
+  --sky-viewport-left: 0;
+  --sky-viewport-right: 0;
+}
+
+.sky-modal {
+  --sky-comp-override-list-header-background-color: initial;
+  border: var(
+    --sky-override-modal-border,
+    var(--sky-border-width-container-base) solid
+      var(--sky-color-border-container-base)
+  );
+  position: fixed;
+  width: auto;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: var(
+    --sky-override-modal-xs-margin,
+    var(--sky-comp-modal-space-offset-xs-top)
+      var(--sky-comp-modal-space-offset-xs-right)
+      var(--sky-comp-modal-space-offset-xs-bottom)
+      var(--sky-comp-modal-space-offset-xs-left)
+  );
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &:has(.sky-modal-content.sky-layout-host-fit) {
+    height: var(--sky-modal-content-max-height, 100%);
+  }
+}
+
+.sky-modal:focus {
+  outline-style: dotted;
+  outline-width: thin;
+  outline-offset: -1px;
+}
+
+.sky-modal-header:has(.sky-modal-header-content:empty) {
+  display: none;
+}
+
+.sky-modal-btn-help {
+  display: var(--sky-override-modal-help-close-display, none);
+}
+
+.sky-modal-full-page {
+  width: var(
+    --sky-override-modal-full-page-width,
+    calc(
+      100% - calc(
+          var(
+              --sky-override-modal-full-page-margin-xs,
+              var(--sky-comp-modal-fullscreen-space-offset-xs-right)
+            ) +
+            var(
+              --sky-override-modal-full-page-margin-xs,
+              var(--sky-comp-modal-fullscreen-space-offset-xs-left)
+            )
+        )
+    )
+  );
+  margin: var(
+    --sky-override-modal-full-page-margin-xs,
+    var(--sky-comp-modal-fullscreen-space-offset-xs-top)
+      var(--sky-comp-modal-fullscreen-space-offset-xs-right)
+      var(--sky-comp-modal-fullscreen-space-offset-xs-bottom)
+      var(--sky-comp-modal-fullscreen-space-offset-xs-left)
+  );
+}
+
+@media (min-width: $sky-screen-sm-min) {
+  .sky-modal:not(.sky-modal-full-page) {
+    margin: var(
+      --sky-override-modal-margin,
+      var(--sky-comp-modal-space-offset-sm-top) auto
+        var(--sky-comp-modal-space-offset-sm-bottom)
+    );
+  }
+
+  .sky-modal-small {
+    width: var(--sky-override-modal-width-s, var(--sky-size-width-modal-s));
+
+    .sky-modal-content,
+    .sky-modal-header,
+    .sky-modal-footer {
+      max-width: var(
+        --sky-override-modal-width-s,
+        var(--sky-size-width-modal-s)
+      );
+    }
+  }
+
+  .sky-modal-medium {
+    width: var(--sky-override-modal-width-m, var(--sky-size-width-modal-m));
+
+    .sky-modal-content,
+    .sky-modal-header,
+    .sky-modal-footer {
+      max-width: var(
+        --sky-override-modal-width-m,
+        var(--sky-size-width-modal-m)
+      );
+    }
+  }
+
+  .sky-modal-full-page {
+    width: var(
+      --sky-override-modal-full-page-width,
+      calc(
+        100% - calc(
+            var(
+                --sky-override-modal-full-page-margin,
+                var(--sky-comp-modal-fullscreen-space-offset-sm-left)
+              ) +
+              var(
+                --sky-override-modal-full-page-margin,
+                var(--sky-comp-modal-fullscreen-space-offset-sm-right)
+              )
+          )
+      )
+    );
+
+    margin: var(
+      --sky-override-modal-full-page-margin,
+      var(--sky-comp-modal-fullscreen-space-offset-sm-top)
+        var(--sky-comp-modal-fullscreen-space-offset-sm-right)
+        var(--sky-comp-modal-fullscreen-space-offset-sm-bottom)
+        var(--sky-comp-modal-fullscreen-space-offset-sm-left)
+    );
+  }
+}
+
+@media (min-width: 920px) {
+  .sky-modal-large {
+    width: var(--sky-override-modal-width-l, var(--sky-size-width-modal-l));
+
+    .sky-modal-content,
+    .sky-modal-header,
+    .sky-modal-footer {
+      max-width: var(
+        --sky-override-modal-width-l,
+        var(--sky-size-width-modal-l)
+      );
+    }
+  }
+}
+
+.sky-modal-content {
+  background-color: var(
+    --sky-override-modal-background-color,
+    var(--sky-color-background-container-base)
+  );
+  --sky-background-color-page-default: var(
+    --sky-override-modal-background-color,
+    var(--sky-color-background-container-base)
+  );
+
+  &:focus {
+    outline-style: dotted;
+    outline-width: thin;
+    outline-offset: -1px;
+  }
+
+  &.sky-layout-host-fit {
+    flex-grow: 1;
+    position: relative;
+  }
+}
+
+// the `tiledBody` input is deprecated and will be removed in a future major version
+.sky-modal-tiled .sky-modal-content {
+  background-color: var(
+    --sky-override-modal-tiled-body-background-color,
+    var(--sky-color-background-page)
+  );
+  --sky-background-color-page-default: var(
+    --sky-override-modal-tiled-body-background-color,
+    var(--sky-color-background-page)
+  );
+
+  ::ng-deep .sky-tile-title {
+    @include mixins.sky-subsection-heading();
+  }
+}
+
+.sky-modal-header {
+  padding: var(
+    --sky-override-modal-header-padding,
+    var(--sky-comp-modal-header-space-inset-top)
+      var(--sky-comp-modal-header-space-inset-right)
+      var(--sky-comp-modal-header-space-inset-bottom)
+      var(--sky-comp-modal-header-space-inset-left)
+  );
+  background-color: var(
+    --sky-override-modal-background-color,
+    var(--sky-color-background-container-base)
+  );
+  border-bottom: var(--sky-override-modal-header-bottom-border);
+
+  display: flex;
+  align-items: var(--sky-override-modal-header-align-items, center);
+
+  &.sky-modal-header-shadow-enabled {
+    border-bottom: var(
+      --sky-override-modal-header-bottom-border,
+      var(--sky-border-width-container-base)
+        var(--sky-border-style-container-overlay)
+        var(--sky-color-border-container-base)
+    );
+  }
+}
+
+.sky-modal-header-buttons {
+  // An extremely small value is needed to allow the
+  // buttons to wrap on extra-small breakpoints (<200px).
+  flex-shrink: 0.0001;
+
+  .sky-modal-btn-close {
+    margin-left: var(--sky-space-gap-text_action-l);
+  }
+}
+
+.sky-modal-header-content {
+  flex-grow: 1;
+}
+
+.sky-modal-header {
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.sky-modal-content {
+  overflow-y: auto;
+}
+
+.sky-modal-footer {
+  flex-shrink: 0;
+  z-index: 2;
+
+  &.sky-modal-footer-shadow-enabled {
+    border-top: var(
+      --sky-override-modal-footer-top-border,
+      var(--sky-border-width-container-base)
+        var(--sky-border-style-container-overlay)
+        var(--sky-color-border-container-base)
+    );
+  }
+}
+
+.sky-modal-full-page .sky-modal-content {
+  flex-grow: 1;
+}
+
+.sky-modal-content > ::ng-deep sky-dock {
+  bottom: var(--sky-override-modal-dock-bottom, 0);
+  margin-left: var(--sky-override-modal-dock-margin-left-right-bottom, initial);
+  margin-right: var(
+    --sky-override-modal-dock-margin-left-right-bottom,
+    initial
+  );
+  margin-bottom: var(
+    --sky-override-modal-dock-margin-left-right-bottom,
+    initial
+  );
+  padding-top: var(--sky-override-modal-dock-padding-top, initial);
+  width: var(--sky-override-modal-dock-width, 100%);
+}
+
+.sky-modal-viewkeeper {
+  .sky-modal-header {
+    box-shadow: none !important;
+  }
+
+  .sky-modal-content ::ng-deep sky-modal-content > .sky-viewkeeper-fixed {
+    box-shadow: var(
+      --sky-override-modal-viewkept-toolbar-box-shadow,
+      var(--sky-elevation-overflow)
+    );
+
+    > sky-toolbar .sky-toolbar-container {
+      background-color: var(
+        --sky-override-modal-background-color,
+        var(--sky-color-background-container-base)
+      );
+      --sky-background-color-page-default: var(
+        --sky-override-modal-background-color,
+        var(--sky-color-background-container-base)
+      );
+      padding-left: var(
+        --sky-override-modal-viewkept-toolbar-padding-horizontal,
+        var(--sky-comp-modal-header-space-inset-left)
+      );
+      padding-right: var(
+        --sky-override-modal-viewkept-toolbar-padding-horizontal,
+        var(--sky-comp-modal-header-space-inset-right)
+      );
+    }
+  }
+}

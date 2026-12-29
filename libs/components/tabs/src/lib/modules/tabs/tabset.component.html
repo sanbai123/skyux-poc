@@ -1,0 +1,106 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<div
+  class="sky-tabset"
+  role="tablist"
+  [attr.aria-label]="ariaLabel"
+  [attr.aria-labelledby]="ariaLabelledBy"
+  [ngClass]="
+    'sky-tabset-mode-' + tabDisplayMode + ' sky-tabset-style-' + tabStyle
+  "
+  (window:resize)="onWindowResize()"
+  (keydown.arrowright)="onRightKeyDown()"
+  (keydown.arrowleft)="onLeftKeyDown()"
+  (keydown.home)="onHomeKeyDown()"
+  (keydown.end)="onEndKeyDown()"
+>
+  <span class="sky-tabset-dropdown">
+    @if (tabDisplayMode === 'dropdown') {
+      <sky-dropdown buttonType="tab">
+        <sky-dropdown-button>
+          {{ dropdownTriggerButtonText }}
+        </sky-dropdown-button>
+        <sky-dropdown-menu>
+          @for (tabButton of tabButtons; track tabButton.buttonId) {
+            <sky-dropdown-item class="sky-tab-dropdown-menu-item">
+              <div
+                class="sky-tab-dropdown-item"
+                [ngClass]="{
+                  'sky-tab-dropdown-item-selected': tabButton.active
+                }"
+              >
+                <ng-container
+                  *ngTemplateOutlet="
+                    tabButtonTemplate;
+                    context: {
+                      $implicit: tabButton
+                    }
+                  "
+                />
+              </div>
+            </sky-dropdown-item>
+          }
+        </sky-dropdown-menu>
+      </sky-dropdown>
+    }
+  </span>
+  <span class="sky-tabset-tabs">
+    @for (tabButton of tabButtons; track tabButton.buttonId) {
+      <ng-container
+        *ngTemplateOutlet="
+          tabButtonTemplate;
+          context: {
+            $implicit: tabButton
+          }
+        "
+      />
+    }
+  </span>
+  <span class="sky-tabset-btns">
+    @if (newTab.observers.length > 0) {
+      <button
+        class="sky-btn sky-btn-icon sky-tabset-btn-new"
+        type="button"
+        [attr.aria-label]="'skyux_tab_add' | skyLibResources"
+        [skyThemeClass]="{
+          'sky-theme-margin-right-xs': 'default'
+        }"
+        (click)="onNewTabClick()"
+      >
+        <sky-icon iconName="add" />
+      </button>
+    }
+    @if (openTab.observers.length > 0) {
+      <button
+        class="sky-btn sky-btn-icon sky-tabset-btn-open"
+        type="button"
+        [attr.aria-label]="'skyux_tab_open' | skyLibResources"
+        [skyThemeClass]="{
+          'sky-theme-margin-right-xs': 'default'
+        }"
+        (click)="onOpenTabClick()"
+      >
+        <sky-icon iconName="folder-open" />
+      </button>
+    }
+  </span>
+</div>
+<ng-content />
+
+<ng-template #tabButtonTemplate let-tabButton>
+  <sky-tab-button
+    [active]="tabButton.active"
+    [ariaControls]="tabButton.ariaControls"
+    [buttonHref]="tabButton.buttonHref"
+    [buttonId]="tabButton.buttonId"
+    [buttonText]="tabButton.buttonText"
+    [buttonTextCount]="tabButton.buttonTextCount"
+    [closeable]="tabButton.closeable"
+    [disabled]="tabButton.disabled"
+    [tabIndex]="tabButton.tabIndex"
+    [tabStyle]="tabStyle"
+    [tabNumber]="tabButton.tabNumber"
+    [totalTabsCount]="tabButton.totalTabsCount"
+    (buttonClick)="onTabButtonClick(tabButton)"
+    (closeClick)="onTabCloseClick(tabButton)"
+  />
+</ng-template>

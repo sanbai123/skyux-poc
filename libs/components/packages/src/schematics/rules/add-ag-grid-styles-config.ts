@@ -1,0 +1,34 @@
+import { Rule } from '@angular-devkit/schematics';
+import { updateWorkspace } from '@schematics/angular/utility';
+import { builderHasStylesOption } from '../utility/builders';
+
+/**
+ * Adds stylesheets to the given targets' configuration.
+ */
+export function addAgGridStylesConfig(projectName: string): Rule {
+  const targetNames = ['build', 'test'];
+  return () =>
+    updateWorkspace((workspace) => {
+      const project = workspace.projects.get(projectName);
+      if (!project) {
+        console.log(`Could not find project: ${projectName}`);
+        return;
+      }
+
+      for (const targetName of targetNames) {
+        const target = project.targets.get(targetName);
+        if (!target || !builderHasStylesOption(target.builder)) {
+          continue;
+        }
+
+        target.options ??= {};
+        target.options['styles'] ??= [];
+        target.options['styles'] = [
+          ...new Set([
+            ...(target.options['styles'] as string[]),
+            '@skyux/ag-grid/css/sky-ag-grid.css',
+          ]),
+        ].sort((a, b) => a.localeCompare(b));
+      }
+    });
+}

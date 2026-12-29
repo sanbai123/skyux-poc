@@ -1,0 +1,38 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'scss/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-toolbar-container') {
+  --sky-override-toolbar-container-padding: #{$sky-padding-half $sky-padding 0};
+}
+
+.sky-toolbar-section {
+  display: flex;
+  flex-wrap: nowrap;
+  padding: var(
+    --sky-override-toolbar-container-padding,
+    var(
+      --sky-compat-toolbar-container-padding,
+      var(--sky-comp-override-toolbar-section-space-inset-top, 0)
+        var(--sky-comp-override-toolbar-section-space-inset-right, 0)
+        var(--sky-comp-toolbar-space-inset-bottom)
+        var(--sky-comp-override-toolbar-section-space-inset-left, 0)
+    )
+  );
+  min-height: $sky-toolbar-min-height;
+  align-items: center;
+  position: relative;
+  overflow-x: auto;
+}
+
+:host(:not(:first-child)) {
+  --sky-comp-override-toolbar-section-space-inset-top: var(
+    --sky-comp-toolbar-space-inset-top
+  );
+}
+
+.sky-toolbar-section-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}

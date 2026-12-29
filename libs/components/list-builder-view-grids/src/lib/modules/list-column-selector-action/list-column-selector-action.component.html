@@ -1,0 +1,13 @@
+@if (isInGridViewAndSecondary | async) {
+  <sky-list-secondary-action>
+    <button type="button" (click)="openColumnSelector()">
+      {{ 'skyux_grid_columns_button' | skyLibResources }}
+    </button>
+  </sky-list-secondary-action>
+}
+
+<ng-template #columnChooser>
+  @if (isInGridView | async) {
+    <sky-list-column-selector-button (click)="openColumnSelector()" />
+  }
+</ng-template>

@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 120px);
+  grid-template-rows: 120px;
+}

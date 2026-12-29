@@ -1,0 +1,28 @@
+<span
+  class="nav-anchor"
+  tabindex="0"
+  [id]="beforeAnchorId"
+  (focusin)="onAnchorFocus($event)"
+>
+</span>
+<div
+  #skyAgGridDiv
+  class="sky-ag-grid"
+  skyViewkeeperOmitShadow=".ag-body-horizontal-scroll"
+  tabindex="0"
+  [class.sky-ag-grid-top-scrollbar]="agGridContext()?.['enableTopScroll']"
+  [ngClass]="wrapperClasses()"
+  [id]="gridId"
+  [skyViewkeeper]="viewkeeperClasses()"
+  (keydown)="onGridKeydown($event)"
+  (keyup.escape)="onKeyUpEscape($event)"
+>
+  <ng-content />
+</div>
+<span
+  tabindex="0"
+  class="nav-anchor"
+  [id]="afterAnchorId"
+  (focusin)="onAnchorFocus($event)"
+>
+</span>

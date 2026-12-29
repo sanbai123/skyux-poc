@@ -1,0 +1,7 @@
+@for (item of itemsForDisplay; track item) {
+  @if (item.text) {
+    <ng-container>{{ item.text }}</ng-container>
+  } @else if (item.templateRef) {
+    <ng-container *ngTemplateOutlet="item.templateRef" />
+  }
+}

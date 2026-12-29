@@ -1,0 +1,43 @@
+<sky-button
+  ariaHasPopup="dialog"
+  class="sky-theme-margin-right-s"
+  data-sky-id="ok-confirm-button"
+  labelText="OK confirm"
+  (buttonClick)="openOKConfirm()"
+/>
+
+<sky-button
+  ariaHasPopup="dialog"
+  class="sky-theme-margin-right-s"
+  data-sky-id="two-action-confirm-button"
+  labelText="Confirm with two actions"
+  (buttonClick)="openTwoActionConfirm()"
+/>
+
+<sky-button
+  ariaHasPopup="dialog"
+  class="sky-theme-margin-right-s"
+  labelText="Confirm with three actions"
+  (buttonClick)="openThreeActionConfirm()"
+/>
+
+<sky-button
+  ariaHasPopup="dialog"
+  class="sky-theme-margin-right-s"
+  labelText="Confirm with delete button"
+  (buttonClick)="openDeleteConfirm()"
+/>
+
+@if (selectedAction()) {
+  @if (selectedText()) {
+    <p class="displayed-text">
+      You selected the "{{ selectedText() }}" button, which has an action of "{{
+        selectedAction()
+      }}."
+    </p>
+  } @else {
+    <p class="displayed-text">
+      You selected the "{{ selectedAction() }}" action.
+    </p>
+  }
+}

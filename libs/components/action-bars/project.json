@@ -1,0 +1,76 @@
+{
+  "name": "action-bars",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/components/action-bars/src",
+  "prefix": "sky",
+  "tags": ["component", "npm"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/libs/components/action-bars"],
+      "defaultConfiguration": "production",
+      "dependsOn": [
+        "^build",
+        {
+          "projects": ["core", "indicators", "popovers"],
+          "target": "build"
+        }
+      ],
+      "inputs": [
+        "buildInputs",
+        "^buildInputs",
+        "{workspaceRoot}/libs/components/action-bars/testing/src/**/*",
+        "!{workspaceRoot}/libs/components/action-bars/testing/src/**/*.spec.ts",
+        "!{workspaceRoot}/libs/components/action-bars/testing/src/**/fixtures/**/*"
+      ],
+      "options": {
+        "project": "libs/components/action-bars/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/components/action-bars/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/components/action-bars/tsconfig.lib.json"
+        }
+      }
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "tsConfig": "libs/components/action-bars/tsconfig.spec.json",
+        "karmaConfig": "libs/components/action-bars/karma.conf.js",
+        "styles": [
+          "libs/components/theme/src/lib/styles/sky.scss",
+          "libs/components/theme/src/lib/styles/themes/modern/styles.scss"
+        ],
+        "codeCoverage": true,
+        "codeCoverageExclude": ["**/fixtures/**"],
+        "polyfills": ["zone.js", "zone.js/testing"],
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["{workspaceRoot}"]
+        }
+      },
+      "configurations": {
+        "ci": {
+          "browsers": "ChromeHeadlessNoSandbox",
+          "codeCoverage": true,
+          "progress": false,
+          "sourceMap": true,
+          "watch": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "options": {
+        "lintFilePatterns": [
+          "{projectRoot}/src/**/*.ts",
+          "{projectRoot}/src/**/*.html"
+        ]
+      }
+    }
+  }
+}

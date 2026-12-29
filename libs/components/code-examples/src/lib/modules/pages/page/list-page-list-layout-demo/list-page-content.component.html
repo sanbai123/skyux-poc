@@ -1,0 +1,17 @@
+<sky-data-manager>
+  <div class="sky-theme-margin-bottom-xs">
+    <sky-data-manager-toolbar>
+      <sky-data-manager-toolbar-primary-item>
+        <sky-button ariaLabel="New dashboard" iconName="add" labelText="New" />
+      </sky-data-manager-toolbar-primary-item>
+      <sky-list-summary>
+        <sky-list-summary-item labelText="Dashboards" [value]="items.length" />
+      </sky-list-summary>
+    </sky-data-manager-toolbar>
+  </div>
+  <sky-data-view skyAgGridDataManagerAdapter viewId="gridView">
+    <sky-ag-grid-wrapper>
+      <ag-grid-angular [gridOptions]="gridOptions" />
+    </sky-ag-grid-wrapper>
+  </sky-data-view>
+</sky-data-manager>

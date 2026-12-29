@@ -1,0 +1,5 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+
+:host {
+  flex: 1;
+}

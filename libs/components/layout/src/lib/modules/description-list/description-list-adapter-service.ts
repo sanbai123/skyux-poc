@@ -1,0 +1,52 @@
+import {
+  ElementRef,
+  Injectable,
+  Renderer2,
+  RendererFactory2,
+  inject,
+} from '@angular/core';
+
+/**
+ * @internal
+ */
+@Injectable()
+export class SkyDescriptionListAdapterService {
+  #renderer: Renderer2;
+
+  constructor() {
+    this.#renderer = inject(RendererFactory2).createRenderer(undefined, null);
+  }
+
+  public getWidth(elementRef: ElementRef): number {
+    return elementRef.nativeElement.clientWidth;
+  }
+
+  public setResponsiveClass(element: ElementRef): void {
+    const nativeEl: any = element.nativeElement;
+    const width = this.getWidth(element);
+    const className = this.#getResponsiveClassName(width);
+
+    this.#renderer.removeClass(nativeEl, 'sky-responsive-container-xs');
+    this.#renderer.removeClass(nativeEl, 'sky-responsive-container-sm');
+    this.#renderer.removeClass(nativeEl, 'sky-responsive-container-md');
+
+    this.#renderer.addClass(nativeEl, className);
+  }
+
+  #getResponsiveClassName(width: number): string {
+    const xsBreakpointMaxPixels = 479;
+    const smBreakpointMinPixels = 480;
+    const smBreakpointMaxPixels = 767;
+
+    if (width <= xsBreakpointMaxPixels) {
+      return 'sky-responsive-container-xs';
+    } else if (
+      width >= smBreakpointMinPixels &&
+      width <= smBreakpointMaxPixels
+    ) {
+      return 'sky-responsive-container-sm';
+    } else {
+      return 'sky-responsive-container-md';
+    }
+  }
+}

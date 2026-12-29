@@ -1,0 +1,46 @@
+<sky-modal [headingText]="title">
+  <sky-modal-content>
+    <form [formGroup]="form" (submit)="modal.save()">
+      @for (field of fields; track field) {
+        <ng-container class="row">
+          @switch (title) {
+            @case ('Color') {
+              <div class="sky-form-group">
+                <label class="sky-control-label" [for]="input.id">{{
+                  field
+                }}</label>
+                <sky-colorpicker #colorPicker>
+                  <input
+                    #input="skyId"
+                    skyId
+                    type="text"
+                    [formControlName]="field"
+                    [skyColorpickerInput]="colorPicker"
+                  />
+                </sky-colorpicker>
+              </div>
+            }
+            @default {
+              <sky-input-box [labelText]="field">
+                <input type="text" [formControlName]="field" />
+              </sky-input-box>
+            }
+          }
+        </ng-container>
+      }
+    </form>
+  </sky-modal-content>
+  <sky-modal-footer>
+    <sky-button
+      buttonStyle="primary"
+      class="sky-margin-inline-sm"
+      labelText="Save"
+      (buttonClick)="modal.save()"
+    />
+    <sky-button
+      buttonStyle="link"
+      labelText="Close"
+      (buttonClick)="modal.close()"
+    />
+  </sky-modal-footer>
+</sky-modal>

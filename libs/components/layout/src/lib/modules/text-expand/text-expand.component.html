@@ -1,0 +1,25 @@
+<div
+  #container
+  class="sky-text-expand-container"
+  skyTransitionEndHandler
+  transitionPropertyToTrack="max-height"
+  [transitionTrigger]="isExpanded"
+  (transitionEnd)="animationEnd()"
+>
+  <span #text class="sky-text-expand-text" [id]="contentSectionId"></span>
+  @if (expandable) {
+    @if (!isExpanded) {
+      <span class="sky-text-expand-ellipsis">... </span>
+    }
+    <button
+      type="button"
+      class="sky-btn sky-btn-link-inline sky-text-expand-see-more"
+      [attr.aria-expanded]="isModal ? undefined : !!isExpanded"
+      [attr.aria-controls]="isModal ? undefined : contentSectionId"
+      [attr.aria-haspopup]="isModal ? 'dialog' : undefined"
+      (click)="textExpand()"
+    >
+      {{ buttonText }}
+    </button>
+  }
+</div>

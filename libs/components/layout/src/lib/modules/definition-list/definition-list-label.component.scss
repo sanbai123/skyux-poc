@@ -1,0 +1,10 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+
+:host {
+  flex: 0 0 90px;
+}
+
+.sky-definition-list-label {
+  margin-right: $sky-margin;
+  word-wrap: break-word;
+}

@@ -1,0 +1,208 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-dropdown-item') {
+  --sky-override-dropdown-item-active-class-background: #{$sky-background-color-neutral-light};
+  --sky-override-dropdown-item-border-radius: 0px;
+  --sky-override-dropdown-item-box-shadow: none;
+  --sky-override-dropdown-item-box-shadow-focus: none;
+  --sky-override-dropdown-item-color-background: transparent;
+  --sky-override-dropdown-item-color-text: #{$sky-text-color-default};
+  --sky-override-dropdown-item-disabled-color-background: transparent;
+  --sky-override-dropdown-item-disabled-color-text: var(
+    --sky-text-color-deemphasized
+  );
+  --sky-override-dropdown-item-disabled-box-shadow: none;
+  --sky-override-dropdown-item-disabled-font-size: 15px;
+  --sky-override-dropdown-item-disabled-font-style: italic;
+  --sky-override-dropdown-item-focus-visible-background: #{$sky-background-color-neutral-light};
+  --sky-override-dropdown-item-hover-background: #{$sky-background-color-neutral-light};
+  --sky-override-dropdown-item-margin: 4px;
+  --sky-override-dropdown-item-padding: 3px #{$sky-padding-double};
+}
+
+.sky-dropdown-item {
+  background-color: var(
+    --sky-override-dropdown-item-color-background,
+    --sky-color-background-action-tertiary-base
+  );
+  border: none;
+  display: block;
+  margin: var(--sky-override-dropdown-item-margin, 0);
+  min-width: 160px;
+  text-align: left;
+  transition: box-shadow var(--sky-global-duration-short);
+  --sky-comp-override-inline-link-text-decoration-line: var(
+    --sky-font-text_decoration-standalone_link-base
+  );
+  --sky-comp-override-inline-link-text-decoration-line-hover: var(
+    --sky-font-text_decoration-standalone_link-hover
+  );
+  --sky-comp-override-inline-link-text-decoration-line-active: var(
+    --sky-font-text_decoration-standalone_link-active
+  );
+  --sky-comp-override-inline-link-text-decoration-line-focus: var(
+    --sky-font-text_decoration-standalone_link-focus
+  );
+  --sky-comp-override-inline-link-text-decoration-line-disabled: var(
+    --sky-font-text_decoration-standalone_link-disabled
+  );
+
+  &.sky-dropdown-item-active {
+    a,
+    button {
+      background-color: var(
+        --sky-override-dropdown-item-active-class-background,
+        var(--sky-color-background-action-tertiary-active)
+      );
+    }
+  }
+
+  & > a,
+  & > button {
+    border-radius: var(
+      --sky-override-dropdown-item-border-radius,
+      var(--sky-border-radius-s)
+    );
+
+    background-color: var(
+      --sky-override-dropdown-item-color-background,
+      --sky-color-background-action-tertiary-base
+    );
+    box-shadow: var(
+      --sky-override-dropdown-item-box-shadow,
+      inset 0 0 0 var(--sky-border-width-action-base)
+        var(--sky-color-border-action-tertiary-base)
+    );
+    border: none;
+    color: var(
+      --sky-override-dropdown-item-color-text,
+      var(--sky-color-text-default)
+    );
+    cursor: pointer;
+    display: block;
+    padding: var(
+      --sky-override-dropdown-item-padding,
+      var(--sky-comp-dropdown-option-space-inset-top)
+        var(--sky-comp-dropdown-option-space-inset-left)
+        var(--sky-comp-dropdown-option-space-inset-bottom)
+        var(--sky-comp-dropdown-option-space-inset-right)
+    );
+    text-align: left;
+    width: 100%;
+
+    &:hover {
+      background-color: var(
+        --sky-override-dropdown-item-hover-background,
+        var(--sky-color-background-action-tertiary-hover)
+      );
+      box-shadow: var(
+        --sky-override-dropdown-item-box-shadow,
+        inset 0 0 0 var(--sky-border-width-action-hover)
+          var(--sky-color-border-action-tertiary-hover)
+      );
+    }
+
+    &:active {
+      background-color: var(
+        --sky-override-dropdown-item-color-background,
+        var(--sky-color-background-action-tertiary-active)
+      );
+      box-shadow: var(
+        --sky-override-dropdown-item-box-shadow,
+        inset 0 0 0 var(--sky-border-width-action-active)
+          var(--sky-color-border-action-tertiary-active)
+      );
+    }
+
+    &:focus-visible:not(:active) {
+      background-color: var(
+        --sky-override-dropdown-item-focus-visible-background,
+        var(--sky-color-background-action-tertiary-focus)
+      );
+      box-shadow: var(
+        --sky-override-dropdown-item-box-shadow-focus,
+        inset 0 0 0 var(--sky-border-width-action-focus)
+          var(--sky-color-border-action-tertiary-focus)
+      );
+    }
+
+    &[disabled] {
+      &,
+      &:hover,
+      &:focus-visible,
+      &:active {
+        box-shadow: var(
+          --sky-override-dropdown-item-disabled-box-shadow,
+          inset 0 0 0 var(--sky-border-width-action-disabled)
+            var(--sky-color-border-action-tertiary-disabled)
+        );
+        background-color: var(
+          --sky-override-dropdown-item-disabled-color-background,
+          var(--sky-color-background-action-tertiary-disabled)
+        );
+        color: var(
+          --sky-override-dropdown-item-disabled-color-text,
+          var(--sky-color-text-deemphasized)
+        );
+        cursor: default;
+        font-size: var(
+          --sky-override-dropdown-item-disabled-font-size,
+          inherit
+        );
+        font-style: var(
+          --sky-override-dropdown-item-disabled-font-style,
+          inherit
+        );
+
+        &:focus-visible {
+          box-shadow: var(
+            --sky-override-dropdown-item-disabled-box-shadow,
+            inset 0 0 0 var(--sky-border-width-action-disabled)
+              var(--sky-color-border-action-tertiary-disabled)
+          );
+        }
+      }
+    }
+  }
+}
+
+@include mixins.sky-theme-modern {
+  .sky-dropdown-item {
+    & > a,
+    & > button {
+      outline: none;
+    }
+
+    // Explicit pin: without this, the global .sky-theme-modern
+    // a:hover/:active rule (specificity (0,3,1)) unconditionally beats this
+    // component's own (0,1,1) color rule, since ViewEncapsulation.None means
+    // no attribute-selector boost applies here. Nesting under this
+    // already-modern-scoped mixin raises this to (0,4,1), safely above it.
+    // :not([disabled]) excludes disabled anchors entirely rather than
+    // competing with the disabled-state color rule — that rule is pinned
+    // separately below instead of relying on stylesheet order.
+    & > a:hover:not([disabled]),
+    & > a:active:not([disabled]) {
+      color: var(
+        --sky-override-dropdown-item-color-text,
+        var(--sky-color-text-default)
+      );
+    }
+
+    // Same reasoning as above, but for the disabled color: the shared
+    // .sky-dropdown-item > a[disabled]:hover rule (0,3,1, unscoped to
+    // .sky-theme-modern) previously tied the global rule's specificity
+    // exactly, so which one won depended on stylesheet injection order.
+    // Nesting under this mixin raises it to (0,4,1), guaranteeing the
+    // disabled color wins regardless of order.
+    & > a[disabled]:hover,
+    & > a[disabled]:active {
+      color: var(
+        --sky-override-dropdown-item-disabled-color-text,
+        var(--sky-color-text-deemphasized)
+      );
+    }
+  }
+}

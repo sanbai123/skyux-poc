@@ -1,0 +1,189 @@
+// @internal
+
+@use '../variables' as vars;
+@use 'variables' as compatVars;
+@use 'sass:color';
+
+@mixin sky-deemphasized {
+  font-family: compatVars.$sky-font-family;
+  color: var(--sky-text-color-deemphasized);
+  font-weight: 400;
+  font-size: compatVars.$sky-font-size-base;
+  font-style: italic;
+}
+
+@mixin sky-btn-tab {
+  background-color: transparent;
+  border: none;
+  border-radius: 4px 4px 0 0;
+  color: var(--sky-text-color-deemphasized);
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 600;
+  line-height: 1.8;
+  padding: compatVars.$sky-tab-btn-padding-top-bottom
+    compatVars.$sky-tab-btn-padding-left-right;
+
+  &:hover:not(.sky-btn-tab-disabled) {
+    background-color: var(--sky-background-color-neutral-light);
+    color: var(--sky-text-color-default);
+    text-decoration: none;
+  }
+
+  &.sky-btn-tab-disabled {
+    background-color: var(--sky-background-color-disabled);
+    cursor: not-allowed;
+    pointer-events: none;
+    outline: none;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--sky-text-color-deemphasized);
+      cursor: default;
+      text-decoration: none;
+    }
+  }
+}
+
+@mixin sky-btn-tab-selected {
+  background-color: var(--sky-background-color-primary-dark);
+  color: var(--sky-text-color-on-dark);
+
+  &:hover:not(.sky-btn-tab-disabled) {
+    background-color: var(--sky-background-color-primary-dark);
+    color: var(--sky-text-color-on-dark);
+  }
+}
+
+@mixin sky-danger {
+  content: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzIgMzIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGNsYXNzPSJza3ktaS1wYXRoLTEiIGQ9Ik0xNC4wNDM3IDMuMTgxODJDMTQuOTEzMiAxLjYwNjA2IDE3LjA4NjggMS42MDYwNiAxNy45NTYzIDMuMTgxODJMMjkuNjk0IDI0LjQ1NDVDMzAuNTYzNSAyNi4wMzAzIDI5LjQ3NjYgMjggMjcuNzM3NyAyOEg0LjI2MjI5QzIuNTIzMzcgMjggMS40MzY1NSAyNi4wMzAzIDIuMzA2MDEgMjQuNDU0NUwxNC4wNDM3IDMuMTgxODJaIiBmaWxsPSIjRUY0MDQ0Ii8+CjxwYXRoIGNsYXNzPSJza3ktaS1wYXRoLTIiIGQ9Ik0xNC42MTA0IDEwLjM4MzRIMTcuNDgxNkwxNy4xNjg3IDE4Ljc5NDVIMTQuOTIzM0wxNC42MTA0IDEwLjM4MzRaTTE1Ljk5MDggMjMuNjE2NkMxNS41NzM2IDIzLjYxNjYgMTUuMjE3OCAyMy40NjkzIDE0LjkyMzMgMjMuMTc0OEMxNC42NDExIDIyLjg4MDQgMTQuNSAyMi41MjQ1IDE0LjUgMjIuMTA3NEMxNC41IDIxLjY5MDIgMTQuNjQxMSAyMS4zMzQ0IDE0LjkyMzMgMjEuMDM5OUMxNS4yMTc4IDIwLjc0NTQgMTUuNTczNiAyMC41OTgyIDE1Ljk5MDggMjAuNTk4MkMxNi40MDggMjAuNTk4MiAxNi43NjM4IDIwLjc0NTQgMTcuMDU4MyAyMS4wMzk5QzE3LjM1MjggMjEuMzM0NCAxNy41IDIxLjY5MDIgMTcuNSAyMi4xMDc0QzE3LjUgMjIuNTI0NSAxNy4zNTI4IDIyLjg4MDQgMTcuMDU4MyAyMy4xNzQ4QzE2Ljc3NjEgMjMuNDY5MyAxNi40MjAyIDIzLjYxNjYgMTUuOTkwOCAyMy42MTY2WiIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4K');
+  display: inline-block;
+  width: var(--sky-size-icon-s, 16px);
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+@mixin sky-dropdown-item-btn {
+  background-color: transparent;
+  border: none;
+  color: var(--sky-text-color-default);
+  cursor: pointer;
+  display: block;
+  padding: 3px compatVars.$sky-padding-double;
+  text-align: left;
+  width: 100%;
+
+  &[disabled] {
+    color: var(--sky-text-color-deemphasized);
+
+    &:hover {
+      cursor: default;
+    }
+  }
+}
+
+@mixin sky-dropdown-item($encapsulate: true) {
+  background-color: transparent;
+  border: none;
+  display: block;
+  margin: 4px;
+  min-width: 160px;
+  text-align: left;
+  transition: background-color var(--sky-global-duration-short);
+
+  &.sky-dropdown-item-active,
+  &:hover {
+    a,
+    button {
+      background-color: var(--sky-background-color-neutral-light);
+    }
+  }
+
+  button[disabled],
+  a[disabled] {
+    cursor: default;
+    &:hover {
+      background-color: transparent;
+    }
+  }
+
+  @if ($encapsulate == true) {
+    ::ng-deep > button {
+      @include sky-dropdown-item-btn();
+    }
+  } @else {
+    & > button {
+      @include sky-dropdown-item-btn();
+    }
+  }
+}
+
+@mixin sky-field-status($status) {
+  @if ($status == 'active') {
+    box-shadow: 0 0 8px rgba(vars.$sky-highlight-color-info, 0.6);
+    border: 1px solid var(--sky-highlight-color-info);
+    outline: none;
+  }
+  @if ($status == 'invalid') {
+    box-shadow: 0 0 8px rgba(vars.$sky-highlight-color-danger, 0.6);
+    border: 1px solid var(--sky-highlight-color-danger);
+    outline: none;
+  }
+  @if ($status == 'success') {
+    box-shadow: 0 0 8px rgba(vars.$sky-highlight-color-success, 0.6);
+    border: 1px solid var(--sky-highlight-color-success);
+    outline: none;
+  }
+}
+
+@mixin sky-icon-button-borderless {
+  color: vars.$sky-text-color-deemphasized;
+  cursor: pointer;
+
+  &:hover {
+    color: color.adjust(vars.$sky-text-color-deemphasized, $lightness: -20%);
+    transition: color var(--sky-global-duration-short);
+
+    &[disabled],
+    &.sky-btn-disabled {
+      color: vars.$sky-text-color-deemphasized;
+    }
+  }
+}
+
+@mixin sky-focus-outline {
+  //default
+  outline: thin dotted;
+
+  //webkit
+  outline: -webkit-focus-ring-color auto 5px;
+}
+
+@mixin sky-required-field {
+  /* TODO: remove this fallback `content` line, once support for content alt text is added to firefox & safari */
+  content: '*';
+  content: '*' / '';
+  color: var(--sky-highlight-color-danger);
+  padding-left: compatVars.$sky-padding-half;
+}
+
+@mixin sky-screen-reader-only {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  position: absolute;
+  margin: -1px;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  outline: none;
+  white-space: nowrap;
+}
+
+@mixin sky-subsection-heading {
+  font-family: compatVars.$sky-font-family;
+  color: var(--sky-text-color-deemphasized);
+  font-weight: 300;
+  font-size: 19px;
+}

@@ -1,0 +1,16 @@
+<button
+  class="sky-chevron"
+  type="button"
+  [attr.aria-controls]="ariaControls"
+  [attr.aria-expanded]="ariaExpanded"
+  [attr.aria-label]="ariaLabel"
+  [disabled]="disabled"
+  [ngClass]="['sky-chevron-' + directionOrDefault]"
+  [skyThemeClass]="{
+    'sky-btn sky-btn-icon-borderless': 'modern'
+  }"
+  (click)="chevronClick($event)"
+  (keydown)="chevronKeyDown($event)"
+>
+  <sky-expansion-indicator [direction]="directionOrDefault" />
+</button>

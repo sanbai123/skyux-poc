@@ -1,0 +1,53 @@
+<sky-page layout="blocks">
+  <sky-page-header
+    pageTitle="Blocks page"
+    [parentLink]="{
+      label: 'Components',
+      permalink: {
+        route: {
+          commands: ['/']
+        }
+      }
+    }"
+  />
+  <sky-page-content>
+    <sky-fluid-grid gutterSize="medium">
+      <sky-row>
+        <sky-column [screenSmall]="8">
+          <sky-box class="sky-margin-stacked-xl" headingText="Box 1">
+            <sky-box-content>Box 1 content</sky-box-content>
+          </sky-box>
+        </sky-column>
+        <sky-column [screenSmall]="4">
+          <sky-box class="sky-margin-stacked-xl" headingText="Box 2">
+            <sky-box-content>Box 2 content</sky-box-content>
+          </sky-box>
+        </sky-column>
+      </sky-row>
+      <sky-row>
+        <sky-column [screenSmall]="8">
+          <sky-box class="sky-margin-stacked-xl" headingText="Box 3">
+            <sky-box-content>Box 3 content</sky-box-content>
+          </sky-box>
+        </sky-column>
+        <sky-column [screenSmall]="4">
+          <sky-box headingText="Box 4">
+            <sky-box-content>Box 4 content</sky-box-content>
+          </sky-box>
+        </sky-column>
+      </sky-row>
+    </sky-fluid-grid>
+  </sky-page-content>
+  <sky-page-links>
+    <sky-link-list
+      headingText="Related links"
+      [links]="linksLoading()"
+      (click)="linksLoading.set(linksLoading() ? undefined : 'loading')"
+    >
+      <sky-link-list-item>
+        <a href="/">Components</a>
+      </sky-link-list-item>
+    </sky-link-list>
+    <sky-modal-link-list headingText="Settings" [links]="settingsLinks" />
+  </sky-page-links>
+</sky-page>

@@ -1,0 +1,30 @@
+<div class="sky-chart-header">
+  @if (!headingHidden()) {
+    <sky-chart-heading
+      [headingLevel]="headingLevel()"
+      [headingStyle]="headingStyle()"
+      [headingText]="headingText()"
+      [helpKey]="helpKey()"
+      [helpPopoverContent]="helpPopoverContent()"
+      [helpPopoverTitle]="helpPopoverTitle()"
+    />
+    @if (subheadingText(); as subheadingText) {
+      <sky-chart-subheading [subheadingText]="subheadingText" />
+    }
+  }
+</div>
+<figure
+  class="sky-chart-content"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  [attr.aria-label]="figureLabel()"
+  [class.sky-chart-content-loading]="loading()"
+>
+  <sky-wait [isWaiting]="loading()" />
+  <ng-content />
+</figure>
+@if (!loading()) {
+  <sky-chart-controls
+    class="sky-chart-controls"
+    [headingText]="headingText()"
+  />
+}

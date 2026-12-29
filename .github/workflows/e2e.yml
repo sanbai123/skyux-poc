@@ -1,0 +1,623 @@
+name: E2E
+
+on:
+  pull_request_target:
+  push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'push' && github.run_number || github.event.pull_request.number || github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  CYPRESS_VERIFY_TIMEOUT: 120000
+  GH_PAGES_OWNER: blackbaud
+  PERCY_BROWSER_EXECUTABLE: /usr/bin/chromium
+  PERCY_COMMIT: ${{ github.sha }}
+  PERCY_SKIP_UPDATE_CHECK: 'true'
+  PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+  PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
+  SB_CHROMIUM_PATH: /usr/bin/chromium
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  environment-check:
+    name: Environment Check
+    if: ${{ !startsWith( github.head_ref || github.ref_name, 'release-please--' ) && !contains( github.event.pull_request.labels.*.name, 'skip e2e' ) }}
+    runs-on: ubuntu-slim
+    environment: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && 'e2e-external-contribution' || 'e2e-team-members' }}
+    steps:
+      - name: Environment approved
+        run: echo "Approved to run E2E tests"
+
+  install-deps:
+    name: Install and cache dependencies
+    if: ${{ !startsWith( github.head_ref || github.ref_name, 'release-please--' ) && !contains( github.event.pull_request.labels.*.name, 'skip e2e' ) }}
+    needs: environment-check
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-install-deps-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}
+      cancel-in-progress: true
+    outputs:
+      node-version: ${{ steps.setup-node.outputs.node-version }}
+      parameters: ${{ steps.parameters.outputs.parameters }}
+      pr-number: ${{ steps.set-shas.outputs.pr-number }}
+      pr-labels: ${{ steps.set-shas.outputs.pr-labels }}
+      base: ${{ steps.set-shas.outputs.base }}
+      base-branch: ${{ steps.set-shas.outputs.base-branch }}
+      head: ${{ steps.set-shas.outputs.head }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          # Assume the environment-check requires fork PR code to be vetted and trusted.
+          allow-unsafe-pr-checkout: true
+      - uses: actions/setup-node@v7
+        id: setup-node
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - name: npm install
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Derive appropriate SHAs for base and head for `nx affected` commands
+        id: set-shas
+        uses: ./.github/actions/nx-set-shas
+        with:
+          workflow-id: e2e.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set workflow parameters
+        id: parameters
+        shell: bash
+        run: |
+          set -exo pipefail
+          if [ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]; then
+            echo -n parameters= >> $GITHUB_OUTPUT
+            npx skyux-dev e2e-workflow --workflowTrigger=pull_request --pr="$PR_NUMBER" >> $GITHUB_OUTPUT
+          else
+            echo -n parameters= >> $GITHUB_OUTPUT
+            npx skyux-dev e2e-workflow --pr="$PR_NUMBER" >> $GITHUB_OUTPUT
+          fi
+        env:
+          PR_NUMBER: ${{ steps.set-shas.outputs.pr-number }}
+      - name: Show workflow parameters
+        run: |
+          echo 'Using workflow parameters:'
+          echo ''
+          echo "$PARAMETERS" | jq
+        env:
+          PARAMETERS: ${{ steps.parameters.outputs.parameters }}
+
+  build-storybook:
+    name: Build Project Storybook
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-build-storybook--${{ matrix.project }}-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}
+      cancel-in-progress: true
+    needs: install-deps
+    strategy:
+      # If one build fails, do not cancel other builds.
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.install-deps.outputs.parameters).projects }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          # Assume the environment-check requires fork PR code to be vetted and trusted.
+          allow-unsafe-pr-checkout: true
+        if: ${{ matrix.project != 'skip' }}
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+        if: ${{ matrix.project != 'skip' }}
+      - name: npm install
+        if: ${{ matrix.project != 'skip' }}
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Build ${{ matrix.project }}
+        run: npx nx run ${{ matrix.project }}:build-storybook:ci --no-parallel
+        if: ${{ matrix.project != 'skip' }}
+      - name: Upload storybook artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.project }}
+          path: ./dist/storybook/${{ matrix.project }}
+          retention-days: 1
+          if-no-files-found: error
+        if: ${{ matrix.project != 'skip' }}
+      - name: Skip
+        run: |
+          echo 'No storybook to build'
+        if: ${{ matrix.project == 'skip' }}
+
+  build-apps:
+    name: Build Apps
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-build-apps--${{ matrix.app }}-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}
+      cancel-in-progress: true
+    needs: install-deps
+    strategy:
+      # If one build fails, do not cancel other builds.
+      fail-fast: false
+      matrix:
+        app:
+          - code-examples-playground
+          - integration
+          - playground
+    env:
+      NX_BASE: ${{ needs.install-deps.outputs.base }}
+      NX_HEAD: ${{ needs.install-deps.outputs.head }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          # Assume the environment-check requires fork PR code to be vetted and trusted.
+          allow-unsafe-pr-checkout: true
+        if: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo == 'skyux-pr-preview' }}
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+        if: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo == 'skyux-pr-preview' }}
+      - name: npm install
+        if: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo == 'skyux-pr-preview' }}
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Build ${{ matrix.app }}
+        run: |
+          npx nx build ${{ matrix.app }} \
+            --baseHref="https://blackbaud.github.io/skyux-pr-preview/${{ needs.install-deps.outputs.pr-number }}/${{ matrix.app }}/" \
+            --no-parallel
+        env:
+          # Fork code must not write to the shared Nx Cloud cache.
+          NX_CLOUD_ACCESS_TOKEN: ${{ (github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository) && secrets.NX_CLOUD_ACCESS_TOKEN || '' }}
+        if: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo == 'skyux-pr-preview' && matrix.app != 'dep-graph' }}
+      - name: Build ${{ matrix.app }}
+        run: npx nx dep-graph --file=dist/apps/dep-graph/index.html
+        env:
+          # Fork code must not write to the shared Nx Cloud cache.
+          NX_CLOUD_ACCESS_TOKEN: ${{ (github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository) && secrets.NX_CLOUD_ACCESS_TOKEN || '' }}
+        if: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo == 'skyux-pr-preview' && matrix.app == 'dep-graph' }}
+      - name: Upload app artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.app }}
+          path: ./dist/apps/${{ matrix.app }}
+          retention-days: 1
+          if-no-files-found: error
+        if: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo == 'skyux-pr-preview' }}
+      - name: Skip
+        run: echo "Skip building ${{ matrix.app }} app. Only Storybook is published on branch builds."
+        if: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo != 'skyux-pr-preview' }}
+
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-publish-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}
+      cancel-in-progress: true
+    needs:
+      - install-deps
+      - build-storybook
+      - build-apps
+    # The parameters are generated by PR code, so pass them to scripts as data.
+    env:
+      GH_PAGES_REPO: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo }}
+      PROJECTS_JSON: ${{ fromJson(needs.install-deps.outputs.parameters).projectsJson }}
+      PR_NUMBER: ${{ needs.install-deps.outputs.pr-number }}
+      STORYBOOKS_PATH: ${{ fromJson(needs.install-deps.outputs.parameters).storybooksPath }}
+    steps:
+      - name: Validate publish parameters
+        # These choose the repo the token writes to and where artifacts are extracted.
+        run: |
+          case "$GH_PAGES_REPO" in skyux-pr-preview|skyux-storybook) ;; *) echo "::error::Unexpected ghPagesRepo."; exit 1 ;; esac
+          [[ "$STORYBOOKS_PATH" =~ ^storybooks/([0-9a-z][0-9a-z.-]*/)?$ ]] || { echo "::error::Unexpected storybooksPath."; exit 1; }
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          repository: ${{ github.repository }}
+          ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && github.base_ref || github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          # Assume the environment-check requires fork PR code to be vetted and trusted.
+          allow-unsafe-pr-checkout: true
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - name: npm install
+        if: ${{ matrix.project != 'skip' }}
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: ./dist/${{ fromJson(needs.install-deps.outputs.parameters).storybooksPath }}
+      - name: Move apps
+        # All the artifacts are downloaded into one folder, so we need to move them into the correct folders.
+        if: ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo == 'skyux-pr-preview' }}
+        # Setting the shell so this step can run as-is on Windows or Linux.
+        shell: bash
+        run: |
+          mkdir -p ./dist/apps
+          for app in code-examples-playground dep-graph integration playground
+          do
+            if [ -d "./dist/${STORYBOOKS_PATH}${app}" ]
+            then
+              mv "./dist/${STORYBOOKS_PATH}${app}" "./dist/apps/${app}"
+            fi
+          done
+          # Do not include any percy logs.
+          rm -rf "./dist/${STORYBOOKS_PATH}"percy-*
+      - name: Generate Storybook Composition
+        shell: bash
+        run: |
+          npx nx g @skyux-sdk/e2e-schematics:storybook-composition \
+            --projectsJson="${PROJECTS_JSON}" \
+            --baseUrl="../${STORYBOOKS_PATH}"
+      - name: Build Storybook Composition
+        run: npx nx run storybook:build-storybook:ci --outputDir=dist/storybook --no-parallel
+      - name: Checkout ${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo }}
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.GH_PAGES_OWNER }}/${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo }}
+          ref: 'main'
+          fetch-depth: 1
+          path: ./dist/${{ fromJson(needs.install-deps.outputs.parameters).ghPagesRepo }}
+          token: ${{ secrets.GH_PREVIEW_PAGES_TOKEN }}
+      - name: Publish preview and comment on PR
+        run: |
+          npx skyux-dev publish-storybook \
+            --workingDirectory="./dist/${GH_PAGES_REPO}" \
+            --pr="${PR_NUMBER}"
+        env:
+          # Scoped to the preview repos and PR comments on this repo.
+          GITHUB_TOKEN: ${{ secrets.GH_PREVIEW_PAGES_TOKEN }}
+
+  e2e:
+    name: End to end tests
+    runs-on: ubuntu-latest
+    # Baseline branches should complete the E2E jobs so Percy does not get stuck https://www.browserstack.com/question/61332
+    concurrency:
+      group: ${{ github.workflow }}-e2e--${{ matrix.project }}-${{ github.event.pull_request.number || github.head_ref || format('{0}-{1}', github.run_id, github.run_attempt) }}
+      cancel-in-progress: ${{ github.event_name != 'push' }}
+    needs: install-deps
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.install-deps.outputs.parameters).e2eTargets }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          # Assume the environment-check requires fork PR code to be vetted and trusted.
+          allow-unsafe-pr-checkout: true
+        if: ${{ matrix.project != 'skip' }}
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+        if: ${{ matrix.project != 'skip' }}
+      - name: npm install
+        if: ${{ matrix.project != 'skip' }}
+        run: |
+          npm ci
+          npx cypress install
+      - name: Build e2e-schematics
+        # Used by .github/actions/e2e-affected/action.yml. Built, not cached: pull_request_target runs can write
+        # the base branch's cache, and this job runs the output with Percy tokens.
+        if: ${{ matrix.project != 'skip' }}
+        run: 'npx nx build e2e-schematics --no-parallel'
+      - name: Check if ${{ matrix.project }} is affected
+        if: ${{ matrix.project != 'skip' }}
+        uses: ./.github/actions/e2e-affected
+        id: affected
+        with:
+          branch: ${{ github.head_ref || github.ref_name }}
+          base: ${{ needs.install-deps.outputs.base }}
+          head: ${{ needs.install-deps.outputs.head }}
+          project: ${{ matrix.project }}
+          percy-token: ${{ secrets[startsWith(matrix.token, 'PERCY_TOKEN_') && matrix.token || 'PERCY_TOKEN_UNSET'] }}
+          allow-deleted-screenshots: ${{ contains( fromJSON( needs.install-deps.outputs.pr-labels ), 'screenshot removed' ) }}
+      - name: Verify Cypress
+        run: npx cypress verify
+        if: ${{ matrix.project != 'skip' && steps.affected.outputs.affected == 'true' }}
+      - name: Percy ${{ matrix.project }}
+        shell: bash
+        run: |
+          set +e
+          set +o pipefail
+
+          echo '# PERCY_TARGET_BRANCH' $PERCY_TARGET_BRANCH
+          echo '# PERCY_TARGET_COMMIT' $PERCY_TARGET_COMMIT
+
+          separator() {
+            echo ''; echo $(printf "=%.s" {1..80}); echo '';
+          }
+
+          check_logs() {
+            separator
+            echo -n "Checking for finalized build: "
+            grep -E '^\[percy] Finalized build ' "$PERCY_LOG_PATH" || true
+            FINALIZED=$(grep -cE '^\[percy] Finalized build ' "$PERCY_LOG_PATH")
+            echo -n "Checking exit code: "
+            grep -E ' exited with status: 0$' "$PERCY_LOG_PATH" || true
+            SUCCESS=$(grep -cE ' exited with status: 0$' "$PERCY_LOG_PATH")
+            echo -n "Checking for snapshot errors: "
+            grep -E 'Encountered an error (taking|uploading) snapshot' "$PERCY_LOG_PATH" || true
+            SNAPSHOT_ERRORS=$(grep -cE 'Encountered an error (taking|uploading) snapshot' "$PERCY_LOG_PATH" || true)
+            separator
+          }
+
+          # Timing setting recommended by https://docs.percy.io/docs/cypress#missing-assets
+          npx percy exec -t 350 -- nx e2e ${{ matrix.project }} -c ci --no-parallel 2>&1 | tee "$PERCY_LOG_PATH"
+          RESULT=$?
+          check_logs
+          if [ $RESULT -ne 0 ] || [ $SUCCESS -eq 0 ] || [ $FINALIZED -eq 0 ]; then
+            RETRY=$(grep -cE '(This is likely a client error|Error: Can only finalize pending builds|Module loop: this module is already being loaded|Failed to connect to the bus: Could not parse server address: Unknown address type)' "$PERCY_LOG_PATH")
+            if [ $RETRY -gt 0 ] || [ $FINALIZED -eq 0 ]; then
+              echo "Retrying..."
+              separator
+              set -eo pipefail
+              npx percy exec -t 350 -- nx e2e ${{ matrix.project }} -c ci --no-parallel 2>&1 | tee "$PERCY_LOG_PATH"
+              check_logs
+              if [ $SUCCESS -eq 0 ]; then
+                echo "Test failed."
+                exit 1
+              fi
+              if [ $FINALIZED -eq 0 ]; then
+                echo "Unable to finalize Percy build."
+                exit 1
+              fi
+            else
+              echo "Exiting."
+              exit 1
+            fi
+          fi
+          # Snapshots are posted asynchronously, so Percy errors do not fail the Cypress test that took them.
+          if [ $SNAPSHOT_ERRORS -gt 0 ]; then
+            echo "Percy failed to process one or more snapshots."
+            exit 1
+          fi
+          # Extract the Percy build number from the log
+          node -e "const wf = require('./dist/libs/sdk/e2e-schematics/src/workflow/index.js'); console.log(wf.readPercyBuildNumberFromLogFile(process.env.PERCY_LOG_PATH) ?? '');" > ${{ runner.temp }}/percy-build-${{ matrix.project }}.txt
+        env:
+          PERCY_LOG_PATH: ${{ runner.temp }}/percy-${{ matrix.project }}.log
+          PERCY_TARGET_BRANCH: ${{ needs.install-deps.outputs.base-branch }}
+          PERCY_TARGET_COMMIT: ${{ steps.affected.outputs.percy_target_commit }}
+          PERCY_BRANCH: ${{ github.head_ref || github.ref_name }}
+          PERCY_COMMIT: ${{ needs.install-deps.outputs.head }}
+          PERCY_TOKEN: ${{ secrets[startsWith(matrix.token, 'PERCY_TOKEN_') && matrix.token || 'PERCY_TOKEN_UNSET'] }}
+          TERM: 'xterm-256color'
+        if: ${{ matrix.project != 'skip' && steps.affected.outputs.affected == 'true' }}
+      - name: Upload logs
+        uses: actions/upload-artifact@v7
+        if: ${{ matrix.project != 'skip' && steps.affected.outputs.affected == 'true' && !cancelled() }}
+        with:
+          name: percy-log-${{ matrix.project }}.log
+          path: ${{ runner.temp }}/percy-log-${{ matrix.project }}.log
+          retention-days: 4
+      - name: Upload build number
+        uses: actions/upload-artifact@v7
+        if: ${{ matrix.project != 'skip' }}
+        with:
+          name: percy-build-${{ matrix.project }}.txt
+          path: ${{ runner.temp }}/percy-build-${{ matrix.project }}.txt
+          retention-days: 1
+      - name: Upload error screenshots
+        uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: cypress-screenshots-${{ matrix.project }}
+          path: ./dist/cypress/${{ matrix.root }}/screenshots
+          retention-days: 4
+      - name: Skip
+        run: |
+          echo "Skip E2E. No E2E changes detected."
+        if: ${{ matrix.project == 'skip' }}
+
+  verify:
+    name: E2E Visual Review
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-verify-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}
+      cancel-in-progress: false
+    needs:
+      - install-deps
+      - e2e
+      - publish
+    if: ${{ always() && !startsWith( github.head_ref || github.ref_name, 'release-please--' ) && !contains( github.event.pull_request.labels.*.name, 'skip e2e' ) }}
+    steps:
+      - uses: actions/github-script@v9
+        if: ${{ job.status == 'cancelled' || contains(needs.*.result, 'cancelled') }}
+        with:
+          script: 'core.setFailed("Cancelled.");'
+      - uses: actions/github-script@v9
+        if: ${{ contains(needs.*.result, 'skipped') }}
+        with:
+          script: 'core.setFailed("Skipped a step.");'
+      - uses: actions/github-script@v9
+        if: ${{ contains(needs.*.result, 'failure') }}
+        with:
+          script: 'core.setFailed("Failed.");'
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          repository: ${{ github.repository }}
+          ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && github.base_ref || github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          # Assume the environment-check requires fork PR code to be vetted and trusted.
+          allow-unsafe-pr-checkout: true
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - name: npm install
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Build e2e-schematics
+        run: 'npx nx build e2e-schematics --no-parallel'
+      - name: Download Percy Build Numbers
+        uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/percy-builds
+          pattern: percy-build-*
+          merge-multiple: true
+      - name: Show Percy Build Numbers
+        id: percy-build-count
+        run: |
+          echo 'Percy build numbers:'
+          BUILD_COUNT=$(ls -1 ${{ runner.temp }}/percy-builds/* | wc -l)
+          echo "percy-build-count=$BUILD_COUNT" >> $GITHUB_OUTPUT
+          if [ $BUILD_COUNT -eq 0 ]; then
+            echo 'No Percy builds found.';
+          else
+            ls -l ${{ runner.temp }}/percy-builds/*
+            echo ''
+            for f in ${{ runner.temp }}/percy-builds/*; do
+              echo "$f: "
+              cat $f
+            done
+          fi
+      - uses: actions/github-script@v9
+        name: Verify E2E Visual Review
+        id: verify-e2e
+        env:
+          E2E_PARAMETERS: ${{ needs.install-deps.outputs.parameters }}
+          PERCY_API: ${{ secrets.PERCY_API }}
+        with:
+          script: |
+
+            const anyFailures = ${{ contains(needs.*.outcome, 'failure') }};
+            if (anyFailures) {
+              core.setFailed(`Job failed. Skipping visual review.`);
+            } else {
+              // The parameters are generated by PR code, so read them as data.
+              const e2eProjects = JSON.parse(process.env.E2E_PARAMETERS).e2eTargets.map(project => project.project);
+              const { verifyE2e } = require('./dist/libs/sdk/e2e-schematics/src/workflow');
+
+              const options = {
+                method: 'GET',
+                headers: {
+                  Authorization: `Token ${process.env.PERCY_API}`
+                }
+              };
+
+              const listJobsForWorkflowRun = async () => {
+                try {
+                  const jobs = await github.paginate('GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs', {
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    run_id: context.runId,
+                    filter: 'latest',
+                    // GitHub returns a 502 when a page of these jobs takes over
+                    // about 10 seconds to build, so keep pages small.
+                    per_page: 30,
+                    headers: { 'X-GitHub-Api-Version': '2022-11-28' }
+                  });
+                  return [jobs];
+                } catch (e) {
+                  core.warning(`Error getting workflow jobs for this run: ${e}`);
+                  return [];
+                }
+              }
+              const downloadJobLogs = async (job_id) => {
+                try {
+                  return await github.rest.actions.downloadJobLogsForWorkflowRun({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    job_id,
+                  });
+                } catch (e) {
+                  core.warning(`Error getting logs for job ${job_id}: ${e}`);
+                  return '';
+                }
+              }
+
+              const globPattern = await glob.create('${{ runner.temp }}/percy-builds/percy-build-*.txt');
+              const buildIdFiles = await globPattern.glob()
+
+              // Fetch the PR's labels live rather than trusting
+              // needs.install-deps.outputs.pr-labels, which is frozen from
+              // when this workflow run started. This lets a re-run of just
+              // this job (e.g. triggered by e2e-screenshot-removed-check.yml
+              // after the "screenshot removed" label is added or removed)
+              // reflect the PR's current labels instead of stale ones.
+              const isPush = ${{ github.event_name == 'push' }};
+              const prNumber = ${{ toJSON(needs.install-deps.outputs.pr-number) }};
+              const currentLabels = isPush
+                ? []
+                : await github.paginate(
+                    github.rest.issues.listLabelsOnIssue,
+                    {
+                      owner: context.repo.owner,
+                      repo: context.repo.repo,
+                      issue_number: Number(prNumber),
+                    },
+                    (response) => response.data.map((label) => label.name)
+                  );
+              const allowMissingScreenshots =
+                isPush || currentLabels.includes('screenshot removed');
+
+              await verifyE2e(
+                e2eProjects,
+                buildIdFiles,
+                core,
+                { listJobsForWorkflowRun, downloadJobLogs },
+                allowMissingScreenshots,
+                (url) => fetch(url, options),
+                (number) => process.exit(number)
+              );
+            }
+
+      - name: Notify Slack (failure)
+        if: ${{ failure() && steps.verify-e2e.outputs.shouldAlertSlack != 'false' && !steps.verify-e2e.outputs.missingScreenshots }}
+        uses: rtCamp/action-slack-notify@e31e87e03dd19038e411e38ae27cbad084a90661 # https://github.com/rtCamp/action-slack-notify/releases/tag/v2.3.3
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_COLOR: 'fail'
+          SLACK_MESSAGE: 'E2E job failed on `${{ github.head_ref || github.ref_name }}` branch, details: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+          SLACK_ICON_EMOJI: ':github:'
+          SLACK_USERNAME: GitHub
+          # #cor-skyux-notifications
+          SLACK_CHANNEL: C01GY7ZP4HM
+          SLACK_FOOTER: 'Blackbaud Sky Build User'
+      - name: Notify Slack (missing screenshots)
+        if: ${{ failure() && steps.verify-e2e.outputs.missingScreenshots }}
+        uses: rtCamp/action-slack-notify@e31e87e03dd19038e411e38ae27cbad084a90661 # https://github.com/rtCamp/action-slack-notify/releases/tag/v2.3.3
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_COLOR: 'fail'
+          SLACK_MESSAGE: 'E2E missing screenshots on `${{ github.head_ref || github.ref_name }}` branch, details: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} 🧐 ${{ steps.verify-e2e.outputs.missingScreenshots }}'
+          SLACK_ICON_EMOJI: ':github:'
+          SLACK_USERNAME: GitHub
+          # #cor-skyux-notifications
+          SLACK_CHANNEL: C01GY7ZP4HM
+          SLACK_FOOTER: 'Blackbaud Sky Build User'

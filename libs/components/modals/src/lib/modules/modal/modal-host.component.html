@@ -1,0 +1,8 @@
+<div
+  class="sky-modal-host-backdrop"
+  [hidden]="modalCount() === 0"
+  [ngStyle]="{
+    zIndex: backdropZIndex()
+  }"
+></div>
+<div #target></div>

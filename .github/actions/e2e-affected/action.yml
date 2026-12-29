@@ -1,0 +1,144 @@
+name: E2E Affected Check
+description: 'Check if e2e tests are affected by the changes since the last visual snapshot'
+inputs:
+  project:
+    description: 'The name of the project'
+    required: true
+  branch:
+    description: 'The branch name for this run'
+    required: true
+  base:
+    description: 'The base commit to compare against'
+    required: true
+  head:
+    description: 'The head commit to compare with'
+    required: true
+  percy-token:
+    description: 'The Percy API token'
+    required: true
+  allow-deleted-screenshots:
+    description: 'Whether to allow deleted screenshots'
+    required: false
+    default: 'false'
+outputs:
+  affected:
+    description: 'Whether the e2e tests are affected by the changes'
+    value: ${{ steps.affected.outputs.affected }}
+  percy_target_commit:
+    description: 'The target commit to use as the base for Percy'
+    value: ${{ steps.affected.outputs.percy_target_commit }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Check if e2e tests are affected by the changes
+      id: affected
+      uses: actions/github-script@v9
+      with:
+        script: |
+          const percyToken = ${{ toJson(inputs.percy-token) }};
+          const project = ${{ toJson(inputs.project) }};
+          const branch = ${{ toJson(inputs.branch) }};
+          const base = ${{ toJson(inputs.base) }};
+          const head = ${{ toJson(inputs.head) }};
+          const allowDeletedScreenshots = ${{ toJson(inputs.allow-deleted-screenshots) }};
+
+          if (percyToken.trim() === '') {
+            core.warning(`
+              The secret PERCY_TOKEN_${project.toUpperCase()} is not set. Unabled to check for previous run.
+
+              Generate a project token at https://percy.io/82a32315/web/skyux-${project}/settings and add it to https://github.com/${{ github.repository }}/settings/secrets/actions\n`);
+            core.setOutput('affected', 'true');
+            process.exit(0);
+          }
+
+          const options = {
+            method: 'GET',
+            headers: {
+              Authorization: `Token ${percyToken}`
+            }
+          };
+
+          // Find commits that ran through the e2e workflow on the PR branch. Only
+          // commits still in the branch's history count; a build for a commit that
+          // was force-pushed away says nothing about the current head.
+          const isAncestorOfHead = (sha) =>
+            exec.exec('git', ['merge-base', '--is-ancestor', sha, head], { ignoreReturnCode: true, silent: true })
+              .then((code) => code === 0);
+          const prBranchCommitsBuilt = await github.rest.actions.listWorkflowRuns({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            workflow_id: 'e2e.yml',
+            branch,
+            status: 'completed',
+          })
+            .then(({data}) => data.workflow_runs.map(run => run.head_sha).filter(Boolean))
+            .then(async (shas) => {
+              const kept = [];
+              for (const sha of shas) {
+                if (await isAncestorOfHead(sha)) {
+                  kept.push(sha);
+                }
+              }
+              return kept;
+            })
+            .catch(() => []);
+
+          // Getting 500 commits to the base branch, looking for one where this e2e test was affected and run.
+          const targetBranchCommits = await exec.getExecOutput('git', ['log', '--format=%H', '-500', base])
+            .then(({stdout}) => stdout.trim().split('\n'))
+            .catch(() => []);
+
+          const { getLastGoodPercyBuild, getPercyTargetCommit } = require('./dist/libs/sdk/e2e-schematics/src/workflow');
+          const targetCommit = await getPercyTargetCommit(
+            `skyux-${project}`,
+            targetBranchCommits,
+            core,
+            (url) => fetch(url, options)
+          )
+            .catch(() => '');
+          core.setOutput('percy_target_commit', targetCommit);
+          const { lastGoodCommit, buildId } = await getLastGoodPercyBuild(
+            `skyux-${project}`,
+            prBranchCommitsBuilt,
+            allowDeletedScreenshots !== 'false',
+            core,
+            (url) => fetch(url, options)
+          );
+
+          if (!lastGoodCommit) {
+            core.info('No good Percy test found, running e2e tests');
+            core.setOutput('affected', 'true');
+            process.exit(0);
+          }
+
+          // Whenever an earlier build is reused, record which one so the E2E
+          // Visual Review job can confirm it really covers this change.
+          const reuseBuild = () => {
+            require('fs').writeFileSync(`${{ runner.temp }}/percy-build-${project}.txt`, String(buildId));
+            core.setOutput('affected', 'false');
+          };
+
+          if (lastGoodCommit === head) {
+            core.info(`The build for ${lastGoodCommit.substring(0, 7)} already passed.`);
+            reuseBuild();
+            process.exit(0);
+          }
+
+          const affectedProjects = await exec.getExecOutput('npx', [
+            'nx',
+            'show',
+            'projects',
+            `--base=${lastGoodCommit}`,
+            `--head=${head}`,
+            '--withTarget=e2e',
+            '--affected',
+            '--json'
+          ]).then(({stdout}) => JSON.parse(stdout)).catch(() => [project]);
+          const projectAffected = affectedProjects.includes(project);
+          if (projectAffected) {
+            core.info(`E2E tests affected`);
+            core.setOutput('affected', 'true');
+          } else {
+            core.info(`No e2e tests affected since ${lastGoodCommit.substring(0, 7)}`);
+            reuseBuild();
+          }

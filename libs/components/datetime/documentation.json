@@ -1,0 +1,115 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "date-pipe": {
+      "summary": "The date pipe formats date values according to locale rules.",
+      "development": {
+        "docsIds": [
+          "SkyDatePipeModule",
+          "SkyDatePipe",
+          "SkyFuzzyDatePipe",
+          "SkyFuzzyDate"
+        ],
+        "primaryDocsId": "SkyDatePipeModule"
+      },
+      "testing": {
+        "docsIds": []
+      },
+      "codeExamples": {
+        "docsIds": ["DatetimeDatePipeBasicExampleComponent"]
+      }
+    },
+    "date-range-picker": {
+      "summary": "The date range picker component creates a text input to select a date range from a set of well-known options.",
+      "development": {
+        "docsIds": [
+          "SkyDateRangePickerModule",
+          "SkyDateRangePickerComponent",
+          "SkyFormErrorComponent",
+          "SkyDateRangeService",
+          "SkyDateRange",
+          "SkyDateRangeCalculation",
+          "SkyDateRangeCalculator",
+          "SkyDateRangeCalculatorConfig",
+          "SkyDateRangeCalculatorId",
+          "SkyDateRangeCalculatorType",
+          "SkyDateRangeCalculatorGetValueFunction",
+          "SkyDateRangeCalculatorValidateFunction"
+        ],
+        "primaryDocsId": "SkyDateRangePickerModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyDateRangePickerHarness",
+          "SkyDateRangePickerFilters",
+          "SkyFormErrorHarness",
+          "SkyFormErrorHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "DatetimeDateRangePickerBasicExampleComponent",
+          "DatetimeDateRangePickerHelpKeyExampleComponent",
+          "DatetimeDateRangePickerCustomCalculatorExampleComponent"
+        ]
+      }
+    },
+    "datepicker": {
+      "summary": "The datepicker module creates an input and calendar picker to select dates or fuzzy dates.",
+      "development": {
+        "docsIds": [
+          "SkyDatepickerModule",
+          "SkyDatepickerComponent",
+          "SkyDatepickerInputDirective",
+          "SkyDatepickerCalendarChange",
+          "SkyDatepickerConfigService",
+          "SkyDatepickerCustomDate",
+          "SkyFuzzyDatepickerInputDirective",
+          "SkyFuzzyDate"
+        ],
+        "primaryDocsId": "SkyDatepickerModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyDatepickerHarness",
+          "SkyDatepickerFilters",
+          "SkyDatepickerInputHarness",
+          "SkyFuzzyDatepickerInputHarness",
+          "SkyDatepickerCalendarHarness",
+          "SkyDatepickerCalendarHarnessFilters",
+          "SkyInputBoxHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "DatetimeDatepickerBasicExampleComponent",
+          "DatetimeDatepickerCustomDatesExampleComponent",
+          "DatetimeDatepickerFuzzyExampleComponent"
+        ]
+      }
+    },
+    "timepicker": {
+      "summary": "The timepicker module provides an input for users to select times.",
+      "development": {
+        "docsIds": [
+          "SkyTimepickerModule",
+          "SkyTimepickerComponent",
+          "SkyTimepickerInputDirective",
+          "SkyTimepickerTimeFormatType",
+          "SkyTimepickerTimeOutput"
+        ],
+        "primaryDocsId": "SkyTimepickerModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyTimepickerHarness",
+          "SkyTimepickerFilters",
+          "SkyTimepickerSelectorHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["DatetimeTimepickerBasicExampleComponent"]
+      }
+    }
+  }
+}

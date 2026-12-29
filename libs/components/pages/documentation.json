@@ -1,0 +1,102 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "action-hub": {
+      "summary": "The action hub module combines needs-attention items, recent links, and other actionable insights.",
+      "development": {
+        "docsIds": [
+          "SkyActionHubModule",
+          "SkyActionHubComponent",
+          "SkyActionHubContentComponent",
+          "SkyActionHubButtonsComponent",
+          "SkyActionHubNeedsAttentionClickHandlerArgs",
+          "SkyActionHubNeedsAttentionClickHandler",
+          "SkyActionHubNeedsAttentionInput",
+          "SkyActionHubNeedsAttention",
+          "SkyPageLink",
+          "SkyPageLinksInput",
+          "SkyModalLinkListComponent",
+          "SkyPageModalLink",
+          "SkyPageModalLinkClickHandler",
+          "SkyPageModalLinkClickHandlerArgs",
+          "SkyPageModalLinksInput",
+          "SkyRecentLink",
+          "SkyRecentLinksInput",
+          "SkyRecentlyAccessedGetLinksArgs"
+        ],
+        "primaryDocsId": "SkyActionHubModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyActionHubHarness",
+          "SkyActionHubHarnessFilters",
+          "SkyNeedsAttentionHarness",
+          "SkyNeedsAttentionHarnessFilters",
+          "SkyNeedsAttentionItemHarness",
+          "SkyNeedsAttentionItemHarnessFilters",
+          "SkyLinkListHarness",
+          "SkyLinkListHarnessFilters",
+          "SkyLinkListItemHarness",
+          "SkyLinkListItemHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["PagesActionHubExampleComponent"]
+      }
+    },
+    "page": {
+      "summary": "The page component provides consistent, responsive layouts for common page layouts.",
+      "development": {
+        "docsIds": [
+          "SkyPageModule",
+          "SkyPageComponent",
+          "SkyPageContentComponent",
+          "SkyPageLinksComponent",
+          "SkyPageLayoutType",
+          "SkyPageHeaderModule",
+          "SkyPageHeaderComponent",
+          "SkyPageHeaderDetailsComponent",
+          "SkyPageHeaderActionsComponent",
+          "SkyPageHeaderAlertsComponent",
+          "SkyPageHeaderAvatarComponent",
+          "SkyPageLink",
+          "SkyPageLinksInput",
+          "SkyLinkListModule",
+          "SkyLinkListComponent",
+          "SkyLinkListItemComponent",
+          "SkyModalLinkListComponent",
+          "SkyPageModalLink",
+          "SkyPageModalLinksInput",
+          "SkyPageModalLinkClickHandler",
+          "SkyActionHubNeedsAttentionClickHandlerArgs",
+          "SkyActionHubNeedsAttentionClickHandler"
+        ],
+        "primaryDocsId": "SkyPageModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyPageHarness",
+          "SkyPageHarnessFilters",
+          "SkyPageHeaderHarness",
+          "SkyPageHeaderHarnessFilters",
+          "SkyLinkListHarness",
+          "SkyLinkListHarnessFilters",
+          "SkyLinkListItemHarness",
+          "SkyLinkListItemHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "PagesPageHomePageBlocksLayoutExampleComponent",
+          "PagesPageListPageListLayoutExampleComponent",
+          "PagesPageListPageTabsLayoutExampleComponent",
+          "PagesPageRecordPageBlocksLayoutExampleComponent",
+          "PagesPageRecordPageTabsLayoutExampleComponent",
+          "PagesPageSplitViewPageFitLayoutExampleComponent",
+          "PagesPageDataManagerSplitViewFitLayoutExampleComponent",
+          "PagesPageDataManagerDataGridFitLayoutExample"
+        ]
+      }
+    }
+  }
+}

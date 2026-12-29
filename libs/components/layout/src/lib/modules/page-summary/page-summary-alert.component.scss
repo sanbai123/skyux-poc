@@ -1,0 +1,7 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+
+::ng-deep .sky-alert {
+  margin-top: 0;
+  margin-bottom: $sky-margin-double;
+  line-height: initial;
+}

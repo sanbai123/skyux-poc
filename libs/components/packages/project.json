@@ -1,0 +1,41 @@
+{
+  "name": "packages",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/components/packages/src",
+  "projectType": "library",
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "options": {
+        "lintFilePatterns": ["{projectRoot}/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/libs/components/packages"],
+      "options": {
+        "jestConfig": "libs/components/packages/jest.config.ts",
+        "codeCoverage": true,
+        "coverageReporters": ["html", "text"]
+      }
+    },
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/components/packages",
+        "tsConfig": "libs/components/packages/tsconfig.lib.json",
+        "packageJson": "libs/components/packages/package.json",
+        "main": "libs/components/packages/src/index.ts",
+        "assets": [
+          "libs/components/packages/collection.json",
+          "libs/components/packages/migrations.json",
+          "libs/components/packages/src/schematics/**/schema.json",
+          "libs/components/packages/src/schematics/**/*.template",
+          "libs/components/packages/*.md"
+        ]
+      }
+    }
+  },
+  "tags": ["npm"]
+}

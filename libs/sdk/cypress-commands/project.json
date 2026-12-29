@@ -1,0 +1,19 @@
+{
+  "name": "@skyux-sdk/cypress-commands",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/sdk/cypress-commands/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/vitest:test",
+      "outputs": ["{workspaceRoot}/coverage/libs/sdk/cypress-commands"],
+      "options": {
+        "config": "libs/sdk/cypress-commands/vitest.config.mts"
+      }
+    }
+  }
+}

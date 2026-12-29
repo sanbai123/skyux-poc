@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../../dist/libs/components/docs-tools",
+  "lib": {
+    "entryFile": "src/index.ts",
+    "styleIncludePaths": ["../../.."]
+  },
+  "inlineStyleLanguage": "scss",
+  "allowedNonPeerDependencies": [
+    "@skyux/manifest",
+    "@stackblitz/sdk",
+    "marked"
+  ],
+  "assets": ["css/styles.css"]
+}

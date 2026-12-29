@@ -1,0 +1,84 @@
+{
+  "name": "ag-grid",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/components/ag-grid/src",
+  "prefix": "sky",
+  "tags": ["component", "npm"],
+  "implicitDependencies": ["phone-field", "validation"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/libs/components/ag-grid"],
+      "defaultConfiguration": "production",
+      "dependsOn": [
+        "^build",
+        {
+          "projects": ["core", "layout"],
+          "target": "build"
+        }
+      ],
+      "inputs": [
+        "buildInputs",
+        "^buildInputs",
+        "{workspaceRoot}/libs/components/ag-grid/testing/src/**/*",
+        "!{workspaceRoot}/libs/components/ag-grid/testing/src/**/*.spec.ts",
+        "!{workspaceRoot}/libs/components/ag-grid/testing/src/**/fixtures/**/*"
+      ],
+      "options": {
+        "project": "libs/components/ag-grid/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/components/ag-grid/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/components/ag-grid/tsconfig.lib.json"
+        }
+      }
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "tsConfig": "libs/components/ag-grid/tsconfig.spec.json",
+        "karmaConfig": "libs/components/ag-grid/karma.conf.js",
+        "styles": [
+          "libs/components/theme/src/lib/styles/sky.scss",
+          "libs/components/theme/src/lib/styles/themes/modern/styles.scss",
+          "libs/components/ag-grid/src/lib/styles/ag-grid-styles.scss"
+        ],
+        "codeCoverage": true,
+        "codeCoverageExclude": ["**/fixtures/**"],
+        "polyfills": ["zone.js", "zone.js/testing"],
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["{workspaceRoot}"]
+        }
+      },
+      "configurations": {
+        "ci": {
+          "browsers": "ChromeHeadlessNoSandbox",
+          "codeCoverage": true,
+          "progress": false,
+          "sourceMap": true,
+          "watch": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "options": {
+        "lintFilePatterns": [
+          "{projectRoot}/src/**/*.ts",
+          "{projectRoot}/src/**/*.html"
+        ]
+      }
+    },
+    "postbuild": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node --project ./scripts/tsconfig.json ./scripts/postbuild-ag-grid.ts"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<sky-modal
+  headingText="Title"
+  [helpPopoverContent]="showHelp ? 'Help content' : undefined"
+>
+  <sky-modal-content>
+    <label for="unsaved-work-checkbox">
+      Is there unsaved work?
+      <input
+        id="unsaved-work-checkbox"
+        type="checkbox"
+        [(ngModel)]="hasUnsavedWork"
+      />
+    </label>
+  </sky-modal-content>
+</sky-modal>

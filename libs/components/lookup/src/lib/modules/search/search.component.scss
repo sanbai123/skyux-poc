@@ -1,0 +1,358 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as defaultMixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-search-container') {
+  --sky-override-search-applied-background-color: #fff;
+  --sky-override-search-applied-border: #{2px solid
+    $sky-highlight-color-success};
+  --sky-override-search-applied-box-shadow: none;
+  --sky-override-search-applied-color: #{$sky-highlight-color-success};
+  --sky-override-search-applied-mobile-button-horizontal-padding: 11px;
+  --sky-override-search-applied-mobile-button-vertical-padding: 5px;
+  --sky-override-search-clear-padding-right: 6px;
+  --sky-override-search-container-padding: #{$sky-padding-half};
+  --sky-override-search-mobile-background-color: #{$sky-color-white};
+  --sky-override-search-mobile-button-horizontal-padding: 12px;
+  --sky-override-search-mobile-button-vertical-padding: 6px;
+  --sky-override-search-mobile-font-size: #{$sky-font-size-base};
+}
+
+sky-search {
+  // only rendered in default
+  .sky-input-group-btn .sky-btn.sky-search-btn-apply {
+    padding-left: 6px;
+  }
+  .sky-input-group-btn .sky-btn.sky-search-btn-clear {
+    padding-right: var(--sky-override-search-clear-padding-right);
+  }
+
+  // Search input (.sky-form-control) has z-index 2.
+  // This ensures the button's focus border won't get clipped by input.
+  .sky-search-input-container {
+    opacity: 1;
+    width: 100%;
+    transition-property: opacity, width;
+    transition-duration: var(--sky-global-duration-short);
+    transition-timing-function: ease;
+
+    &.sky-search-input-hidden {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+    }
+
+    .sky-input-group-btn > button:focus {
+      z-index: 3;
+    }
+  }
+
+  /**
+   * Mobile styles
+   */
+  @include defaultMixins.sky-host-responsive-container-xs-min(false) {
+    .sky-search-input-container {
+      min-width: auto;
+    }
+  }
+
+  @include defaultMixins.sky-host-responsive-container-sm-min(false) {
+    .sky-search-input-container {
+      min-width: 300px;
+    }
+  }
+
+  /**
+   * On iOS, the input will zoom when focused,
+   * setting the font-size prevents this.
+   *
+   * Not using the reactive mixins due to this being a bug based on actual screen size
+   */
+  @media (max-width: $sky-screen-xs-max) {
+    .sky-search-input,
+    .sky-search-btn-apply,
+    .sky-search-btn-clear {
+      font-size: var(
+        --sky-override-search-mobile-font-size,
+        var(--sky-font-size-body-m)
+      );
+    }
+  }
+
+  .sky-btn.sky-search-btn-open {
+    padding-top: var(
+      --sky-override-search-mobile-button-vertical-padding,
+      var(--sky-comp-button-space-inset-top)
+    );
+    padding-bottom: var(
+      --sky-override-search-mobile-button-vertical-padding,
+      var(--sky-comp-button-space-inset-bottom)
+    );
+    padding-left: var(
+      --sky-override-search-mobile-button-horizontal-padding,
+      var(
+        --sky-comp-override-button-padding-left,
+        var(--sky-comp-button-space-inset-left)
+      )
+    );
+    padding-right: var(
+      --sky-override-search-mobile-button-horizontal-padding,
+      var(
+        --sky-comp-override-button-padding-right,
+        var(--sky-comp-button-space-inset-right)
+      )
+    );
+  }
+
+  .sky-search-btn-open-applied {
+    &.sky-search-btn-open {
+      padding-top: var(
+        --sky-override-search-applied-mobile-button-vertical-padding,
+        var(--sky-comp-button-space-inset-top)
+      );
+      padding-bottom: var(
+        --sky-override-search-applied-mobile-button-vertical-padding,
+        var(--sky-comp-button-space-inset-bottom)
+      );
+      padding-left: var(
+        --sky-override-search-applied-mobile-button-horizontal-padding,
+        var(--sky-comp-button-space-inset-left)
+      );
+      padding-right: var(
+        --sky-override-search-applied-mobile-button-horizontal-padding,
+        var(--sky-comp-button-space-inset-right)
+      );
+    }
+    &.sky-search-btn-open,
+    .sky-btn.sky-search-btn-open:hover {
+      background-color: var(
+        --sky-override-search-applied-background-color,
+        var(--sky-color-background-selected-soft)
+      );
+      border: var(--sky-override-search-applied-border, none);
+      box-shadow: var(
+        --sky-override-search-applied-box-shadow,
+        inset 0 0 0 var(--sky-border-width-selected-s)
+          var(
+            --sky-override-search-applied-color,
+            var(--sky-color-border-selected)
+          )
+      );
+      --sky-comp-override-icon-color: var(
+        --sky-override-search-applied-color,
+        var(--sky-color-icon-action)
+      );
+    }
+  }
+
+  .sky-search-dismiss-container {
+    display: flex;
+  }
+
+  .sky-search-item-dismiss {
+    flex-shrink: 0;
+    display: flex;
+
+    > .sky-btn {
+      border-color: transparent;
+    }
+  }
+
+  .sky-search-item-input {
+    flex-grow: 1;
+    display: flex;
+  }
+
+  .sky-search-dismiss-absolute {
+    align-items: center;
+    position: absolute;
+    background-color: var(
+      --sky-override-search-mobile-background-color,
+      var(--sky-comp-override-list-header-background-color)
+    );
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    padding: var(
+      --sky-override-search-container-padding,
+      var(--sky-comp-search-space-offset-top)
+        var(--sky-comp-search-space-offset-right)
+        var(--sky-comp-search-space-offset-bottom)
+        var(--sky-comp-search-space-offset-left)
+    );
+    z-index: 1;
+  }
+}
+
+.sky-theme-modern {
+  sky-search {
+    sky-input-box {
+      --sky-comp-override-input-box-group-background-color: var(
+        --sky-color-background-action-secondary-base
+      );
+      --sky-comp-override-input-box-group-background-color-active: var(
+        --sky-color-background-action-secondary-active
+      );
+      --sky-comp-override-input-box-group-background-color-disabled: var(
+        --sky-color-background-action-secondary-disabled
+      );
+      --sky-comp-override-input-box-group-background-color-focused: var(
+        --sky-color-background-action-secondary-focus
+      );
+      --sky-comp-override-input-box-group-background-color-hover: var(
+        --sky-color-background-action-secondary-hover
+      );
+    }
+
+    .sky-input-box .sky-input-group-btn .sky-btn.sky-search-btn {
+      height: calc(
+        calc(
+            var(--sky-font-line_height-input-val) *
+              var(--sky-font-size-input-val)
+          ) +
+          calc(
+            var(--sky-comp-search-space-inset-top) +
+              var(--sky-comp-search-space-inset-bottom)
+          )
+      );
+      width: calc(
+        calc(
+            var(--sky-font-line_height-input-val) *
+              var(--sky-font-size-input-val)
+          ) +
+          calc(
+            var(--sky-comp-search-space-inset-left) +
+              var(--sky-comp-search-space-inset-right)
+          )
+      );
+
+      .sky-icon.sky-i-close {
+        color: var(--sky-color-icon-default);
+        font-size: inherit;
+      }
+    }
+
+    .sky-search-btn-dismiss {
+      color: var(--sky-color-icon-default);
+      padding: var(--sky-comp-button-toolbar-space-inset-top)
+        var(--sky-comp-button-toolbar-space-inset-right)
+        var(--sky-comp-button-toolbar-space-inset-bottom)
+        var(--sky-comp-button-toolbar-space-inset-left);
+    }
+
+    .sky-search-container .sky-search-input-container {
+      .sky-input-box-disabled {
+        .sky-input-box-group .sky-input-box-group-form-control .sky-form-group {
+          --sky-comp-override-input-box-input-border-color: var(
+            --sky-color-border-action-secondary-disabled
+          );
+        }
+      }
+
+      .sky-input-box:not(.sky-input-box-disabled) {
+        .sky-input-box-group
+          .sky-input-box-group-form-control:not(
+            .sky-input-box-group-form-control-focus,
+            :hover
+          )
+          .sky-form-group {
+          --sky-comp-override-input-box-input-border-color: var(
+            --sky-color-border-action-secondary-base
+          );
+          --sky-comp-override-input-box-input-elevation-shadow: var(
+            --sky-elevation-action-toolbar-base
+          );
+        }
+
+        .sky-input-box-group-form-control:hover:not(
+            .sky-input-box-group-form-control-focus,
+            :has(:active)
+          )
+          .sky-form-group {
+          --sky-comp-override-input-box-input-border-color: var(
+            --sky-color-border-action-secondary-hover
+          );
+          --sky-comp-override-input-box-input-elevation-shadow: var(
+            --sky-elevation-action-toolbar-hover
+          );
+        }
+
+        .sky-input-box-group-form-control.sky-input-box-group-form-control-focus:not(
+            :has(:active)
+          )
+          .sky-form-group {
+          --sky-comp-override-input-box-input-border-color: var(
+            --sky-color-border-action-secondary-focus
+          );
+          --sky-comp-override-input-box-input-elevation-shadow: var(
+            --sky-elevation-action-toolbar-focus
+          );
+        }
+
+        .sky-input-box-group-form-control:has(:active) .sky-form-group {
+          --sky-comp-override-input-box-input-border-color: var(
+            --sky-color-border-action-secondary-active
+          );
+          --sky-comp-override-input-box-input-elevation-shadow: var(
+            --sky-elevation-action-toolbar-active
+          );
+        }
+      }
+
+      &.sky-search-input-container-has-value {
+        .sky-input-box-group-form-control {
+          &:not(.sky-input-box-group-form-control-focus, :hover)
+            .sky-form-group {
+            // NOTE: Have to do full box shadow override instead of variable due to only the bottom having the box shadow
+            box-shadow:
+              inset 0 0 0 var(--sky-border-width-input-base)
+                var(--sky-color-border-selected),
+              var(--sky-elevation-action-toolbar-base);
+            --sky-comp-override-input-box-group-background-color: var(
+              --sky-color-background-selected-soft
+            );
+          }
+
+          &:not(:focus-within:not(:active)) .sky-form-group input {
+            color: var(--sky-color-text-selected);
+          }
+        }
+      }
+
+      .sky-input-box-icon-inset-left-wrapper {
+        .sky-input-box-icon-inset-left {
+          padding: 0 var(--sky-space-gap-icon-m);
+        }
+      }
+
+      .sky-input-group-icon {
+        .sky-icon {
+          color: var(--sky-color-icon-default);
+        }
+      }
+
+      .sky-input-box-group .sky-form-group {
+        .sky-input-box-form-group-inner {
+          input {
+            width: auto;
+            padding: var(--sky-comp-search-space-inset-top)
+              var(--sky-comp-search-space-inset-right)
+              var(--sky-comp-search-space-inset-bottom) 0;
+            margin: 0;
+
+            &::placeholder {
+              font-style: var(--sky-font-style-body-s);
+              color: var(--sky-color-text-deemphasized);
+              font-weight: var(--bb-font-weight-regular);
+            }
+
+            &:focus::placeholder {
+              color: transparent;
+            }
+          }
+        }
+      }
+    }
+  }
+}

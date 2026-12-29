@@ -1,0 +1,21 @@
+<div
+  class="sky-angular-tree-wrapper"
+  [class.sky-angular-tree-read-only]="readOnly"
+>
+  @if (showToolbar) {
+    <sky-angular-tree-toolbar
+      [showSelectButtons]="showSelectButtons()"
+      (clearAllClick)="onClearAllClick()"
+      (collapseAllClick)="onCollapseAllClick()"
+      (expandAllClick)="onExpandAllClick()"
+      (selectAllClick)="onSelectAllClick()"
+    />
+  }
+  <div
+    class="sky-angular-tree-root"
+    role="tree"
+    [attr.aria-multiselectable]="multiselectable()"
+  >
+    <ng-content select="tree-root" />
+  </div>
+</div>

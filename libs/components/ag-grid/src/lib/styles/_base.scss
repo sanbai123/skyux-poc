@@ -1,0 +1,501 @@
+@use './ag-grid-extra' as ag-grid-extra;
+@use './variables' as sky-ag-grid-variables;
+
+.ag-theme-sky-data-grid-default,
+.ag-theme-sky-data-entry-grid-default,
+.ag-theme-sky-data-grid-modern-light,
+.ag-theme-sky-data-entry-grid-modern-light,
+.ag-theme-sky-data-grid-modern-light-compact,
+.ag-theme-sky-data-entry-grid-modern-light-compact {
+  // The un-inflated width of the theme's `headerRowBorder` (see
+  // `ag-grid-theme.ts` and the `.sky-ag-grid` header-cell/spacer overrides).
+  --sky-ag-grid-header-row-border-width: var(
+    --sky-override-ag-grid-row-border-width,
+    var(--sky-border-width-separator-row)
+  );
+
+  @include ag-grid-extra.ag-grid-extra();
+
+  .ag-header-cell {
+    cursor: initial;
+
+    &:not(.sky-ag-grid-header-resizable) {
+      .ag-header-cell-resize {
+        cursor: initial;
+        // We want to always show our dividers that use the resize cell. The AG Grid style on non-resizable cells uses `!important` so we have to do so as well.
+        display: block !important;
+      }
+    }
+  }
+
+  .ag-header-cell-sortable,
+  .ag-header-cell-sortable .ag-header-cell-label {
+    cursor: initial;
+  }
+
+  // AG Grid 36 wraps header cells in `.ag-grid-scrolling-cells` (and pinned
+  // variants), so the cells are no longer direct children of the header row.
+  .ag-header-row.ag-header-row-filter .ag-header-cell.ag-floating-filter {
+    padding-block: 0;
+    padding-inline-start: 0;
+
+    .ag-floating-filter-input > *,
+    .ag-date-floating-filter-wrapper {
+      height: 100%;
+
+      .ag-input-field-input {
+        appearance: none;
+        border-radius: 0;
+        height: calc(var(--ag-header-height) - 2px);
+
+        &:focus {
+          box-shadow: inset var(--ag-focus-shadow);
+        }
+      }
+    }
+
+    .sky-input-group-datepicker-btn {
+      --sky-color-border-action-secondary-base: var(--ag-border-color);
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+  }
+
+  .ag-filter-wrapper {
+    --ag-border-color: var(
+      --sky-override-ag-grid-filter-border-color,
+      var(--sky-color-border-input-base)
+    );
+    --ag-border-radius: var(
+      --sky-override-ag-grid-filter-border-radius,
+      var(--sky-border-radius-s)
+    );
+
+    .ag-picker-field-wrapper {
+      border-radius: var(--ag-border-radius);
+    }
+
+    .sky-datepicker .sky-input-group input.sky-form-control {
+      border-start-start-radius: var(--ag-border-radius);
+      border-end-start-radius: var(--ag-border-radius);
+    }
+
+    .sky-input-group-datepicker-btn {
+      --sky-color-background-action-secondary-base: var(
+        --ag-input-background-color
+      );
+      --sky-color-border-action-secondary-base: var(--ag-border-color);
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+  }
+
+  .ag-layout-auto-height .ag-grid-scrolling-rows {
+    min-height: var(--sky-ag-grid-min-height, 50px);
+  }
+
+  // An autoHeight grid can never scroll vertically. Before AG Grid 36 the
+  // `alwaysShowVerticalScroll` option was ignored in this layout; v36 renders
+  // its fake vertical scrollbar anyway, with a stale, too-tall inner
+  // container from init-time layout that presents a draggable thumb.
+  // Suppress it here — the option itself is untouched, so normal-layout
+  // grids keep their always-visible scrollbar. The horizontal scrollbar's
+  // end spacer only exists to clear that vertical scrollbar, so it goes too.
+  .ag-layout-auto-height {
+    .ag-body-vertical-scroll,
+    .ag-body-horizontal-scroll-end-spacer {
+      display: none;
+    }
+  }
+
+  .ag-scrollbar-invisible.sky-viewkeeper-fixed {
+    box-shadow: none;
+  }
+
+  // AG Grid 36 renamed `.ag-sticky-bottom` to
+  // `.ag-grid-sticky-bottom-rows-container`.
+  .ag-grid-sticky-bottom-rows-container {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .ag-cell.ag-cell-focus a:focus-visible:not(:active) {
+    margin-inline-start: 2px;
+    outline-width: 2px;
+    outline-style: solid;
+    outline-offset: 0;
+  }
+
+  .ag-ltr .ag-header-cell-resize {
+    right: -4px;
+  }
+
+  .ag-checkbox {
+    --ag-icon-size: var(
+      --sky-override-ag-grid-switch-size,
+      var(--sky-size-switch)
+    );
+    --ag-focus-shadow: none;
+
+    .ag-checked,
+    .ag-indeterminate {
+      background: var(
+        --sky-override-ag-grid-checkbox-checked-background-color,
+        var(--sky-color-background-selected-switch-base)
+      );
+      background-origin: border-box;
+    }
+  }
+
+  .ag-disabled {
+    filter: initial;
+    opacity: initial;
+
+    .ag-checkbox-input-wrapper,
+    .ag-radio-button-input-wrapper {
+      --ag-checkbox-checked-shape-color: var(
+        --sky-override-ag-grid-checkbox-disabled-color,
+        var(--sky-color-text-deemphasized)
+      );
+      --ag-checkbox-checked-border-color: var(
+        --sky-override-ag-grid-checkbox-checked-border-color,
+        var(--sky-color-border-input-disabled)
+      );
+      --ag-checkbox-unchecked-border-color: var(
+        --sky-override-ag-grid-checkbox-checked-border-color,
+        var(--sky-color-border-input-disabled)
+      );
+      background: var(
+        --sky-override-ag-grid-checkbox-disabled-background-color,
+        var(--sky-color-background-selected-switch-disabled)
+      );
+    }
+  }
+
+  .ag-picker-field-wrapper {
+    border-radius: 0;
+
+    &.ag-picker-has-focus,
+    &:focus-within {
+      background-color: transparent;
+      border: none;
+      outline-color: transparent;
+    }
+  }
+
+  .ag-cell.sky-ag-grid-cell-invalid:not(
+      .ag-cell-inline-editing,
+      .ag-cell-popup-editing
+    ),
+  .ag-cell.sky-ag-grid-cell-validator:not(.sky-ag-grid-cell-invalid):not(
+      .ag-cell-inline-editing,
+      .ag-cell-popup-editing
+    ):has(.sky-validator-cell) {
+    border: var(
+      --sky-override-ag-grid-cell-error-border,
+      var(--sky-border-width-input-base) solid
+        var(--sky-color-border-input-error)
+    );
+    --ag-range-selection-border-color: var(
+      --sky-override-ag-grid-cell-range-error-border-color,
+      var(--sky-color-border-input-error)
+    );
+  }
+
+  button.ag-button:has(> svg) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.ag-theme-sky-data-grid-default,
+.ag-theme-sky-data-grid-modern-light,
+.ag-theme-sky-data-grid-modern-light-compact {
+  &:not(:has(:focus-visible)) {
+    --ag-range-selection-border-color: transparent;
+  }
+
+  .ag-overlay-no-rows-wrapper.ag-layout-auto-height {
+    padding-top: var(--ag-row-height);
+  }
+}
+
+.ag-theme-sky-data-grid-modern-light,
+.ag-theme-sky-data-grid-modern-light-compact {
+  --ag-header-background-color: var(
+    --sky-comp-override-list-header-background-color,
+    var(--sky-background-color-page-default)
+  );
+}
+
+.ag-theme-sky-data-entry-grid-default,
+.ag-theme-sky-data-entry-grid-modern-light,
+.ag-theme-sky-data-entry-grid-modern-light-compact {
+  --sky-ag-grid-header-row-border-width: var(
+    --sky-override-ag-grid-row-border-width,
+    var(--sky-border-width-emphasized)
+  );
+
+  // AG Grid 36 renamed `.ag-center-cols-viewport` to `.ag-grid-scrolling-rows`.
+  .ag-grid-scrolling-rows {
+    border-bottom: var(--ag-row-border);
+  }
+
+  .ag-row .ag-cell.ag-cell-focus,
+  .ag-popup .ag-popup-editor,
+  .ag-wrapper.ag-picker-field-wrapper {
+    box-shadow: none;
+    outline: none;
+  }
+
+  .ag-cell.ag-cell-inline-editing {
+    --ag-border-radius: 0;
+  }
+
+  .ag-cell.ag-cell-focus {
+    z-index: 1;
+    --ag-cell-horizontal-padding: var(
+      --sky-override-ag-grid-cell-focus-horizontal-padding,
+      var(--sky-comp-grid-cell-space-inset-left)
+    );
+
+    &.ag-cell-inline-editing {
+      border-left-width: 0;
+      border-right-width: 0;
+      --ag-border-radius: 0;
+
+      &.sky-ag-grid-cell-template {
+        padding-left: calc(
+          var(--ag-cell-horizontal-padding) - 1px +
+            var(--ag-row-group-indent-size) * var(--ag-indentation-level)
+        );
+        padding-right: calc(
+          var(--ag-cell-horizontal-padding) - var(
+              --sky-override-ag-grid-border-width,
+              var(--sky-border-width-separator-row)
+            )
+        );
+      }
+    }
+
+    &.ag-cell-focus:not(.ag-cell-range-selected):focus-within,
+    &.ag-cell-inline-editing,
+    &.ag-cell-popup-editing:not(
+        :is(.sky-ag-grid-cell-editing-skyCellLookup *)
+      ) {
+      box-shadow: none;
+
+      input:focus-visible {
+        outline: none;
+      }
+    }
+
+    &.ag-cell-popup-editing.sky-ag-grid-cell-lookup {
+      color: transparent;
+    }
+  }
+
+  .ag-popup {
+    .ag-popup-editor:not(:is(.sky-ag-grid-cell-editing-skyCellLookup *)) {
+      border: none;
+      box-shadow: none;
+      outline-offset: -2px;
+      outline: var(--ag-range-selection-border-color) solid 2px;
+      min-height: var(--ag-row-height);
+    }
+  }
+
+  .sky-input-group .sky-btn {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+// `.ag-root` is excluded from within `.ag-details-row` here (rather than just
+// zeroing `--sky-ag-grid-top-scroll-height` there) because the descendant
+// combinator below would otherwise also match master/detail child grids'
+// roots, forcing their own horizontal scrollbars into this absolute
+// positioning instead of leaving them at AG Grid's default bottom placement.
+.sky-ag-grid.sky-ag-grid-top-scrollbar .ag-root:not(.ag-details-row *) {
+  // AG Grid only sets `position: absolute` on .ag-body-horizontal-scroll when
+  // it also has .ag-scrollbar-invisible (macOS-style auto-hiding scrollbars).
+  // Force it here unconditionally, positioned just below the header rows from
+  // the variables SkyAgGridWrapperComponent maintains on the wrapper div -
+  // CSS positioning (rather than inline styles) survives AG Grid recreating
+  // the scrollbar element.
+  .ag-body-horizontal-scroll {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(
+      var(--sky-ag-grid-header-rows-height, 0px) - var(
+          --sky-ag-grid-top-scroll-height,
+          0px
+        )
+    );
+    bottom: auto;
+    z-index: 2;
+
+    // Paint the reserved strip from the scrollbar itself: AG Grid skips
+    // rewriting `.ag-header`'s inline height when only the headerRowBorder
+    // width changes, so on initial load the header's border band paints
+    // clipped inside the un-refreshed header box instead of across this
+    // strip. An element-owned backdrop and separator line render identically
+    // in both states. Overlay scrollbars float over row content and must
+    // stay transparent.
+    &:not(.ag-scrollbar-invisible) {
+      background-color: var(--ag-background-color);
+      box-shadow: 0 calc(-1 * var(--sky-ag-grid-header-row-border-width)) 0 0
+        var(
+          --sky-override-ag-grid-border-color,
+          var(--sky-color-border-separator-row)
+        );
+    }
+  }
+
+  // While the viewkeeper holds the scrollbar fixed, it inserts a spacer as
+  // the scrollbar's next sibling and releases the scrollbar once the
+  // spacer scrolls back into view. AG Grid renders this scrollbar after the
+  // rows, so an in-flow spacer would land below the grid and the scrollbar
+  // would be released on the next scroll event. Place the spacer where the
+  // scrollbar sits instead.
+  .ag-body-horizontal-scroll + [id^='viewkeeper-'][id$='-spacer'] {
+    position: absolute;
+    top: calc(
+      var(--sky-ag-grid-header-rows-height, 0px) - var(
+          --sky-ag-grid-top-scroll-height,
+          0px
+        )
+    );
+  }
+}
+
+.sky-ag-grid {
+  // The theme's `headerRowBorder` width is inflated by this variable (set by
+  // SkyAgGridWrapperComponent) to reserve space under the header for the top
+  // horizontal scrollbar. AG Grid also paints that border width on header
+  // cells and the vertical-scroll spacer — pin those back to the un-inflated
+  // width so only the space under the header grows. AG Grid's own rules are
+  // `:where()`-wrapped, so these zero-var overrides always win.
+  .ag-header-cell,
+  .ag-header-group-cell {
+    border-top-width: var(--sky-ag-grid-header-row-border-width);
+  }
+
+  // `.ag-header`'s inline height is only refreshed by AG Grid on genuine
+  // header-height changes, so when the reservation inflates the border the
+  // band would paint inside the stale, shorter box - showing through the
+  // header cells as a thick tinted strip. Pin the painted width; the
+  // separator line at the reserved strip is painted by the scrollbar's
+  // box-shadow instead (see the top-scrollbar block).
+  .ag-header {
+    border-bottom-width: var(--sky-ag-grid-header-row-border-width);
+  }
+
+  .ag-body-vertical-scroll-start-spacer {
+    border-bottom-width: var(--sky-ag-grid-header-row-border-width);
+  }
+
+  // Master/detail child grids share the wrapper's theme but must not reserve
+  // top-scrollbar space of their own.
+  .ag-details-row {
+    --sky-ag-grid-top-scroll-height: 0px;
+  }
+}
+
+ag-grid-angular {
+  .ag-root-wrapper {
+    border: none;
+  }
+
+  input::-ms-clear {
+    display: none;
+  }
+  .sky-ag-grid-cell-number,
+  .sky-ag-grid-cell-currency,
+  .sky-ag-grid-cell-right-aligned {
+    text-align: right;
+    padding-right: 12px;
+  }
+
+  .sky-ag-grid-cell-number,
+  .sky-ag-grid-cell-currency {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sky-ag-grid-cell-row-selector {
+    text-overflow: clip;
+  }
+
+  .ag-header-cell.ag-right-aligned-header,
+  .ag-header-cell.sky-ag-grid-header-right-aligned {
+    .ag-header-cell-comp-wrapper {
+      flex-direction: row-reverse;
+    }
+
+    .ag-header-cell-label,
+    .ag-cell-label-container {
+      display: flex;
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+sky-ag-grid-wrapper ag-grid-angular.sky-ag-grid-editable {
+  border-top: var(
+      --sky-override-ag-grid-border-width,
+      var(--sky-border-width-separator-row)
+    )
+    solid
+    var(
+      --sky-override-ag-grid-border-color,
+      var(--sky-color-border-separator-row)
+    );
+}
+
+sky-ag-grid-wrapper .sky-ag-grid-text-selection .ag-root-wrapper {
+  cursor: initial;
+}
+
+.sky-theme-default .sky-ag-grid-row-delete .sky-btn {
+  padding: 4px 12px;
+}
+
+ag-grid-angular + sky-infinite-scroll {
+  .sky-infinite-scroll {
+    margin-top: 0 !important;
+  }
+}
+
+sky-ag-grid-wrapper + sky-infinite-scroll {
+  .sky-infinite-scroll {
+    margin-top: 0 !important;
+  }
+}
+
+.ag-theme-sky-data-grid-default,
+.ag-theme-sky-data-entry-grid-default {
+  .ag-header .ag-header-cell .ag-header-cell-text {
+    font-weight: normal;
+  }
+}
+
+.sky-ag-grid-layout-normal {
+  width: 100%;
+  height: 100%;
+  display: flex;
+
+  .sky-ag-grid {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  ag-grid-angular {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.ag-dnd-ghost.ag-unselectable {
+  display: none;
+}

@@ -1,0 +1,17 @@
+<div
+  id="controls"
+  [ngStyle]="{
+    'height.px': height
+  }"
+>
+  <sky-theme-selector />
+</div>
+
+<div
+  id="content"
+  [ngStyle]="{
+    height: 'calc(100vh - ' + height + 'px)'
+  }"
+>
+  <router-outlet />
+</div>

@@ -1,0 +1,18 @@
+{
+  "sky_action_hub_related_links": {
+    "_description": "Heading for related links",
+    "message": "Related links"
+  },
+  "sky_action_hub_recent_links": {
+    "_description": "Heading for recently accessed links",
+    "message": "Recently accessed"
+  },
+  "sky_action_hub_settings_links": {
+    "_description": "Heading for settings links",
+    "message": "Settings"
+  },
+  "sky_action_hub_needs_attention": {
+    "_description": "Heading for needs attention items",
+    "message": "Needs attention"
+  }
+}

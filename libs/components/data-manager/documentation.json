@@ -1,0 +1,71 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "data-manager": {
+      "summary": "Data managers enable the exploration of data sets across multiple SKY UX, third-party, or custom views.",
+      "development": {
+        "docsIds": [
+          "SkyDataManagerModule",
+          "SkyDataManagerComponent",
+          "SkyDataManagerService",
+          "SkyDataManagerToolbarComponent",
+          "SkyDataManagerToolbarSectionComponent",
+          "SkyDataManagerSortOptionComponent",
+          "SkyDataManagerToolbarPrimaryItemComponent",
+          "SkyDataManagerToolbarLeftItemComponent",
+          "SkyDataManagerToolbarRightItemComponent",
+          "SkyDataManagerViewControllerDirective",
+          "SkyDataManagerFilterControllerDirective",
+          "SkyDataViewComponent",
+          "SkyDataViewConfig",
+          "SkyDataViewColumnWidths",
+          "SkyDataViewState",
+          "SkyDataViewStateOptions",
+          "SkyDataManagerConfig",
+          "SkyDataManagerDockType",
+          "SkyDataManagerFilterData",
+          "SkyDataManagerInitArgs",
+          "SkyDataManagerSortOption",
+          "SkyDataManagerState",
+          "SkyDataManagerStateOptions",
+          "SkyDataManagerStateUpdateFilterArgs",
+          "SkyDataManagerColumnPickerOption",
+          "SkyDataManagerColumnPickerSortStrategy",
+          "SkyDataManagerFilterModalContext",
+          "SkyDataManagerSummary"
+        ],
+        "primaryDocsId": "SkyDataManagerModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyDataManagerHarness",
+          "SkyDataManagerHarnessFilters",
+          "SkyDataManagerToolbarHarness",
+          "SkyDataManagerToolbarHarnessFilters",
+          "SkyDataManagerToolbarSectionHarness",
+          "SkyDataManagerToolbarSectionHarnessFilters",
+          "SkyDataManagerToolbarPrimaryItemHarness",
+          "SkyDataManagerToolbarPrimaryItemHarnessFilters",
+          "SkyDataManagerToolbarLeftItemHarness",
+          "SkyDataManagerToolbarLeftItemHarnessFilters",
+          "SkyDataManagerToolbarRightItemHarness",
+          "SkyDataManagerToolbarRightItemHarnessFilters",
+          "SkyDataViewHarness",
+          "SkyDataViewHarnessFilters",
+          "SkyDataManagerColumnPickerHarness",
+          "SkyDataManagerColumnPickerColumnHarness",
+          "SkyDataManagerColumnPickerColumnHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "DataManagerBasicExampleComponent",
+          "DataManagerResourceExample",
+          "PagesPageListPageListLayoutExampleComponent",
+          "PagesPageDataManagerSplitViewFitLayoutExampleComponent",
+          "PagesPageDataManagerDataGridFitLayoutExample"
+        ]
+      }
+    }
+  }
+}

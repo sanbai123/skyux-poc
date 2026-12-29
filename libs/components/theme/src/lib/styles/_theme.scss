@@ -1,0 +1,223 @@
+@use 'mixins' as mixins;
+@use 'variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('html') {
+  --sky-override-scrollbar-color-thumb: auto;
+  --sky-override-scrollbar-color-track: auto;
+}
+
+@include compatMixins.sky-default-overrides('body') {
+  --sky-override-color-illustration-fill-softest: #ffffff;
+  --sky-override-color-illustration-fill-soft: #e7fbf1;
+  --sky-override-color-illustration-fill-heavy: #6de8ab;
+  --sky-override-color-illustration-stroke: #004054;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+form,
+html {
+  font-size: $sky-font-size-base;
+  font-family: $sky-font-family;
+}
+
+body {
+  background-color: var(--sky-background-color-neutral-light);
+  color: var(--sky-text-color-default);
+}
+
+html {
+  scrollbar-color: var(
+      --sky-override-scrollbar-color-thumb,
+      var(--sky-color-scrollbar-thumb)
+    )
+    var(--sky-override-scrollbar-color-track, var(--sky-color-scrollbar-track));
+}
+
+h6 {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: var(
+    --sky-comp-override-inline-link-color,
+    var(--sky-ctx-override-link-color, var(--sky-text-color-action-primary))
+  );
+  text-decoration-line: var(
+    --sky-comp-override-inline-link-text-decoration-line,
+    var(--sky-ctx-override-link-text-decoration, none)
+  );
+
+  &:hover,
+  &:active {
+    color: var(
+      --sky-comp-override-inline-link-color,
+      var(
+        --sky-ctx-override-link-color,
+        var(--sky-text-color-action-primary-hover)
+      )
+    );
+  }
+
+  &:hover {
+    text-decoration-line: var(
+      --sky-comp-override-inline-link-text-decoration-line-hover,
+      underline
+    );
+  }
+
+  &:active {
+    text-decoration-line: var(
+      --sky-comp-override-inline-link-text-decoration-line-active,
+      underline
+    );
+  }
+
+  &.sky-href[href=''],
+  &.sky-href:not([href]) {
+    &,
+    &:hover,
+    &:active {
+      color: inherit !important;
+      text-decoration-line: none !important;
+    }
+  }
+}
+
+.sky-pull-right {
+  float: right;
+}
+
+.sky-list-unstyled {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+
+  li:not(:last-of-type) {
+    padding-bottom: var(--sky-padding-half);
+  }
+}
+
+mark.sky-highlight-mark {
+  background-color: var(--sky-highlight-color-warning);
+  color: var(--sky-text-color-default);
+}
+
+.sky-rounded-corners {
+  border-radius: $sky-border-radius;
+}
+
+.sky-rounded-circle {
+  border-radius: 50%;
+}
+
+.sky-shadow {
+  box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.3);
+}
+
+.sky-field-status-active {
+  @include mixins.sky-field-status('active');
+}
+
+.sky-field-status-invalid {
+  @include mixins.sky-field-status('invalid');
+}
+
+.sky-field-status-success {
+  @include mixins.sky-field-status('success');
+}
+
+symbol[id^='sky-i-']:not(.sky-i-branded) * {
+  fill: currentColor;
+
+  &.sky-i-path-1 {
+    fill: var(--sky-icon-svg-color-input, currentColor);
+  }
+
+  &.sky-i-path-2 {
+    fill: var(
+      --sky-icon-svg-path-2-color-input,
+      var(
+        --sky-ctx-override-icon-path-2-color,
+        var(--sky-color-icon-inverse, #fff)
+      )
+    );
+  }
+}
+
+.sky-illustration-svg {
+  height: 100%;
+  width: 100%;
+
+  .sky-illustration-fill-softest {
+    fill: var(
+      --sky-override-color-illustration-fill-softest,
+      var(--sky-color-illustration-fill-softest)
+    );
+  }
+
+  .sky-illustration-fill-soft {
+    fill: var(
+      --sky-override-color-illustration-fill-soft,
+      var(--sky-color-illustration-fill-soft)
+    );
+  }
+
+  .sky-illustration-fill-heavy {
+    fill: var(
+      --sky-override-color-illustration-fill-heavy,
+      var(--sky-color-illustration-fill-heavy)
+    );
+  }
+
+  .sky-illustration-outline {
+    stroke: var(
+      --sky-override-color-illustration-stroke,
+      var(--sky-color-illustration-stroke)
+    );
+  }
+}
+
+.sky-viewkeeper-boundary {
+  isolation: isolate;
+}
+
+.sky-viewkeeper-fixed {
+  position: fixed !important;
+  z-index: 1000;
+  opacity: var(--sky-viewkeeper-opacity);
+  overflow: hidden;
+}
+
+.sky-viewkeeper-shadow {
+  position: fixed;
+  min-height: 1px;
+  z-index: 998;
+  user-select: none;
+  pointer-events: none;
+
+  &.sky-viewkeeper-shadow--active {
+    box-shadow: var(--sky-viewkeeper-box-shadow);
+  }
+}
+
+.sky-wait-element-active {
+  isolation: isolate;
+  position: relative;
+}
+
+.sky-errors-overflow {
+  overflow-y: auto;
+  max-height: 100px;
+}

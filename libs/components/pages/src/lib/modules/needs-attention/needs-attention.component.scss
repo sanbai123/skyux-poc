@@ -1,0 +1,111 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-needs-attention-list') {
+  --sky-override-needs-attention-item-icon-color: #{$sky-theme-modern-font-deemphasized-color};
+  --sky-override-needs-attention-item-wrapper-padding: var(
+    --sky-margin-stacked-lg
+  );
+}
+
+:host {
+  display: block;
+}
+
+h2 {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    margin: 0;
+  }
+}
+
+.sky-needs-attention-item-wrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 1fr;
+  grid-template-areas: 'action icon';
+
+  &:not(:first-child) {
+    padding-top: var(
+      --sky-override-needs-attention-item-wrapper-padding,
+      var(--sky-space-stacked-l)
+    );
+  }
+
+  &:not(:last-child) {
+    padding-bottom: var(
+      --sky-override-needs-attention-item-wrapper-padding,
+      var(--sky-space-stacked-l)
+    );
+  }
+}
+
+.sky-needs-attention-item-wrapper:has(a[hidden]) {
+  display: none;
+}
+
+.sky-needs-attention-item {
+  grid-area: action;
+  text-align: left;
+  width: 100%;
+  white-space: normal;
+  // Works regardless of whether this class renders as an <a> or a
+  // <button class="sky-btn-link-inline"> — both read this property.
+  --sky-comp-override-inline-link-text-decoration-line: var(
+    --sky-font-text_decoration-standalone_link-base
+  );
+  --sky-comp-override-inline-link-text-decoration-line-hover: var(
+    --sky-font-text_decoration-standalone_link-hover
+  );
+  --sky-comp-override-inline-link-text-decoration-line-active: var(
+    --sky-font-text_decoration-standalone_link-active
+  );
+  --sky-comp-override-inline-link-text-decoration-line-focus: var(
+    --sky-font-text_decoration-standalone_link-focus
+  );
+  --sky-comp-override-inline-link-text-decoration-line-disabled: var(
+    --sky-font-text_decoration-standalone_link-disabled
+  );
+
+  &-icon {
+    grid-area: icon;
+    margin-left: auto;
+    color: $sky-theme-modern-font-deemphasized-color;
+    .sky-needs-attention-item-icon {
+      color: var(
+        --sky-override-needs-attention-item-icon-color,
+        var(--sky-color-icon-deemphasized)
+      );
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &:not(:active) {
+      @include mixins.sky-theme-modern-border-focus(
+        $sky-theme-modern-border-color-primary-dark,
+        $sky-theme-modern-elevation-3-shadow-size,
+        $sky-theme-modern-elevation-3-shadow-color
+      );
+    }
+  }
+}
+
+.sky-needs-attention-item::before {
+  content: ' ';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  cursor: pointer;
+}

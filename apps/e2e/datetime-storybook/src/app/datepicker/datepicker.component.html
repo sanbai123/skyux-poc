@@ -1,0 +1,221 @@
+<sky-input-box labelText="Date format">
+  <input [(ngModel)]="dateFormat" />
+</sky-input-box>
+
+<div
+  class="app-screenshot"
+  id="screenshot-datepicker-calendar"
+  style="display: inline-block"
+>
+  <sky-datepicker-calendar
+    [selectedDate]="selectedDate"
+    (selectedDateChange)="selectedDate = $event"
+  />
+</div>
+<br />
+<div
+  class="app-screenshot"
+  id="screenshot-datepicker"
+  style="max-width: 50%; height: 500px"
+>
+  <p>Template form</p>
+  <sky-datepicker>
+    <input
+      #date="ngModel"
+      skyDatepickerInput
+      [disabled]="disabled"
+      [maxDate]="maxDate"
+      [minDate]="minDate"
+      [skyDatepickerNoValidate]="noValidate"
+      [startingDay]="startingDay"
+      [strict]="strict"
+      [dateFormat]="dateFormat"
+      [(ngModel)]="selectedDate"
+    />
+  </sky-datepicker>
+
+  <table>
+    <tr>
+      <th>Touched</th>
+      <td>{{ date.touched }}</td>
+    </tr>
+    <tr>
+      <th>Pristine</th>
+      <td>{{ date.pristine }}</td>
+    </tr>
+    <tr>
+      <th>Valid</th>
+      <td>{{ date.valid }}</td>
+    </tr>
+    <tr>
+      <th>Dirty</th>
+      <td>{{ date.dirty }}</td>
+    </tr>
+  </table>
+
+  @if (date['errors'] && date['errors']['skyDate']) {
+    <p class="sky-error-label">
+      @if (date['errors']['skyDate']['invalid']) {
+        <span> Please enter a valid date. </span>
+      }
+      @if (date['errors']['skyDate']['minDate']) {
+        <span> Date is prior to minimum date range. </span>
+      }
+      @if (date['errors']['skyDate']['maxDate']) {
+        <span> Date is after maximum date range. </span>
+      }
+    </p>
+  }
+
+  <p>
+    Model value: <code>{{ selectedDate }}</code>
+  </p>
+</div>
+
+<div class="app-screenshot" style="max-width: 50%; height: 500px">
+  <p>Reactive form</p>
+  <form novalidate [formGroup]="reactiveForm">
+    <sky-datepicker>
+      <input
+        formControlName="selectedDate"
+        skyDatepickerInput
+        type="text"
+        [maxDate]="maxDate"
+        [minDate]="minDate"
+        [dateFormat]="dateFormat"
+        [skyDatepickerNoValidate]="noValidate"
+        [startingDay]="startingDay"
+      />
+    </sky-datepicker>
+
+    <table>
+      <tr>
+        <th>Touched</th>
+        <td>{{ reactiveDate.touched }}</td>
+      </tr>
+      <tr>
+        <th>Pristine</th>
+        <td>{{ reactiveDate.pristine }}</td>
+      </tr>
+      <tr>
+        <th>Valid</th>
+        <td>{{ reactiveDate.valid }}</td>
+      </tr>
+      <tr>
+        <th>Dirty</th>
+        <td>{{ reactiveDate.dirty }}</td>
+      </tr>
+    </table>
+
+    @if (reactiveDate.errors) {
+      <p class="sky-error-label">
+        @if (
+          reactiveDate['errors']['skyDate'] &&
+          reactiveDate['errors']['skyDate']['invalid']
+        ) {
+          <span> Please enter a valid date. </span>
+        }
+        @if (
+          reactiveDate['errors']['skyDate'] &&
+          reactiveDate['errors']['skyDate']['minDate']
+        ) {
+          <span> Date is prior to minimum date range. </span>
+        }
+        @if (
+          reactiveDate['errors']['skyDate'] &&
+          reactiveDate['errors']['skyDate']['maxDate']
+        ) {
+          <span> Date is after maximum date range. </span>
+        }
+      </p>
+    }
+
+    <p>
+      Model value: <code>{{ reactiveForm.value.selectedDate }}</code>
+    </p>
+  </form>
+</div>
+<sky-button
+  buttonStyle="primary"
+  labelText="Set string value with emitEvent: false"
+  (buttonClick)="setReactiveString(false)"
+/>
+<sky-button
+  buttonStyle="primary"
+  labelText="Set string value with emitEvent: true"
+  (buttonClick)="setReactiveString()"
+/>
+<sky-button
+  buttonStyle="primary"
+  labelText="Set date value with emitEvent: false"
+  (buttonClick)="setReactiveDate(false)"
+/>
+<sky-button
+  buttonStyle="primary"
+  labelText="Set date value with emitEvent: true"
+  (buttonClick)="setReactiveDate()"
+/>
+<sky-button
+  buttonStyle="primary"
+  labelText="Set min and max dates"
+  (buttonClick)="setMinMaxDates()"
+/>
+<sky-button
+  buttonStyle="primary"
+  labelText="Set starting day to Monday"
+  (buttonClick)="setStartingDay()"
+/>
+<sky-button
+  buttonStyle="primary"
+  id="toggle-disabled-btn"
+  labelText="Toggle disabled"
+  (buttonClick)="toggleDisabled()"
+/>
+<sky-button
+  buttonStyle="primary"
+  id="set-value-button"
+  labelText="Set new value"
+  (buttonClick)="setValue()"
+/>
+<sky-button
+  buttonStyle="primary"
+  id="button-set-invalid-value"
+  labelText="Set invalid value"
+  (buttonClick)="setInvalidValue()"
+/>
+<sky-button
+  buttonStyle="primary"
+  id="button-toggle-strict-formatting"
+  labelText="Toggle strict formatting"
+  (buttonClick)="strict = !strict"
+/>
+<sky-button
+  buttonStyle="primary"
+  id="button-set-custom-dates"
+  labelText="Toggle custom dates"
+  (buttonClick)="onToggleCustomDatesClick()"
+/>
+
+<div
+  class="app-screenshot"
+  id="screenshot-datepicker-input-box"
+  style="max-width: 50%; height: 500px"
+>
+  <sky-input-box labelText="Input box" [disabled]="disabled">
+    <sky-datepicker
+      (calendarDateRangeChange)="onCalendarDateRangeChange($event)"
+    >
+      <input
+        skyDatepickerInput
+        [disabled]="disabled"
+        [maxDate]="maxDate"
+        [minDate]="minDate"
+        [skyDatepickerNoValidate]="noValidate"
+        [dateFormat]="dateFormat"
+        [startingDay]="startingDay"
+        [strict]="strict"
+        [(ngModel)]="selectedDate"
+      />
+    </sky-datepicker>
+  </sky-input-box>
+</div>

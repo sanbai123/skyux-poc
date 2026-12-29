@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "type": "http"
+    },
+    "azure-devops": {
+      "command": "npx",
+      "args": ["-y", "@azure-devops/mcp", "blackbaud"],
+      "type": "stdio"
+    },
+    "nx": {
+      "command": "npx",
+      "args": ["-y", "nx-mcp@0.25.0"],
+      "type": "stdio"
+    }
+  },
+  "inputs": []
+}

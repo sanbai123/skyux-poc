@@ -1,0 +1,43 @@
+<dl
+  #descriptionListElement
+  class="sky-description-list"
+  [ngClass]="{
+    'sky-description-list-long-description-mode': mode === 'longDescription',
+    'sky-description-list-vertical-mode': mode === 'vertical',
+    'sky-description-list-horizontal-mode': mode === 'horizontal'
+  }"
+>
+  <!--
+    Wrapping div is for horizontal flexing. Also injecting children's templateRef directly
+    to avoid adding non-semantic HTML tags to DOM
+  -->
+  @for (contentComponent of contentComponents; track contentComponent) {
+    <div
+      class="sky-description-list-content"
+      [style.width]="mode === 'horizontal' ? listItemWidth : ''"
+    >
+      @for (
+        termComponent of contentComponent?.termComponents;
+        track termComponent
+      ) {
+        <dt>
+          @if (termComponent.templateRef) {
+            <ng-container *ngTemplateOutlet="termComponent.templateRef" />
+          }
+        </dt>
+      }
+      @for (
+        descriptionComponent of contentComponent?.descriptionComponents;
+        track descriptionComponent
+      ) {
+        <dd>
+          @if (descriptionComponent.templateRef) {
+            <ng-container
+              *ngTemplateOutlet="descriptionComponent.templateRef"
+            />
+          }
+        </dd>
+      }
+    </div>
+  }
+</dl>

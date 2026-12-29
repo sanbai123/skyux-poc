@@ -1,0 +1,15 @@
+<ng-container [formGroup]="editorForm">
+  <input
+    #skyCellEditorCurrency
+    type="text"
+    [formControl]="currency"
+    [attr.aria-label]="
+      'sky_ag_grid_cell_editor_currency_aria_label'
+        | skyLibResources: columnHeader : rowNumber
+    "
+    [skyAutonumeric]="skyComponentProperties"
+    [skyAutonumericFormChangesUnformatted]="params?.eventKey?.length === 1"
+    (keyup.enter)="onPressEnter()"
+    (keyup.escape)="onPressEscape()"
+  />
+</ng-container>

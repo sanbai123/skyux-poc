@@ -1,0 +1,13 @@
+<div>
+  <sky-input-box [labelText]="labelText()">
+    <sky-timepicker #timePicker>
+      <input
+        class="input-box-timepicker-input"
+        type="text"
+        [returnFormat]="returnFormat()"
+        [skyTimepickerInput]="timePicker"
+        [timeFormat]="timeFormat()"
+      />
+    </sky-timepicker>
+  </sky-input-box>
+</div>

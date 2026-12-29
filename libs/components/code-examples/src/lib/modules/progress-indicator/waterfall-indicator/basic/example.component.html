@@ -1,0 +1,105 @@
+<sky-progress-indicator
+  #progressIndicator
+  data-sky-id="example-progress-indicator"
+  [messageStream]="progressMessageStream"
+  [startingIndex]="2"
+  (progressChanges)="updateIndex($event)"
+>
+  <sky-progress-indicator-title>
+    Set up my connection
+  </sky-progress-indicator-title>
+
+  <sky-progress-indicator-item
+    data-sky-id="configure-connection"
+    helpPopoverContent="Example help for configure connection"
+    title="Configure connection"
+  >
+    <div>
+      @if (activeIndex === 0) {
+        <sky-button
+          buttonStyle="primary"
+          ariaHasPopup="dialog"
+          labelText="Set up connection"
+          (buttonClick)="configureConnection(true)"
+        />
+      }
+      @if (activeIndex && activeIndex > 0) {
+        <sky-button
+          buttonStyle="link"
+          ariaHasPopup="dialog"
+          labelText="Edit connection"
+          (buttonClick)="configureConnection(false)"
+        />
+      }
+    </div>
+  </sky-progress-indicator-item>
+
+  <sky-progress-indicator-item
+    helpPopoverContent="Example help for select remote server"
+    helpPopoverTitle="Which server is right for me?"
+    title="Select remote server"
+  >
+    @if (activeIndex && activeIndex >= 1) {
+      <div>
+        @if (activeIndex === 1) {
+          <sky-button
+            buttonStyle="primary"
+            ariaHasPopup="dialog"
+            labelText="Select server"
+            (buttonClick)="setServer(true)"
+          />
+        } @else {
+          <sky-button
+            buttonStyle="link"
+            ariaHasPopup="dialog"
+            labelText="Change server"
+            (buttonClick)="setServer(false)"
+          />
+        }
+      </div>
+    }
+  </sky-progress-indicator-item>
+
+  <sky-progress-indicator-item
+    data-sky-id="test-connection"
+    title="Test connection"
+  >
+    @if (activeIndex && activeIndex >= 2) {
+      <div>
+        @if (activeIndex === 2) {
+          <sky-button
+            buttonStyle="primary"
+            ariaHasPopup="dialog"
+            labelText="Test connection"
+            (buttonClick)="testConnection(true)"
+          />
+        } @else {
+          <sky-button
+            buttonStyle="link"
+            ariaHasPopup="dialog"
+            labelText="Retest connection"
+            (buttonClick)="testConnection(false)"
+          />
+        }
+      </div>
+    }
+  </sky-progress-indicator-item>
+
+  <sky-progress-indicator-item title="Turn on connection">
+    @if (activeIndex && activeIndex >= 3) {
+      <div>
+        @if (activeIndex === 3) {
+          <sky-button
+            buttonStyle="primary"
+            labelText="Turn on"
+            (buttonClick)="alertMessage('Form completed')"
+          />
+        }
+      </div>
+    }
+  </sky-progress-indicator-item>
+
+  <sky-progress-indicator-reset-button [progressIndicator]="progressIndicator">
+    Erase all settings
+  </sky-progress-indicator-reset-button>
+</sky-progress-indicator>

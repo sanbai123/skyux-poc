@@ -1,0 +1,110 @@
+<span class="sky-checkbox-outer-wrapper">
+  <label
+    class="sky-checkbox-wrapper sky-switch"
+    [ngClass]="{
+      'sky-control-label-required': isCheckboxRequired,
+      'sky-switch-disabled': disabled
+    }"
+  >
+    <input
+      #inputEl
+      class="sky-checkbox-input sky-switch-input"
+      type="checkbox"
+      [id]="inputId"
+      [checked]="checked"
+      [disabled]="disabled"
+      [name]="name"
+      [required]="isCheckboxRequired"
+      [tabIndex]="tabindex"
+      [attr.aria-label]="labelText || label"
+      [attr.aria-labelledby]="labelText ? undefined : labelledBy"
+      [attr.aria-describedby]="hintText ? hintTextEl.id : undefined"
+      [attr.aria-required]="isCheckboxRequired ? true : null"
+      [attr.aria-invalid]="!!control?.errors"
+      [attr.aria-errormessage]="
+        labelText && control?.errors ? errorId : undefined
+      "
+      [ngClass]="{
+        'sky-switch-invalid':
+          (control?.touched || control?.dirty) && control?.errors
+      }"
+      (blur)="onInputBlur()"
+      (change)="onInteractionEvent($event)"
+    />
+    <span
+      class="sky-switch-control"
+      [ngClass]="{
+        'sky-switch-control-icon': iconName,
+        'sky-switch-control-info': checkboxType === 'info',
+        'sky-switch-control-success': checkboxType === 'success',
+        'sky-switch-control-warning': checkboxType === 'warning',
+        'sky-switch-control-danger': checkboxType === 'danger'
+      }"
+      [skyThemeClass]="{
+        'sky-rounded-corners': 'default'
+      }"
+    >
+      @if (iconName) {
+        <sky-icon variant="solid" [iconName]="iconName" />
+      } @else {
+        @if (indeterminate) {
+          <sky-icon
+            class="sky-checkbox-icon-indeterminate sky-checkbox-icon-modern-indeterminate"
+            iconName="square"
+            variant="solid"
+            iconSize="s"
+          />
+        } @else if (checked) {
+          <sky-icon
+            class="sky-checkbox-icon-modern-checked"
+            iconName="checkmark"
+            iconSize="s"
+          />
+        }
+      }
+    </span>
+
+    @if (labelText) {
+      <sky-checkbox-label-text-label
+        [labelText]="labelText"
+        [labelHidden]="labelHidden"
+      />
+    } @else {
+      <ng-content select="sky-checkbox-label" />
+    }
+  </label>
+  @if ((helpPopoverContent || helpKey) && labelText) {
+    <span class="sky-control-help-container">
+      <sky-help-inline
+        class="sky-checkbox-help-inline"
+        [helpKey]="helpKey"
+        [labelText]="labelText"
+        [popoverTitle]="helpPopoverTitle"
+        [popoverContent]="helpPopoverContent"
+      />
+    </span>
+  }
+</span>
+<span #hintTextEl="skyId" skyId>
+  @if (hintText) {
+    <div
+      class="sky-checkbox-hint-text sky-checkbox-form-margin"
+      [skyThemeClass]="{
+        'sky-font-deemphasized': 'default',
+        'sky-font-hint-text-s': 'modern'
+      }"
+    >
+      {{ hintText }}
+    </div>
+  }
+</span>
+<sky-form-errors
+  [class.sky-checkbox-form-margin]="labelText && control?.errors"
+  [id]="errorId"
+  [errors]="control?.errors"
+  [labelText]="labelText"
+  [touched]="control?.touched"
+  [dirty]="control?.dirty"
+>
+  <ng-content select="sky-form-error" />
+</sky-form-errors>

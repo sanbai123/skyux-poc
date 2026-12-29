@@ -1,0 +1,15 @@
+{
+  "singleQuote": true,
+  "printWidth": 80,
+  "trailingComma": "all",
+  "plugins": ["prettier-plugin-organize-imports"],
+  "overrides": [
+    {
+      "files": ["*.html"],
+      "options": {
+        "parser": "angular",
+        "trailingComma": "none"
+      }
+    }
+  ]
+}

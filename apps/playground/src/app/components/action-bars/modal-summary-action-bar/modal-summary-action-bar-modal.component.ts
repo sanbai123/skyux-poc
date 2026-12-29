@@ -1,0 +1,22 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SkySummaryActionBarModule } from '@skyux/action-bars';
+import { SkyKeyInfoModule } from '@skyux/indicators';
+import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
+
+@Component({
+  selector: 'app-modal-summary-action-bar-modal',
+  templateUrl: './modal-summary-action-bar-modal.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SkyKeyInfoModule, SkyModalModule, SkySummaryActionBarModule],
+})
+export class ModalSummaryActionBarModalComponent {
+  readonly #modalInstance = inject(SkyModalInstance);
+
+  public closeModal(): void {
+    this.#modalInstance.close();
+  }
+
+  public printHello(): void {
+    console.log('Hello');
+  }
+}

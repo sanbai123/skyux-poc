@@ -1,0 +1,15 @@
+<sky-data-view [viewId]="viewId">
+  <sky-data-grid
+    skyDataManagerViewController
+    labelText="Fruit"
+    multiselect
+    [data]="displayedItems()"
+  >
+    <sky-data-grid-column field="name" headingText="Fruit name" width="150" />
+    <sky-data-grid-column
+      field="description"
+      headingText="Description"
+      flexWidth="1"
+    />
+  </sky-data-grid>
+</sky-data-view>

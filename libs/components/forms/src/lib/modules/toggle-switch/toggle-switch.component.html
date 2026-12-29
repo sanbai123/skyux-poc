@@ -1,0 +1,59 @@
+<span
+  class="sky-toggle-switch"
+  [ngClass]="{
+    'sky-toggle-switch-with-label': labelText
+  }"
+>
+  <button
+    #toggle="skyId"
+    class="sky-toggle-switch-button"
+    role="switch"
+    type="button"
+    skyId
+    [attr.aria-checked]="checked"
+    [attr.aria-label]="labelText || ariaLabel || null"
+    [attr.aria-labelledby]="!ariaLabel && labelText ? labelId : null"
+    [disabled]="disabled"
+    [ngClass]="{
+      'sky-toggle-switch-checked': checked,
+      'sky-toggle-switch-disabled': disabled
+    }"
+    [tabIndex]="tabIndex"
+    (blur)="onButtonBlur()"
+    (click)="onButtonClick($event)"
+  >
+    <div aria-hidden="true" class="sky-toggle-switch-switch">
+      <i
+        class="sky-toggle-switch-indicator"
+        [ngClass]="{
+          'sky-toggle-switch-transition': enableIndicatorAnimation
+        }"
+        >&nbsp;</i
+      >
+    </div>
+  </button>
+  <span>
+    @if (labelText) {
+      <label
+        class="sky-toggle-switch-label"
+        [for]="toggle.id"
+        [attr.id]="labelId"
+      >
+        @if (!labelHidden) {
+          <span class="sky-toggle-switch-label-text">{{ labelText }}</span>
+        }
+      </label>
+    }
+    <span class="sky-control-help-container">
+      @if (labelText && (helpPopoverContent || helpKey)) {
+        <sky-help-inline
+          [helpKey]="helpKey"
+          [labelText]="labelText"
+          [popoverTitle]="helpPopoverTitle"
+          [popoverContent]="helpPopoverContent"
+        />
+      }
+      <ng-content select=".sky-control-help" />
+    </span>
+  </span>
+</span>

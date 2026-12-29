@@ -1,0 +1,43 @@
+<sky-modal>
+  <sky-modal-content>
+    <form>
+      <sky-sectioned-form
+        #sectionedFormComponent
+        [maintainSectionContent]="maintainSectionContent"
+      >
+        <div>
+          <sky-sectioned-form-section heading="Basic information">
+            <app-sectioned-form-information-form-demo />
+          </sky-sectioned-form-section>
+        </div>
+        <sky-sectioned-form-section
+          heading="Addresses"
+          [active]="true"
+          [itemCount]="2"
+        >
+          <app-sectioned-form-address-form-demo />
+        </sky-sectioned-form-section>
+        <sky-sectioned-form-section heading="Phone numbers" [itemCount]="3">
+          <app-sectioned-form-phone-form-demo />
+        </sky-sectioned-form-section>
+        <sky-sectioned-form-section heading="Date" [itemCount]="4">
+          <app-sectioned-form-date-form-demo />
+        </sky-sectioned-form-section>
+      </sky-sectioned-form>
+    </form>
+  </sky-modal-content>
+  <sky-modal-footer>
+    <sky-button
+      *ngIf="tabsHidden()"
+      id="show-tabs-button"
+      labelText="Show tabs"
+      (buttonClick)="showTabs()"
+    />
+    <sky-button
+      buttonStyle="primary"
+      labelText="Save"
+      (buttonClick)="modal.close('save')"
+    />
+    <sky-button labelText="Cancel" (buttonClick)="modal.close('cancel')" />
+  </sky-modal-footer>
+</sky-modal>

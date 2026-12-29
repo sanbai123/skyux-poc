@@ -1,0 +1,18 @@
+<div class="sky-padding-even-md">
+  <h2>Infinite scroll</h2>
+
+  <!-- Parent is window -->
+  <div
+    id="screenshot-infinite-scroll"
+    [ngClass]="{ 'scrollable-parent': scrollableParent }"
+  >
+    <ul>
+      @for (item of items; track item) {
+        <li>
+          {{ item }}
+        </li>
+      }
+    </ul>
+    <sky-infinite-scroll [enabled]="enabled" [loading]="loading" />
+  </div>
+</div>

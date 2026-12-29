@@ -1,0 +1,57 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-page-summary') {
+  --sky-override-page-summary-background-color: #fff;
+}
+
+.sky-page-summary {
+  background-color: var(
+    --sky-override-page-summary-background-color,
+    var(--sky-color-background-page)
+  );
+  padding: $sky-padding-double $sky-padding-plus-half;
+}
+
+.sky-page-summary-row {
+  align-items: stretch;
+  display: flex;
+}
+
+@include mixins.sky-host-responsive-container-xs-min() {
+  .sky-page-summary-left {
+    flex-basis: 100%;
+    display: initial;
+    align-items: initial;
+  }
+
+  .sky-page-summary-with-key-info {
+    .sky-page-summary-left {
+      flex-basis: 100%;
+      padding-right: initial;
+    }
+  }
+}
+
+@include mixins.sky-host-responsive-container-sm-min() {
+  .sky-page-summary-with-key-info {
+    .sky-page-summary-left {
+      flex-basis: 75%;
+      padding-right: $sky-padding-plus-half;
+    }
+
+    .sky-page-summary-right {
+      flex-basis: 25%;
+    }
+  }
+
+  .sky-page-summary-left {
+    align-items: stretch;
+    display: flex;
+  }
+
+  .sky-page-summary-data {
+    flex-grow: 1;
+  }
+}

@@ -1,0 +1,58 @@
+<div class="sky-dropdown">
+  <ng-content select="[skyDropdownTrigger]">
+    <button
+      #triggerButton
+      class="sky-btn sky-dropdown-button"
+      skyDropdownTrigger
+      type="button"
+      [ngClass]="[
+        'sky-dropdown-button-type-' + buttonType,
+        'sky-btn-' + buttonStyle
+      ]"
+    >
+      @switch (buttonType) {
+        @case ('context-menu') {
+          <sky-icon *skyThemeIf="'modern'" iconName="more-actions" />
+          <sky-icon *skyThemeIf="'default'" iconName="more-actions" />
+        }
+        @default {
+          <div class="sky-dropdown-button-container">
+            <div class="sky-dropdown-button-content-container">
+              <ng-content select="sky-dropdown-button" />
+            </div>
+            <div class="sky-dropdown-button-icon-container">
+              <sky-icon
+                class="sky-dropdown-caret"
+                iconName="chevron-down"
+                iconSize="s"
+              />
+            </div>
+          </div>
+        }
+      }
+    </button>
+  </ng-content>
+</div>
+
+<ng-template #menuContainerTemplateRef>
+  <div
+    #menuContainerElementRef
+    class="sky-dropdown-menu-container"
+    [class.hidden]="!isVisible"
+  >
+    <ng-content select="sky-dropdown-menu" />
+  </div>
+</ng-template>
+<span
+  skyScreenReaderLabel
+  [createLabel]="
+    buttonType === 'context-menu' &&
+    (contentInfoObs | async)?.descriptor?.type === 'elementId'
+  "
+  [attr.id]="screenReaderLabelContextMenuId"
+>
+  {{
+    'skyux_dropdown_context_menu_with_content_descriptor_el_default_label'
+      | skyLibResources
+  }}
+</span>

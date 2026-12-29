@@ -1,0 +1,67 @@
+<div class="sky-datepicker">
+  @if (!inputBoxHostService) {
+    <div class="sky-input-group">
+      <ng-container *ngTemplateOutlet="inputTemplateRef" />
+      <ng-container *ngTemplateOutlet="triggerButtonTemplateRef" />
+    </div>
+  }
+</div>
+
+<ng-template #inputTemplateRef>
+  <ng-content />
+</ng-template>
+
+<ng-template #triggerButtonTemplateRef>
+  <div class="sky-input-group-btn">
+    <button
+      #triggerButtonRef
+      aria-haspopup="dialog"
+      class="sky-btn sky-btn-default sky-input-group-datepicker-btn"
+      type="button"
+      [attr.aria-controls]="isOpen ? calendarId : null"
+      [attr.aria-expanded]="isOpen"
+      [attr.aria-label]="
+        inputBoxHostService?.labelText
+          ? ('skyux_datepicker_trigger_button_label_context'
+            | skyLibResources: inputBoxHostService?.labelText)
+          : ('skyux_datepicker_trigger_button_label' | skyLibResources)
+      "
+      [attr.id]="triggerButtonId"
+      [attr.title]="
+        inputBoxHostService?.labelText
+          ? ('skyux_datepicker_trigger_button_label_context'
+            | skyLibResources: inputBoxHostService?.labelText)
+          : ('skyux_datepicker_trigger_button_label' | skyLibResources)
+      "
+      [disabled]="disabled"
+      (click)="onTriggerButtonClick()"
+      (keydown)="onTriggerButtonKeydown($event)"
+    >
+      <sky-icon iconName="calendar-ltr" iconSize="l" />
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #calendarTemplateRef>
+  <div
+    #calendarRef
+    class="sky-datepicker-calendar-container sky-shadow sky-elevation-4"
+    role="dialog"
+    [attr.aria-labelledby]="triggerButtonId"
+    [attr.id]="calendarId"
+    [class.sky-datepicker-hidden]="!isVisible"
+  >
+    <sky-datepicker-calendar
+      cdkTrapFocus
+      [customDates]="customDates"
+      [isDaypickerWaiting]="isDaypickerWaiting"
+      [maxDate]="maxDate"
+      [minDate]="minDate"
+      [startAtDate]="startAtDate"
+      [startingDay]="startingDay"
+      (calendarDateRangeChange)="onCalendarDateRangeChange($event)"
+      (calendarModeChange)="onCalendarModeChange()"
+      (selectedDateChange)="onSelectedDateChange($event)"
+    />
+  </div>
+</ng-template>

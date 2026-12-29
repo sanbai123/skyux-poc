@@ -1,0 +1,67 @@
+<section
+  class="sky-box"
+  [attr.aria-label]="headingText || ariaLabel"
+  [attr.aria-labelledby]="headingText ? headerId : ariaLabelledBy"
+  [attr.role]="ariaRole"
+  [skyThemeClass]="{
+    'sky-shadow sky-border-dark': 'default',
+    'sky-elevation-1-bordered': 'modern'
+  }"
+>
+  <div class="sky-box-header-content">
+    @if (headingText) {
+      <div class="sky-box-header-right">
+        @switch (headingLevel) {
+          @case (3) {
+            <!-- display: inline -->
+            <h3
+              [id]="headerId"
+              [class]="headingClass"
+              [class.sky-screen-reader-only]="headingHidden"
+              >{{ headingText }}</h3
+            >
+          }
+          @case (4) {
+            <!-- display: inline -->
+            <h4
+              [id]="headerId"
+              [class]="headingClass"
+              [class.sky-screen-reader-only]="headingHidden"
+              >{{ headingText }}</h4
+            >
+          }
+          @case (5) {
+            <!-- display: inline -->
+            <h5
+              [id]="headerId"
+              [class]="headingClass"
+              [class.sky-screen-reader-only]="headingHidden"
+              >{{ headingText }}</h5
+            >
+          }
+          @default {
+            <!-- display: inline -->
+            <h2
+              [id]="headerId"
+              [class]="headingClass"
+              [class.sky-screen-reader-only]="headingHidden"
+              >{{ headingText }}</h2
+            >
+          }
+        }
+        @if ((helpPopoverContent || helpKey) && !headingHidden) {
+          <span class="sky-control-help-container">
+            <sky-help-inline
+              [helpKey]="helpKey"
+              [labelText]="headingText"
+              [popoverTitle]="helpPopoverTitle"
+              [popoverContent]="helpPopoverContent"
+            />
+          </span>
+        }
+      </div>
+    }
+    <ng-content select="sky-box-controls" />
+  </div>
+  <ng-content />
+</section>

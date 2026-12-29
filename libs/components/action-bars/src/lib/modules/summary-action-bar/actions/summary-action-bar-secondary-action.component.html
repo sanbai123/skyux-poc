@@ -1,0 +1,21 @@
+@if (!isDropdown) {
+  <button
+    type="button"
+    class="sky-btn sky-btn-default"
+    role="menuitem"
+    [disabled]="disabled"
+    (click)="onButtonClicked()"
+  >
+    <ng-container *ngTemplateOutlet="summaryActionBarSecondaryAction" />
+  </button>
+} @else {
+  <sky-dropdown-item>
+    <button type="button" [disabled]="disabled" (click)="onButtonClicked()">
+      <ng-container *ngTemplateOutlet="summaryActionBarSecondaryAction" />
+    </button>
+  </sky-dropdown-item>
+}
+
+<ng-template #summaryActionBarSecondaryAction>
+  <ng-content />
+</ng-template>

@@ -1,0 +1,82 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-fluid-grid') {
+  --sky-override-fluid-grid-gutter-size-small: #{$sky-padding-half};
+  --sky-override-fluid-grid-gutter-size-medium: #{$sky-padding};
+  --sky-override-fluid-grid-gutter-size-large: #{$sky-padding-plus-half};
+  --sky-override-fluid-grid-top-bottom: 0;
+}
+
+// Rows and columns read the gutter from these custom properties rather than
+// from ancestor class selectors so that, when grids are nested, inheritance
+// resolves them against the nearest grid instead of an arbitrary ancestor.
+@each $size, $token in (small: s, medium: m, large: xl) {
+  .sky-fluid-grid-gutter-size-#{$size} {
+    --sky-fluid-grid-gutter: var(
+        --sky-override-fluid-grid-top-bottom,
+        var(--sky-space-inset-horizontal-top-#{$token})
+      )
+      var(
+        --sky-override-fluid-grid-gutter-size-#{$size},
+        var(--sky-space-inset-horizontal-right-#{$token})
+      )
+      var(
+        --sky-override-fluid-grid-top-bottom,
+        var(--sky-space-inset-horizontal-bottom-#{$token})
+      )
+      var(
+        --sky-override-fluid-grid-gutter-size-#{$size},
+        var(--sky-space-inset-horizontal-left-#{$token})
+      );
+    --sky-fluid-grid-row-margin: var(
+        --sky-override-fluid-grid-top-bottom,
+        calc(var(--sky-space-inset-horizontal-top-#{$token}) * -1)
+      )
+      calc(
+        var(
+            --sky-override-fluid-grid-gutter-size-#{$size},
+            var(--sky-space-inset-horizontal-right-#{$token})
+          ) *
+          -1
+      )
+      var(
+        --sky-override-fluid-grid-top-bottom,
+        calc(var(--sky-space-inset-horizontal-bottom-#{$token}) * -1)
+      )
+      calc(
+        var(
+            --sky-override-fluid-grid-gutter-size-#{$size},
+            var(--sky-space-inset-horizontal-left-#{$token})
+          ) *
+          -1
+      );
+
+    padding: var(--sky-fluid-grid-gutter);
+  }
+
+  .sky-fluid-grid-gutter-size-#{$size}.sky-fluid-grid-no-margin {
+    --sky-fluid-grid-row-margin: var(
+        --sky-override-fluid-grid-top-bottom,
+        calc(var(--sky-space-inset-horizontal-top-#{$token}) * -2)
+      )
+      calc(
+        var(
+            --sky-override-fluid-grid-gutter-size-#{$size},
+            var(--sky-space-inset-horizontal-right-#{$token})
+          ) *
+          -2
+      )
+      var(
+        --sky-override-fluid-grid-top-bottom,
+        calc(var(--sky-space-inset-horizontal-bottom-#{$token}) * -2)
+      )
+      calc(
+        var(
+            --sky-override-fluid-grid-gutter-size-#{$size},
+            var(--sky-space-inset-horizontal-left-#{$token})
+          ) *
+          -2
+      );
+  }
+}

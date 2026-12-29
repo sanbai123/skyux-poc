@@ -1,0 +1,152 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "filter": {
+      "summary": "The expandable inline filter module creates a button for users to expand and collapse filtering options.",
+      "development": {
+        "docsIds": [
+          "SkyFilterModule",
+          "SkyFilterInlineComponent",
+          "SkyFilterInlineItemComponent",
+          "SkyFilterSummaryComponent",
+          "SkyFilterSummaryItemComponent",
+          "SkyFilterButtonComponent"
+        ],
+        "primaryDocsId": "SkyFilterModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyFilterButtonHarness",
+          "SkyFilterButtonHarnessFilters",
+          "SkyFilterInlineHarness",
+          "SkyFilterInlineHarnessFilters",
+          "SkyFilterInlineItemHarness",
+          "SkyFilterInlineItemHarnessFilters",
+          "SkyFilterSummaryHarness",
+          "SkyFilterSummaryHarnessFilters",
+          "SkyFilterSummaryItemHarness",
+          "SkyFilterSummaryItemHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["ListsFilterInlineExampleComponent"]
+      }
+    },
+    "infinite-scroll": {
+      "summary": "The infinite scroll component dynamically loads data as users scroll.",
+      "development": {
+        "docsIds": ["SkyInfiniteScrollModule", "SkyInfiniteScrollComponent"],
+        "primaryDocsId": "SkyInfiniteScrollModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyInfiniteScrollHarness",
+          "SkyInfiniteScrollHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["ListsInfiniteScrollRepeaterExampleComponent"]
+      }
+    },
+    "list-summary": {
+      "summary": "The list summary highlights important information about lists that users should know at a glance",
+      "development": {
+        "docsIds": [
+          "SkyListSummaryModule",
+          "SkyListSummaryComponent",
+          "SkyListSummaryItemComponent"
+        ],
+        "primaryDocsId": "SkyListSummaryModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyListSummaryHarness",
+          "SkyListSummaryHarnessFilters",
+          "SkyListSummaryItemHarness",
+          "SkyListSummaryItemHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["ListsListSummaryBasicExampleComponent"]
+      }
+    },
+    "paging": {
+      "summary": "The paging component displays a SKY UX-themed pagination control.",
+      "development": {
+        "docsIds": [
+          "SkyPagingModule",
+          "SkyPagingComponent",
+          "SkyPagingContentComponent",
+          "SkyPagingContentChangeArgs"
+        ],
+        "primaryDocsId": "SkyPagingModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyPagingHarness",
+          "SkyPagingHarnessFilters",
+          "SkyPagingContentHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ListsPagingBasicExampleComponent",
+          "ListsPagingWithContentExampleComponent"
+        ]
+      }
+    },
+    "repeater": {
+      "summary": "The repeater component creates a container to display formatted information for a list of objects.",
+      "development": {
+        "docsIds": [
+          "SkyRepeaterModule",
+          "SkyRepeaterComponent",
+          "SkyRepeaterItemComponent",
+          "SkyRepeaterItemTitleComponent",
+          "SkyRepeaterItemContentComponent",
+          "SkyRepeaterItemContextMenuComponent",
+          "SkyRepeaterExpandModeType",
+          "SkyRepeaterSelectionModeType"
+        ],
+        "primaryDocsId": "SkyRepeaterModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyRepeaterHarness",
+          "SkyRepeaterHarnessFilters",
+          "SkyRepeaterItemHarness",
+          "SkyRepeaterItemHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ListsRepeaterBasicExampleComponent",
+          "ListsRepeaterAddRemoveExampleComponent",
+          "ListsRepeaterInlineFormExampleComponent"
+        ]
+      }
+    },
+    "sort": {
+      "summary": "The sort component creates a button and dropdown to select sorting criteria.",
+      "development": {
+        "docsIds": [
+          "SkySortModule",
+          "SkySortComponent",
+          "SkySortItemComponent"
+        ],
+        "primaryDocsId": "SkySortModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkySortHarness",
+          "SkySortHarnessFilters",
+          "SkySortItemHarness",
+          "SkySortItemHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["ListsSortBasicExampleComponent"]
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "email-validation": {
+      "summary": "The email validation module ensures that user entries in an input element are valid email addresses.",
+      "development": {
+        "docsIds": [
+          "SkyEmailValidationModule",
+          "SkyEmailValidationDirective",
+          "SkyValidators",
+          "skyEmail"
+        ],
+        "primaryDocsId": "SkyEmailValidationModule"
+      },
+      "testing": {
+        "docsIds": []
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ValidationEmailValidationDirectiveExampleComponent",
+          "ValidationEmailValidationControlValidatorExampleComponent"
+        ]
+      }
+    },
+    "url-validation": {
+      "summary": "The URL validation module ensures that user entries in an input element are valid URLs.",
+      "development": {
+        "docsIds": [
+          "SkyUrlValidationModule",
+          "SkyUrlValidationDirective",
+          "SkyUrlValidationOptions",
+          "SkyValidators",
+          "skyUrl"
+        ],
+        "primaryDocsId": "SkyUrlValidationModule"
+      },
+      "testing": {
+        "docsIds": []
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ValidationUrlValidationDirectiveExampleComponent",
+          "ValidationUrlValidationControlValidatorExampleComponent"
+        ]
+      }
+    }
+  }
+}

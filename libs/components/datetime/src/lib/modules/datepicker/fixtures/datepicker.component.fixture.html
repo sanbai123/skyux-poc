@@ -1,0 +1,26 @@
+<label for="datepicker">Datepicker</label>
+<sky-datepicker
+  #picker
+  (calendarDateRangeChange)="onCalendarDateRangeChange($event)"
+>
+  <input
+    #date="ngModel"
+    id="datepicker"
+    name="myDate"
+    [dateFormat]="dateFormat()"
+    [disabled]="isDisabled()"
+    [maxDate]="maxDate()"
+    [minDate]="minDate()"
+    [startAtDate]="startAtDate()"
+    [skyDatepickerInput]="picker"
+    [skyDatepickerNoValidate]="noValidate()"
+    [startingDay]="startingDay()"
+    [strict]="strict()"
+    [ngModel]="selectedDate()"
+    (ngModelChange)="selectedDate.set($event)"
+  />
+</sky-datepicker>
+
+@if (showInvalidDirective()) {
+  <input type="text" skyDatepickerInput />
+}

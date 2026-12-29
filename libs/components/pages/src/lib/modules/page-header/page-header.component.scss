@@ -1,0 +1,70 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-page-header') {
+  --sky-override-page-header-chevron-color: var(--sky-text-color-default);
+  --sky-override-page-header-hub-spoke-spacing: #{$sky-space-md};
+  --sky-override-page-header-parent-color: #{$sky-text-color-action-primary};
+}
+
+:host {
+  flex-grow: var(--sky-layout-host-header-flex-grow, 0);
+  display: block;
+}
+
+.sky-page-header {
+  margin: var(--sky-layout-host-header-spacing, 0);
+
+  &-info {
+    display: flex;
+  }
+
+  &-text-and-content {
+    flex-grow: 1;
+  }
+
+  &-text {
+    margin: 0;
+  }
+
+  &-page-title,
+  &-parent-link-wrapper {
+    display: inline-block;
+    block-size: fit-content;
+  }
+
+  &-parent-link-wrapper:has(a[hidden]) {
+    display: none;
+  }
+
+  &-parent-link {
+    color: var(
+      --sky-override-page-header-parent-color,
+      var(--sky-color-text-action)
+    );
+  }
+
+  &-chevron {
+    color: var(
+      --sky-override-page-header-chevron-color,
+      var(--sky-color-icon-default)
+    );
+    margin: 0
+      var(
+        --sky-override-page-header-hub-spoke-spacing,
+        var(--sky-space-gap-icon-m)
+      );
+  }
+
+  &-chevron,
+  &-parent-link,
+  &-page-title {
+    vertical-align: middle;
+  }
+
+  &-content {
+    &:empty {
+      display: none;
+    }
+  }
+}

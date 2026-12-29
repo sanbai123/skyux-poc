@@ -1,0 +1,153 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-vertical-tabset') {
+  --sky-override-vertical-tab-content-pane-margin-bottom: 0;
+  --sky-override-vertical-tabset-group-container-border-right: 1px solid
+    #{$sky-border-color-neutral-medium};
+  --sky-override-vertical-tabset-group-container-padding: 0;
+  --sky-override-vertical-tabset-modal-margin-adjustment: -15px;
+  --sky-override-vertical-tabset-modal-margin-adjustment-with-group: -15px;
+  --sky-override-vertical-tabset-show-tabs-margin-top: #{$sky-margin};
+}
+
+@include mixins.sky-host-responsive-container-xs-min() {
+  .sky-vertical-tabset {
+    display: block;
+    height: auto;
+  }
+
+  .sky-vertical-tabset-group-container {
+    border-right: none;
+  }
+}
+
+@include mixins.sky-host-responsive-container-sm-min() {
+  .sky-vertical-tabset {
+    display: flex;
+    height: 100%;
+  }
+
+  .sky-vertical-tabset-group-container {
+    border-right: var(
+      --sky-override-vertical-tabset-group-container-border-right,
+      var(--sky-border-width-divider) var(--sky-border-style-divider)
+        var(--sky-color-border-divider)
+    );
+    flex-grow: 0;
+    flex-shrink: 0;
+  }
+}
+
+:host(.sky-vertical-tabset-layout-fit) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+
+  .sky-vertical-tabset {
+    flex-grow: 0;
+  }
+}
+
+.sky-vertical-tabset-hidden {
+  display: none;
+}
+
+.sky-vertical-tabset-content {
+  margin: var(--sky-layout-host-content-spacing, 0);
+  flex-grow: var(--sky-layout-host-content-flex-grow, 0);
+  overflow: var(--sky-layout-host-content-overflow, visible);
+  position: var(--sky-layout-host-content-position, static);
+
+  &.sky-layout-host {
+    &-fit {
+      // The global `.sky-layout-host-fit` rule positions a layout host against
+      // the viewport with `position: absolute` plus `--sky-viewport-*` inset
+      // offsets. Resetting to `auto` ensures the content is positioned correctly within the vertical tabset.
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
+    }
+
+    &-fit,
+    &-list {
+      --sky-comp-override-list-header-background-color: var(
+        --sky-color-background-container-dimmed
+      );
+    }
+  }
+
+  // Restores the spacing and scrolling that applied to all vertical tabsets
+  // before the `layout` input existed, for apps that install the generated
+  // compat stylesheet. Both themes default to the new behavior otherwise.
+  &.sky-layout-host-none {
+    margin: var(
+      --sky-compat-vertical-tabset-content-spacing-xs,
+      var(--sky-layout-host-content-spacing, 0)
+    );
+    overflow-y: var(--sky-compat-vertical-tabset-content-overflow-y, visible);
+  }
+}
+
+.sky-vertical-tabset-content-hidden {
+  display: none;
+}
+
+.sky-vertical-tabset-show-tabs-btn {
+  margin-top: var(--sky-override-vertical-tabset-show-tabs-margin-top, 0);
+}
+
+.sky-vertical-tabset-group-container {
+  background-color: var(--sky-color-background-container-dimmed);
+  overflow-y: auto;
+  padding: var(
+    --sky-override-vertical-tabset-group-container-padding,
+    var(--sky-comp-tab-vertical-group-space-inset-top)
+      var(--sky-comp-tab-vertical-group-space-inset-right)
+      var(--sky-comp-tab-vertical-group-space-inset-bottom)
+      var(--sky-comp-tab-vertical-group-space-inset-left)
+  );
+}
+
+:host-context(sky-modal-content) > :host .sky-vertical-tabset {
+  margin: var(
+    --sky-override-vertical-tabset-modal-margin-adjustment,
+    calc(var(--sky-comp-modal-content-space-inset-top) * -1)
+      calc(var(--sky-comp-modal-content-space-inset-right) * -1)
+      calc(var(--sky-comp-modal-content-space-inset-bottom) * -1)
+      calc(
+        calc(
+            var(--sky-comp-tab-vertical-space-inset-left) +
+              var(--sky-space-inline-s)
+          ) *
+          -1
+      )
+  );
+
+  &:has(sky-vertical-tabset-group) {
+    margin-left: var(
+      --sky-override-vertical-tabset-modal-margin-adjustment-with-group,
+      calc(var(--sky-comp-tab-vertical-group-button-space-inset-left) * -1)
+    );
+  }
+}
+
+@include mixins.sky-host-responsive-container-sm-min() {
+  .sky-vertical-tabset-content {
+    flex: 1 1 auto;
+    margin: var(--sky-layout-host-content-spacing, 0);
+
+    &.sky-layout-host-none {
+      margin: var(
+        --sky-compat-vertical-tabset-content-spacing-sm,
+        var(--sky-layout-host-content-spacing, 0)
+      );
+    }
+  }
+}

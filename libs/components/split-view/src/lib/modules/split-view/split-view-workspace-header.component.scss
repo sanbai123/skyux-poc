@@ -1,0 +1,46 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides(
+  '.sky-split-view-workspace-header'
+) {
+  --sky-override-split-view-header-border-bottom: 1px solid
+    #{$sky-border-color-neutral-medium};
+  --sky-override-split-view-header-padding: #{$sky-padding-half} 0;
+}
+
+.sky-split-view-workspace-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  border-bottom: var(
+    --sky-override-split-view-header-border-bottom,
+    var(--sky-border-width-divider) solid var(--sky-color-border-divider)
+  );
+  padding: var(
+    --sky-override-split-view-header-padding,
+    var(--sky-space-inset-balanced-none)
+  );
+
+  .sky-split-view-workspace-header-content {
+    flex-grow: 1;
+  }
+}
+
+.sky-split-view-workspace-header-drawer-btn {
+  --sky-comp-override-link-text-decoration-line: var(
+    --sky-font-text_decoration-standalone_link-base
+  );
+  --sky-comp-override-link-text-decoration-line-hover: var(
+    --sky-font-text_decoration-standalone_link-hover
+  );
+  --sky-comp-override-link-text-decoration-line-active: var(
+    --sky-font-text_decoration-standalone_link-active
+  );
+  --sky-comp-override-link-text-decoration-line-focus: var(
+    --sky-font-text_decoration-standalone_link-focus
+  );
+  --sky-comp-override-link-text-decoration-line-disabled: var(
+    --sky-font-text_decoration-standalone_link-disabled
+  );
+}

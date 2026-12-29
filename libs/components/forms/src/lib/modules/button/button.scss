@@ -1,0 +1,37 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('sky-icon:has(+ span)') {
+  /* Simulate a space between the icon and text */
+  --sky-override-button-icon-margin-right: 4px;
+}
+
+:host {
+  display: inline-block;
+
+  &:has(> .sky-btn-link-inline) {
+    display: inline;
+  }
+
+  &:has(> .sky-btn-block) {
+    display: block;
+  }
+}
+
+/* Icon with text */
+sky-icon:has(+ span) {
+  margin-right: var(
+    --sky-override-button-icon-margin-right,
+    var(--sky-space-gap-icon-s)
+  );
+}
+
+@include mixins.sky-theme-modern {
+  /* Icon only */
+  .sky-btn:not(.sky-btn-icon-borderless):has(sky-icon:only-child) {
+    padding: var(--sky-comp-button-icon-space-inset-top)
+      var(--sky-comp-button-icon-space-inset-right)
+      var(--sky-comp-button-icon-space-inset-bottom)
+      var(--sky-comp-button-icon-space-inset-left);
+  }
+}

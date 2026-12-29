@@ -1,0 +1,280 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "button": {
+      "summary": "The button component creates buttons to trigger actions from within an interface.",
+      "development": {
+        "docsIds": [
+          "SkyButton",
+          "SkyButtonPermalink",
+          "SkyButtonStyle",
+          "SkyButtonType"
+        ],
+        "primaryDocsId": "SkyButton"
+      },
+      "testing": {
+        "docsIds": ["SkyButtonHarness", "SkyButtonHarnessFilters"]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsButtonBasicExample",
+          "FormsButtonPermalinkExample",
+          "FormsButtonToolbarExample",
+          "FormsButtonInModalExample"
+        ]
+      }
+    },
+    "checkbox": {
+      "summary": "The checkbox component renders a SKY UX-themed checkbox.",
+      "development": {
+        "docsIds": [
+          "SkyCheckboxModule",
+          "SkyCheckboxComponent",
+          "SkyCheckboxGroupComponent",
+          "SkyCheckboxLabelComponent",
+          "SkyCheckboxChange",
+          "SkyCheckboxGroupHeadingLevel",
+          "SkyCheckboxGroupHeadingStyle"
+        ],
+        "primaryDocsId": "SkyCheckboxModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyCheckboxHarness",
+          "SkyCheckboxHarnessFilters",
+          "SkyCheckboxGroupHarness",
+          "SkyCheckboxGroupHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsCheckboxBasicExampleComponent",
+          "FormsCheckboxHelpKeyExampleComponent",
+          "FormsCheckboxIconGroupExampleComponent"
+        ]
+      }
+    },
+    "copy-to-clipboard": {
+      "summary": "The copy to clipboard component copies text to the clipboard and shows whether the copy succeeded.",
+      "development": {
+        "docsIds": ["SkyCopyToClipboard", "SkyCopyToClipboardButtonStyle"],
+        "primaryDocsId": "SkyCopyToClipboard"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyCopyToClipboardHarness",
+          "SkyCopyToClipboardHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsCopyToClipboardBorderlessIconButtonExample",
+          "FormsCopyToClipboardSecondaryButtonExample"
+        ]
+      }
+    },
+    "field-group": {
+      "summary": "The field group component organizes related form inputs and controls on complex forms.",
+      "development": {
+        "docsIds": [
+          "SkyFieldGroupModule",
+          "SkyFieldGroupComponent",
+          "SkyFieldGroupHeadingLevel",
+          "SkyFieldGroupHeadingStyle"
+        ],
+        "primaryDocsId": "SkyFieldGroupModule"
+      },
+      "testing": {
+        "docsIds": ["SkyFieldGroupHarness", "SkyFieldGroupHarnessFilters"]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsFieldGroupBasicExampleComponent",
+          "FormsFieldGroupHelpKeyExampleComponent"
+        ]
+      }
+    },
+    "file-attachment": {
+      "summary": "The file attachment component creates an input to attach a single local file.",
+      "development": {
+        "docsIds": [
+          "SkyFileAttachmentModule",
+          "SkyFileAttachmentComponent",
+          "SkyFormErrorComponent",
+          "SkyFileAttachmentChange",
+          "SkyFileAttachmentClick",
+          "SkyFileItemErrorType",
+          "SkyFileItem",
+          "SkyFileValidateFn"
+        ],
+        "primaryDocsId": "SkyFileAttachmentModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyFileAttachmentHarness",
+          "SkyFileAttachmentHarnessFilters",
+          "provideSkyFileAttachmentTesting",
+          "SkyFormErrorHarness",
+          "SkyFormErrorHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsFileAttachmentBasicExampleComponent",
+          "FormsFileAttachmentHelpKeyExampleComponent"
+        ]
+      }
+    },
+    "file-drop": {
+      "summary": "The file drop module creates an element to attach multiple local or external files.",
+      "development": {
+        "docsIds": [
+          "SkyFileDropModule",
+          "SkyFileDropComponent",
+          "SkyFileItemComponent",
+          "SkyFormErrorComponent",
+          "SkyFileDropChange",
+          "SkyFileLink",
+          "SkyFileItem",
+          "SkyFileItemErrorType",
+          "SkyFileValidateFn"
+        ],
+        "primaryDocsId": "SkyFileDropModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyFileDropHarness",
+          "SkyFileDropHarnessFilters",
+          "SkyFileItemHarness",
+          "SkyFileItemHarnessFilters",
+          "SkyFormErrorHarness",
+          "SkyFormErrorHarnessFilters",
+          "provideSkyFileAttachmentTesting"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsFileDropBasicExampleComponent",
+          "FormsFileDropHelpKeyExampleComponent"
+        ]
+      }
+    },
+    "input-box": {
+      "summary": "The input box provides styling for prompts to enter data in forms.",
+      "development": {
+        "docsIds": [
+          "SkyInputBoxModule",
+          "SkyInputBoxComponent",
+          "SkyFormErrorComponent",
+          "SkyInputBoxButton",
+          "SkyInputBoxButtonStyle"
+        ],
+        "primaryDocsId": "SkyInputBoxModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyInputBoxButtonHarness",
+          "SkyInputBoxButtonHarnessFilters",
+          "SkyInputBoxHarness",
+          "SkyInputBoxHarnessFilters",
+          "SkyFormErrorHarness",
+          "SkyFormErrorHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsInputBoxBasicExampleComponent",
+          "FormsInputBoxCharacterLimitExample",
+          "FormsInputBoxWithCustomButtonExample",
+          "FormsInputBoxWithCustomFormErrorsExampleComponent",
+          "LookupCountryFieldBasicExampleComponent",
+          "DatetimeDatepickerBasicExampleComponent",
+          "LookupSingleSelectExampleComponent",
+          "PhoneFieldBasicExampleComponent",
+          "DatetimeTimepickerBasicExampleComponent"
+        ]
+      }
+    },
+    "radio": {
+      "summary": "The radio button module creates a small set of selection inputs and allows users to select one option only.",
+      "development": {
+        "docsIds": [
+          "SkyRadioModule",
+          "SkyRadioGroupComponent",
+          "SkyRadioComponent",
+          "SkyRadioLabelComponent",
+          "SkyFormErrorComponent",
+          "SkyRadioGroupHeadingLevel",
+          "SkyRadioGroupHeadingStyle",
+          "SkyRadioType",
+          "SkyRadioChange"
+        ],
+        "primaryDocsId": "SkyRadioModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyRadioGroupHarness",
+          "SkyRadioGroupHarnessFilters",
+          "SkyRadioHarness",
+          "SkyRadioHarnessFilters",
+          "SkyFormErrorHarness",
+          "SkyFormErrorHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsRadioStandardExampleComponent",
+          "FormsRadioHelpKeyExampleComponent",
+          "FormsRadioIconExampleComponent"
+        ]
+      }
+    },
+    "selection-box": {
+      "summary": "Selection boxes present users with a choice to make or a question to answer before proceeding with a one-time process.",
+      "development": {
+        "docsIds": [
+          "SkySelectionBoxModule",
+          "SkySelectionBoxComponent",
+          "SkySelectionBoxHeaderComponent",
+          "SkySelectionBoxDescriptionComponent",
+          "SkySelectionBoxGridComponent"
+        ],
+        "primaryDocsId": "SkySelectionBoxModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkySelectionBoxHarness",
+          "SkySelectionBoxHarnessFilters",
+          "SkySelectionBoxGridHarness",
+          "SkySelectionBoxGridHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsSelectionBoxCheckboxExampleComponent",
+          "FormsSelectionBoxRadioExampleComponent"
+        ]
+      }
+    },
+    "toggle-switch": {
+      "summary": "The toggle switch component renders a SKY UX-themed switch for values that can either be \"on\" or \"off.\"",
+      "development": {
+        "docsIds": [
+          "SkyToggleSwitchModule",
+          "SkyToggleSwitchComponent",
+          "SkyToggleSwitchChange"
+        ],
+        "primaryDocsId": "SkyToggleSwitchModule"
+      },
+      "testing": {
+        "docsIds": ["SkyToggleSwitchHarness", "SkyToggleSwitchHarnessFilters"]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "FormsToggleSwitchBasicExampleComponent",
+          "FormsToggleSwitchHelpKeyExampleComponent"
+        ]
+      }
+    }
+  }
+}

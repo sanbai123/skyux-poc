@@ -1,0 +1,7 @@
+{
+  "name": "@skyux-sdk/tools",
+  "generators": "./generators.json",
+  "peerDependencies": {
+    "@nx/devkit": "^23.3.0"
+  }
+}

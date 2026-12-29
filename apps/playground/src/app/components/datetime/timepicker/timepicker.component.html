@@ -1,0 +1,44 @@
+<sky-page layout="blocks">
+  <sky-page-content>
+    <sky-input-box
+      hintText="Here's some hint text."
+      labelText="Pick a time - 12hr format"
+    >
+      <sky-timepicker #timepicker>
+        <input type="text" [skyTimepickerInput]="timepicker" />
+      </sky-timepicker>
+    </sky-input-box>
+    <sky-input-box
+      hintText="Here's some hint text."
+      labelText="Pick a time - 24hr format"
+    >
+      <sky-timepicker #timepicker24>
+        <input
+          type="text"
+          [skyTimepickerInput]="timepicker24"
+          [timeFormat]="'HH'"
+        />
+      </sky-timepicker>
+    </sky-input-box>
+    <sky-input-box
+      hintText="Enter an invalid value and focus out. The value stays in the field and the control is marked invalid instead of being cleared."
+      labelText="Retain invalid values"
+    >
+      <sky-timepicker #timepickerRetain>
+        <input
+          type="text"
+          [formControl]="retainControl"
+          [skyTimepickerInput]="timepickerRetain"
+        />
+      </sky-timepicker>
+    </sky-input-box>
+    <dl>
+      <dt>Control value</dt>
+      <dd>{{ retainControl.value | json }}</dd>
+      <dt>Valid</dt>
+      <dd>{{ retainControl.valid }}</dd>
+      <dt>Errors</dt>
+      <dd>{{ retainControl.errors | json }}</dd>
+    </dl>
+  </sky-page-content>
+</sky-page>

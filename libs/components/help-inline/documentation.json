@@ -1,0 +1,34 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "help-inline": {
+      "summary": "The help inline button component creates a small help button next to a field.",
+      "development": {
+        "docsIds": [
+          "SkyHelpInlineModule",
+          "SkyHelpInlineComponent",
+          "SkyHelpService",
+          "SkyHelpGlobalOptions",
+          "SkyHelpOpenArgs",
+          "SkyHelpUpdateArgs"
+        ],
+        "primaryDocsId": "SkyHelpInlineModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyHelpInlineHarness",
+          "SkyHelpInlineHarnessFilters",
+          "SkyHelpTestingModule",
+          "SkyHelpTestingController"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "HelpInlinePopoverExampleComponent",
+          "HelpInlineHelpKeyExampleComponent",
+          "HelpInlineActionClickExampleComponent"
+        ]
+      }
+    }
+  }
+}

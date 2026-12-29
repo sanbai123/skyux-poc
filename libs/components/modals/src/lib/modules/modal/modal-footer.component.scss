@@ -1,0 +1,85 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-modal-footer-container') {
+  --sky-override-modal-footer-border-top: #{1px solid
+    $sky-border-color-neutral-light};
+  --sky-override-modal-footer-btn-btn-link-margin: -2px;
+  --sky-override-modal-footer-btn-btn-margin: 10px;
+  --sky-override-modal-footer-padding: 15px;
+}
+
+sky-modal-footer {
+  display: block;
+}
+
+.sky-modal-footer-container {
+  background-color: var(
+    --sky-override-modal-background-color,
+    var(--sky-color-background-container-base)
+  );
+  border-top: var(--sky-override-modal-footer-border-top, none);
+  padding: var(
+    --sky-override-modal-footer-padding,
+    var(--sky-comp-modal-footer-space-inset-top)
+      var(--sky-comp-modal-footer-space-inset-right)
+      var(--sky-comp-modal-footer-space-inset-bottom)
+      var(--sky-comp-modal-footer-space-inset-left)
+  );
+  // Set here, not with ::ng-deep: custom properties inherit to projected
+  // content regardless of encapsulation, so any a, .sky-btn-link-inline, or
+  // .sky-btn-link a consumer places in the footer picks this up with no CSS
+  // on their side.
+  --sky-comp-override-link-text-decoration-line: var(
+    --sky-font-text_decoration-standalone_link-base
+  );
+  --sky-comp-override-link-text-decoration-line-hover: var(
+    --sky-font-text_decoration-standalone_link-hover
+  );
+  --sky-comp-override-link-text-decoration-line-active: var(
+    --sky-font-text_decoration-standalone_link-active
+  );
+  --sky-comp-override-link-text-decoration-line-focus: var(
+    --sky-font-text_decoration-standalone_link-focus
+  );
+  --sky-comp-override-link-text-decoration-line-disabled: var(
+    --sky-font-text_decoration-standalone_link-disabled
+  );
+  --sky-comp-override-inline-link-text-decoration-line: var(
+    --sky-font-text_decoration-standalone_link-base
+  );
+  --sky-comp-override-inline-link-text-decoration-line-hover: var(
+    --sky-font-text_decoration-standalone_link-hover
+  );
+  --sky-comp-override-inline-link-text-decoration-line-active: var(
+    --sky-font-text_decoration-standalone_link-active
+  );
+  --sky-comp-override-inline-link-text-decoration-line-focus: var(
+    --sky-font-text_decoration-standalone_link-focus
+  );
+  --sky-comp-override-inline-link-text-decoration-line-disabled: var(
+    --sky-font-text_decoration-standalone_link-disabled
+  );
+
+  .sky-btn + .sky-btn,
+  sky-button + sky-button {
+    margin-left: var(
+      --sky-override-modal-footer-btn-btn-margin,
+      var(--sky-space-gap-action_group-m)
+    );
+  }
+
+  .sky-btn + .sky-btn-link {
+    margin-left: var(
+      --sky-override-modal-footer-btn-btn-link-margin,
+      var(--sky-space-gap-action_group-m)
+    );
+  }
+
+  .sky-modal-footer-errors {
+    .footer-error {
+      display: block;
+    }
+  }
+}

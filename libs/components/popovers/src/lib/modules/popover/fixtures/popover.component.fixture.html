@@ -1,0 +1,41 @@
+<div class="canvas">
+  <button
+    #directiveRef
+    class="sky-btn sky-btn-default"
+    type="button"
+    [skyPopover]="skyPopover()"
+    [skyPopoverAlignment]="alignment()"
+    [skyPopoverMessageStream]="messageStream()"
+    [skyPopoverPlacement]="placement()"
+    [skyPopoverTrigger]="trigger"
+  >
+    Caller
+  </button>
+
+  <button
+    #noArgsDirectiveRef
+    class="sky-btn sky-btn-default"
+    type="button"
+    [skyPopover]="skyPopover()"
+  >
+    Caller
+  </button>
+
+  <sky-popover
+    #popoverRef
+    [alignment]="popoverAlignment"
+    [placement]="popoverPlacement"
+    [popoverTitle]="popoverTitle"
+    [popoverType]="popoverType()"
+    (popoverClosed)="onPopoverClosed()"
+    (popoverOpened)="onPopoverOpened()"
+  >
+    <div [style.height.px]="height ? height : null">
+      Popover content.
+      @if (showFocusableChildren) {
+        <input type="text" />
+        <button type="button">Button</button>
+      }
+    </div>
+  </sky-popover>
+</div>

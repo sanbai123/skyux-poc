@@ -1,0 +1,47 @@
+<div
+  #popoverRef
+  class="sky-popover-container sky-popover-max-height"
+  skyTransitionEndHandler
+  transitionPropertyToTrack="opacity"
+  [class.sky-popover-hidden]="!placement"
+  [ngClass]="[
+    'sky-popover-alignment-' + horizontalAlignment,
+    'sky-popover-placement-' + placement,
+    'sky-popover-' + popoverType
+  ]"
+  [class.sky-popover-visible]="isOpen()"
+  [transitionTrigger]="isOpen()"
+  (transitionEnd)="onAnimationsComplete()"
+>
+  <div
+    class="sky-popover"
+    tabindex="-1"
+    [skyThemeClass]="{
+      'sky-rounded-corners sky-shadow': 'default',
+      'sky-elevation-4': 'modern'
+    }"
+  >
+    @if (popoverTitle) {
+      <div
+        class="sky-popover-header"
+        [skyThemeClass]="{
+          'sky-theme-padding-inset-balanced-s': 'default'
+        }"
+      >
+        <h4 class="sky-popover-title sky-font-heading-4">
+          {{ popoverTitle }}
+        </h4>
+      </div>
+    }
+    <div
+      class="sky-popover-body"
+      [skyThemeClass]="{
+        'sky-theme-padding-inset-balanced-s': 'default',
+        'sky-padding-even-lg': 'modern'
+      }"
+    >
+      <ng-container #contentTarget />
+    </div>
+  </div>
+  <span #arrowRef aria-hidden="true" class="sky-popover-arrow"></span>
+</div>

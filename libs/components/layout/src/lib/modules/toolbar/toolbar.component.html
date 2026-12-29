@@ -1,0 +1,10 @@
+<div
+  class="sky-toolbar-container"
+  [ngClass]="{ 'sky-toolbar-sectioned': hasSections }"
+>
+  <ng-content select="sky-toolbar-section" />
+  <div class="sky-toolbar-items">
+    <ng-content />
+  </div>
+  <ng-content select="sky-toolbar-view-actions" />
+</div>

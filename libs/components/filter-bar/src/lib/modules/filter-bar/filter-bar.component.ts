@@ -1,0 +1,376 @@
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChildren,
+  effect,
+  inject,
+  model,
+  untracked,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { SkyLibResourcesService } from '@skyux/i18n';
+import { SkyIconModule } from '@skyux/icon';
+import { SkyToolbarModule } from '@skyux/layout';
+import { SkyFilterState, SkyFilterStateService } from '@skyux/lists';
+import {
+  SkySelectionModalOpenArgs,
+  SkySelectionModalSearchArgs,
+  SkySelectionModalSearchResult,
+  SkySelectionModalService,
+} from '@skyux/lookup';
+import {
+  SkyConfirmConfig,
+  SkyConfirmService,
+  SkyConfirmType,
+} from '@skyux/modals';
+
+import { Observable, of } from 'rxjs';
+
+import { SkyFilterBarResourcesModule } from '../shared/sky-filter-bar-resources.module';
+
+import { SkyFilterBarService } from './filter-bar.service';
+import { SKY_FILTER_ITEM } from './filter-items/filter-item.token';
+import { SkyFilterBarFilterItem } from './models/filter-bar-filter-item';
+import { SkyFilterBarItem } from './models/filter-bar-item';
+import { SkyFilterItem } from './models/filter-item';
+
+/**
+ * The top-level filter bar component.
+ */
+@Component({
+  selector: 'sky-filter-bar',
+  imports: [
+    NgTemplateOutlet,
+    SkyFilterBarResourcesModule,
+    SkyIconModule,
+    SkyToolbarModule,
+  ],
+  providers: [SkyFilterBarService],
+  templateUrl: './filter-bar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './filter-bar.component.scss',
+})
+export class SkyFilterBarComponent {
+  /**
+   * An array of filter items containing the IDs and values of the filters that have been set.
+   */
+  public readonly appliedFilters = model<
+    SkyFilterBarFilterItem[] | undefined
+  >();
+
+  /**
+   * An array of filter IDs that the user has selected using the built-in selection modal. Setting this input to undefined results in all filters being displayed.
+   */
+  public readonly selectedFilterIds = model<string[] | undefined>();
+
+  protected readonly filterItems = contentChildren(SKY_FILTER_ITEM);
+
+  protected readonly visibleFilters = computed((): SkyFilterItem[] => {
+    const items = this.filterItems();
+    const selectedFilters = this.selectedFilterIds();
+
+    const visibleFilters: (SkyFilterItem | undefined)[] = [];
+
+    if (items) {
+      if (selectedFilters) {
+        for (const id of selectedFilters) {
+          visibleFilters.push(items.find((item) => item.filterId() === id));
+        }
+      } else {
+        for (const item of items) {
+          visibleFilters.push(item);
+        }
+      }
+    }
+
+    return visibleFilters.filter((item) => !!item);
+  });
+
+  readonly #confirmSvc = inject(SkyConfirmService);
+  readonly #filterBarSvc = inject(SkyFilterBarService);
+  readonly #filterStateSvc = inject(SkyFilterStateService, { optional: true });
+  readonly #filterItemUpdated = toSignal(this.#filterBarSvc.filterItemUpdated);
+  readonly #modalSvc = inject(SkySelectionModalService);
+  readonly #resourceSvc = inject(SkyLibResourcesService);
+  readonly #sourceId = 'skyFilterBar';
+  readonly #strings = toSignal(
+    this.#resourceSvc.getStrings({
+      descriptor: 'skyux_filter_bar_filter_picker_descriptor',
+      title: 'skyux_filter_bar_clear_filters_confirm_title',
+      body: 'skyux_filter_bar_clear_filters_confirm_body',
+      save: 'skyux_filter_bar_clear_filters_confirm_apply_label',
+      cancel: 'skyux_filter_bar_clear_filters_confirm_cancel_label',
+    }),
+  );
+
+  constructor() {
+    // Subscribe to filter value updates from child filter items
+    effect(() => {
+      const updatedFilter = this.#filterItemUpdated();
+      if (updatedFilter) {
+        this.#updateFilter(updatedFilter);
+      }
+    });
+
+    // Push filter value updates to child filter items. When applied filters
+    // are changed, use the previous value to determine which items to reset
+    // rather than reading filterId() from content children, which may
+    // not have their required inputs bound yet (e.g. when used with @for).
+    let previousFilterIds: string[] = [];
+    effect(() => {
+      const appliedFilters = this.appliedFilters() ?? [];
+      const newFilterIds = new Set(appliedFilters.map((f) => f.filterId));
+
+      // Send clear signals for filters that were previously set but are no longer present.
+      const removedFilters = previousFilterIds
+        .filter((id) => !newFilterIds.has(id))
+        .map((filterId) => ({ filterId }));
+
+      this.#filterBarSvc.updateFilters([...appliedFilters, ...removedFilters]);
+      previousFilterIds = [...newFilterIds];
+    });
+
+    // If a filter state service is present, subscribe to its updates and reflect into local signals.
+    if (this.#filterStateSvc) {
+      const filterStateUpdates = toSignal<SkyFilterState>(
+        this.#filterStateSvc.getFilterStateUpdates(this.#sourceId),
+      );
+
+      effect(() => {
+        const data = filterStateUpdates();
+        if (data) {
+          this.appliedFilters.set(data.appliedFilters);
+          this.selectedFilterIds.set(data.selectedFilterIds);
+        }
+      });
+    }
+  }
+
+  protected openFilters(): void {
+    const strings = this.#strings();
+    const existingFilters = this.#getExistingFilterItems();
+
+    /* istanbul ignore if: safety check */
+    if (!strings) {
+      return;
+    }
+
+    const filterArgs: SkySelectionModalOpenArgs = {
+      selectionDescriptor: strings.descriptor,
+      descriptorProperty: 'labelText',
+      idProperty: 'filterId',
+      selectMode: 'multiple',
+      value: existingFilters,
+      searchAsync: this.#filterAsyncSearchFn,
+    };
+
+    const modalInstance = this.#modalSvc.open(filterArgs);
+
+    modalInstance.closed.subscribe((closeArgs) => {
+      if (closeArgs.reason === 'save') {
+        this.#handleFilterSelection(
+          closeArgs.selectedItems as SkyFilterBarItem[] | undefined,
+          existingFilters,
+        );
+      }
+    });
+  }
+
+  protected clearFilters(): void {
+    const strings = this.#strings();
+
+    /* istanbul ignore if: safety check */
+    if (!strings) {
+      return;
+    }
+
+    const config: SkyConfirmConfig = {
+      message: strings.title,
+      body: strings.body,
+      type: SkyConfirmType.Custom,
+      buttons: [
+        {
+          action: 'save',
+          text: strings.save,
+          styleType: 'primary',
+        },
+        {
+          action: 'cancel',
+          text: strings.cancel,
+          styleType: 'link',
+        },
+      ],
+    };
+
+    const instance = this.#confirmSvc.open(config);
+
+    instance.closed.subscribe((result) => {
+      if (result.action === 'save') {
+        this.appliedFilters.set(undefined);
+        this.#updateFilterData();
+      }
+    });
+  }
+
+  #getExistingFilterItems(): SkyFilterBarItem[] {
+    /* istanbul ignore next: safety check */
+    const selectedIds = this.selectedFilterIds() ?? [];
+    const filterItems = this.filterItems();
+
+    return selectedIds
+      .map((selectedId) => {
+        const filterItem = filterItems.find(
+          (item) => item.filterId() === selectedId,
+        );
+
+        /* istanbul ignore next: safety check */
+        return filterItem
+          ? {
+              filterId: filterItem.filterId(),
+              labelText: filterItem.labelText(),
+              filterValue: filterItem.filterValue(),
+            }
+          : undefined;
+      })
+      .filter((item) => !!item);
+  }
+
+  #handleFilterSelection(
+    selectedFilters: SkyFilterBarItem[] | undefined,
+    existingFilters: SkyFilterBarItem[],
+  ): void {
+    const { newFilterItems, removedFilterItems } = this.#processFilterChanges(
+      selectedFilters,
+      existingFilters,
+    );
+
+    const selectedIds = newFilterItems.map((item) => item.filterId);
+    this.selectedFilterIds.set(selectedIds);
+
+    if (removedFilterItems.length) {
+      this.#filterBarSvc.updateFilters(removedFilterItems);
+      const newFilters = newFilterItems.filter(
+        (filter) => !!filter.filterValue,
+      );
+      this.appliedFilters.set(newFilters.length ? newFilters : undefined);
+    }
+    this.#updateFilterData();
+  }
+
+  #processFilterChanges(
+    selectedFilters: SkyFilterBarItem[] | undefined,
+    existingFilters: SkyFilterBarItem[],
+  ): {
+    newFilterItems: SkyFilterBarFilterItem[];
+    removedFilterItems: SkyFilterBarFilterItem[];
+  } {
+    const newFilterItems: SkyFilterBarFilterItem[] = [];
+    const removedFilterItems: SkyFilterBarFilterItem[] = [];
+
+    // Process existing filters
+    for (const existingFilter of existingFilters) {
+      if (this.#isFilterSelected(existingFilter.filterId, selectedFilters)) {
+        newFilterItems.push({
+          filterId: existingFilter.filterId,
+          filterValue: existingFilter.filterValue,
+        });
+      } else {
+        removedFilterItems.push({ filterId: existingFilter.filterId });
+      }
+    }
+
+    // Add newly selected filters
+    if (selectedFilters) {
+      for (const selectedFilter of selectedFilters) {
+        if (!this.#isFilterInList(selectedFilter.filterId, newFilterItems)) {
+          newFilterItems.push({ filterId: selectedFilter.filterId });
+        }
+      }
+    }
+
+    return { newFilterItems, removedFilterItems };
+  }
+
+  #isFilterSelected(
+    filterId: string,
+    selectedFilters: SkyFilterBarItem[] | undefined,
+  ): boolean {
+    return !!selectedFilters?.find(
+      (selectedFilter) => selectedFilter.filterId === filterId,
+    );
+  }
+
+  #isFilterInList(
+    filterId: string,
+    filterList: SkyFilterBarFilterItem[],
+  ): boolean {
+    return !!filterList.find((filter) => filter.filterId === filterId);
+  }
+
+  /* istanbul ignore next */
+  #filterAsyncSearchFn = (
+    args: SkySelectionModalSearchArgs,
+  ): Observable<SkySelectionModalSearchResult> => {
+    const items = this.filterItems().map((item) => ({
+      filterId: item.filterId(),
+      labelText: item.labelText(),
+    }));
+
+    const results = args.searchText
+      ? items.filter((item) =>
+          item.labelText
+            .toLocaleUpperCase()
+            .includes(args.searchText.toLocaleUpperCase()),
+        )
+      : items;
+
+    return of({
+      items: results,
+      totalCount: items.length,
+    });
+  };
+
+  #updateFilter(updatedFilter: SkyFilterBarFilterItem): void {
+    const filters = untracked(() => this.appliedFilters()) ?? [];
+    const newFilterValues: SkyFilterBarFilterItem[] = [];
+
+    let replaceFilter = false;
+    for (const filterValue of filters) {
+      if (filterValue.filterId === updatedFilter.filterId) {
+        if (updatedFilter.filterValue) {
+          newFilterValues.push(updatedFilter);
+        } else {
+          this.#filterBarSvc.updateFilters([updatedFilter]);
+        }
+        replaceFilter = true;
+      } else {
+        newFilterValues.push(filterValue);
+      }
+    }
+
+    if (!replaceFilter && updatedFilter.filterValue) {
+      newFilterValues.push(updatedFilter);
+    }
+
+    this.appliedFilters.set(
+      newFilterValues.length ? newFilterValues : undefined,
+    );
+    this.#updateFilterData();
+  }
+
+  #updateFilterData(): void {
+    if (this.#filterStateSvc) {
+      const appliedFilters = untracked(() => this.appliedFilters());
+      const selectedFilterIds = untracked(() => this.selectedFilterIds());
+      this.#filterStateSvc.updateFilterState(
+        {
+          appliedFilters,
+          selectedFilterIds,
+        },
+        this.#sourceId,
+      );
+    }
+  }
+}

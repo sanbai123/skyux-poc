@@ -1,0 +1,8 @@
+<sky-grid [data]="data">
+  @for (gridColumn of gridColumns(); track gridColumn) {
+    <sky-grid-column
+      [field]="gridColumn.field"
+      [heading]="gridColumn.heading"
+    />
+  }
+</sky-grid>

@@ -1,0 +1,133 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "sectioned-form": {
+      "summary": "The sectioned form component combines forms and lets users target specific areas.",
+      "development": {
+        "docsIds": [
+          "SkySectionedFormModule",
+          "SkySectionedFormComponent",
+          "SkySectionedFormSectionComponent",
+          "SkySectionedFormService",
+          "SkySectionedFormMessage",
+          "SkySectionedFormMessageType"
+        ],
+        "primaryDocsId": "SkySectionedFormModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkySectionedFormHarness",
+          "SkySectionedFormHarnessFilters",
+          "SkySectionedFormSectionHarness",
+          "SkySectionedFormSectionHarnessFilters",
+          "SkySectionedFormSectionContentHarness",
+          "SkySectionedFormSectionContentHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["TabsSectionedFormModalExampleComponent"]
+      }
+    },
+    "tabs": {
+      "summary": "The tabs module renders tabs that divide large subsets of content on a page.",
+      "development": {
+        "docsIds": [
+          "SkyTabsModule",
+          "SkyTabsetComponent",
+          "SkyTabComponent",
+          "SkyTabsetNavButtonComponent",
+          "SkyTabsetNavButtonType",
+          "SkyTabIndex",
+          "SkyTabLayoutType",
+          "SkyTabsetButtonsDisplayMode",
+          "SkyTabsetStyle",
+          "SkyTabsetTabIndexesChange"
+        ],
+        "primaryDocsId": "SkyTabsModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyTabsetHarness",
+          "SkyTabsetHarnessFilters",
+          "SkyTabButtonHarness",
+          "SkyTabButtonHarnessFilters",
+          "SkyTabContentHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "TabsStaticExampleComponent",
+          "TabsStaticAddCloseExampleComponent",
+          "TabsDynamicExampleComponent",
+          "TabsDynamicAddCloseExampleComponent"
+        ]
+      }
+    },
+    "vertical-tabs": {
+      "summary": "The vertical tabs module displays large amounts of information within collapsible groups.",
+      "development": {
+        "docsIds": [
+          "SkyVerticalTabsetModule",
+          "SkyVerticalTabsetComponent",
+          "SkyVerticalTabComponent",
+          "SkyVerticalTabsetGroupComponent",
+          "SkyVerticalTabLayoutType"
+        ],
+        "primaryDocsId": "SkyVerticalTabsetModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyVerticalTabsetHarness",
+          "SkyVerticalTabsetHarnessFilters",
+          "SkyVerticalTabsetGroupHarness",
+          "SkyVerticalTabsetGroupHarnessFilters",
+          "SkyVerticalTabButtonHarness",
+          "SkyVerticalTabButtonHarnessFilters",
+          "SkyVerticalTabContentHarness",
+          "SkyVerticalTabContentHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "TabsVerticalTabsBasicExampleComponent",
+          "TabsVerticalTabsGroupedExampleComponent",
+          "TabsVerticalTabsLayoutExample",
+          "TabsVerticalTabsMixedExampleComponent"
+        ]
+      }
+    },
+    "tabs-wizard": {
+      "summary": "The wizard guides users through a set of pre-defined steps in a particular order.",
+      "development": {
+        "docsIds": [
+          "SkyTabsModule",
+          "SkyTabsetComponent",
+          "SkyTabComponent",
+          "SkyTabsetNavButtonComponent",
+          "SkyTabsetNavButtonType",
+          "SkyTabIndex",
+          "SkyTabLayoutType",
+          "SkyTabsetButtonsDisplayMode",
+          "SkyTabsetStyle",
+          "SkyTabsetTabIndexesChange"
+        ],
+        "primaryDocsId": "SkyTabsModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyTabsetHarness",
+          "SkyTabsetHarnessFilters",
+          "SkyTabButtonHarness",
+          "SkyTabButtonHarnessFilters",
+          "SkyTabContentHarness",
+          "SkyTabContentHarnessFilters",
+          "SkyTabsetNavButtonHarness",
+          "SkyTabsetNavButtonHarnessFilters"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["TabsWizardBasicExampleComponent"]
+      }
+    }
+  }
+}

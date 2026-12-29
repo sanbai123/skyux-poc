@@ -1,0 +1,178 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+@use 'libs/components/tabs/src/lib/modules/vertical-tabset/vertical-tabset-button.scss'
+  as verticalTabsetButtonMixins;
+
+@include compatMixins.sky-default-overrides('.sky-vertical-tab') {
+  --sky-override-vertical-tab-background-color-selected: #{$sky-background-color-neutral-light};
+  --sky-override-vertical-tab-border-left-selected: #{$sky-nav-selected-border-width}
+    solid #{$sky-highlight-color-info};
+  --sky-override-vertical-tab-count-margin-left: #{$sky-margin-half};
+  --sky-override-vertical-tab-display-align-items: normal;
+  --sky-override-vertical-tab-heading-error-line-height: normal;
+  --sky-override-vertical-tab-heading-error-padding-left: #{$sky-padding-half};
+  --sky-override-vertical-tab-margin: #{$sky-margin-half} 0 #{$sky-margin-half}
+    #{$sky-margin-half};
+  --sky-override-vertical-tab-padding: #{$sky-padding-3_4} 0 #{$sky-padding-3_4}
+    #{$sky-padding};
+  --sky-override-vertical-tab-padding-left-selected: 6px;
+  --sky-override-vertical-tab-right-arrow-color: #{$sky-text-color-deemphasized};
+  --sky-override-vertical-tab-right-arrow-color-selected: #{$sky-text-color-deemphasized};
+  --sky-override-vertical-tab-right-arrow-padding: 3px #{$sky-padding} 0 0;
+  --sky-override-vertical-tab-active-text-decoration: none;
+}
+
+.sky-vertical-tab {
+  // The padding here can be consolidated into the tabset button styles when support for default theme is removed.
+  padding: var(
+    --sky-override-vertical-tab-padding,
+    var(--sky-comp-tab-vertical-space-inset-top)
+      var(--sky-comp-tab-vertical-space-inset-right)
+      var(--sky-comp-tab-vertical-space-inset-bottom)
+      var(--sky-comp-tab-vertical-space-inset-left)
+  );
+  margin: var(
+    --sky-override-vertical-tab-margin,
+    0 0 var(--sky-space-gap-action_group-m)
+  );
+}
+
+.sky-vertical-tabset-button {
+  &.sky-vertical-tab-active {
+    color: var(--sky-color-text-selected);
+    font-weight: var(--sky-font-style-emphasized);
+
+    &:hover {
+      color: var(--sky-color-text-selected);
+      text-decoration-line: var(
+        --sky-override-vertical-tab-active-text-decoration,
+        var(
+          --sky-comp-override-inline-link-text-decoration-line-hover,
+          var(--sky-font-text_decoration-standalone_link-hover)
+        )
+      );
+    }
+
+    &:active {
+      color: var(--sky-color-text-selected);
+      text-decoration-line: var(
+        --sky-override-vertical-tab-active-text-decoration,
+        var(
+          --sky-comp-override-inline-link-text-decoration-line-active,
+          var(--sky-font-text_decoration-standalone_link-active)
+        )
+      );
+    }
+
+    &:not(:focus-visible) {
+      background-color: var(
+        --sky-override-vertical-tab-background-color-selected,
+        var(--sky-color-background-selected-soft)
+      );
+      border-bottom-left-radius: var(--sky-border-radius-xs);
+      border-top-left-radius: var(--sky-border-radius-xs);
+      padding-left: var(
+        --sky-override-vertical-tab-padding-left-selected,
+        calc(
+          var(--sky-comp-tab-vertical-space-inset-left) - var(
+              --sky-border-width-selected-m
+            )
+        )
+      );
+      border-left: var(
+        --sky-override-vertical-tab-border-left-selected,
+        var(--sky-border-width-selected-m) solid
+          var(--sky-color-border-selected)
+      );
+    }
+
+    // This css block is to maintain default compatibility. It can be removed when default theme support is removed.
+    &:not(:active):focus-visible {
+      background-color: var(
+        --sky-override-vertical-tab-background-color-selected,
+        var(--sky-color-background-nav-focus)
+      );
+      padding-left: var(
+        --sky-override-vertical-tab-padding-left-selected,
+        var(--sky-comp-tab-vertical-space-inset-left)
+      );
+      border-left: var(--sky-override-vertical-tab-border-left-selected, none);
+    }
+
+    .sky-vertical-tab-right-arrow {
+      color: var(
+        --sky-override-vertical-tab-right-arrow-color-selected,
+        var(--sky-color-icon-default)
+      );
+    }
+  }
+}
+
+.sky-vertical-tab-hidden {
+  display: none;
+}
+
+.sky-vertical-tab-display {
+  display: flex;
+  justify-content: space-between;
+  flex-grow: 1;
+  align-items: var(--sky-override-vertical-tab-display-align-items, center);
+}
+
+.sky-vertical-tab-heading-error {
+  padding-left: var(
+    --sky-override-vertical-tab-heading-error-padding-left,
+    var(--sky-space-gap-text_action-s)
+  );
+  line-height: var(--sky-override-vertical-tab-heading-error-line-height, 1);
+}
+
+.sky-vertical-tab-count {
+  margin-left: var(
+    --sky-override-vertical-tab-count-margin-left,
+    var(--sky-space-gap-label-s)
+  );
+}
+
+.sky-vertical-tab-right-arrow {
+  padding: var(--sky-override-vertical-tab-right-arrow-padding, 0);
+  color: var(
+    --sky-override-vertical-tab-right-arrow-color,
+    var(--sky-color-icon-deemphasized)
+  );
+}
+
+.sky-vertical-tab-content-pane {
+  margin-bottom: 0;
+
+  &:focus-visible {
+    outline: none;
+    border: none;
+  }
+}
+
+// NOTE: Due to the way that this pane is rendered, we can't use the mixins here.
+// The `.sky-responsive-container-xs` class is applied to this tab's own content
+// wrapper, so both selector parts live in this component's encapsulation scope.
+// The pane margin is intentionally not gated on the tabset's layout class: that
+// class is applied in the tabset's encapsulation scope (so it cannot be matched
+// from here), and the margin applies to every vertical tab — including the tabs
+// that `sky-sectioned-form` renders internally, which cannot set `layout`.
+.sky-responsive-container-xs {
+  .sky-vertical-tab-content-pane {
+    // NOTE: The overrides here are housed in the tabset component scss file due to view encapsulation issues and where this class ends up rendered.
+    margin-bottom: var(
+      --sky-override-vertical-tab-content-pane-margin-bottom,
+      var(--sky-space-stacked-s)
+    );
+  }
+}
+
+:host-context(.sky-sectioned-form-tabs-only) {
+  .sky-vertical-tab {
+    margin-left: 0;
+  }
+}
+
+@include verticalTabsetButtonMixins.sky-vertical-tabset-button();

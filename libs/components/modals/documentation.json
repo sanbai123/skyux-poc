@@ -1,0 +1,71 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "confirm": {
+      "summary": "The confirm component launches simple confirmation dialogs for users to confirm actions.",
+      "development": {
+        "docsIds": [
+          "SkyConfirmService",
+          "SkyConfirmConfig",
+          "SkyConfirmInstance",
+          "SkyConfirmType",
+          "SkyConfirmButtonConfig",
+          "SkyConfirmButtonStyleType",
+          "SkyConfirmCloseEventArgs"
+        ],
+        "primaryDocsId": "SkyConfirmService"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyConfirmHarness",
+          "SkyConfirmButtonHarness",
+          "SkyConfirmButtonHarnessFilters",
+          "SkyConfirmTestingModule",
+          "SkyConfirmTestingController"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ModalsConfirmBasicWithControllerExampleComponent",
+          "ModalsConfirmBasicWithHarnessExampleComponent"
+        ]
+      }
+    },
+    "modal": {
+      "summary": "The modal service launches modals in a consistent way in SKY UX applications.",
+      "development": {
+        "docsIds": [
+          "SkyModalModule",
+          "SkyModalComponent",
+          "SkyModalContentComponent",
+          "SkyModalFooterComponent",
+          "SkyModalIsDirtyDirective",
+          "SkyModalService",
+          "SkyModalConfigurationInterface",
+          "SkyModalInstance",
+          "SkyModalCloseArgs",
+          "SkyModalBeforeCloseHandler",
+          "SkyModalError"
+        ],
+        "primaryDocsId": "SkyModalModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyModalHarness",
+          "SkyModalHarnessFilters",
+          "SkyModalTestingModule",
+          "SkyModalTestingController"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ModalsModalBasicWithControllerExampleComponent",
+          "ModalsModalBasicWithHarnessExampleComponent",
+          "ModalsModalBasicWithHarnessHelpKeyExampleComponent",
+          "ModalsModalWithErrorExampleComponent",
+          "ModalsModalBasicWithBannerExampleComponent"
+        ]
+      }
+    }
+  }
+}

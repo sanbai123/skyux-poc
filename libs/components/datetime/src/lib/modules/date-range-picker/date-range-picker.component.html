@@ -1,0 +1,125 @@
+<div class="sky-date-range-picker" [formGroup]="formGroup">
+  <div
+    class="sky-date-range-picker-form-group sky-date-range-picker-select-calculator"
+    [ngClass]="{
+      'sky-date-range-picker-last-input':
+        !showStartDatePicker() && !showEndDatePicker()
+    }"
+  >
+    <sky-input-box
+      [hasErrors]="calculatorIdHasErrors()"
+      [helpKey]="helpKey"
+      [helpPopoverContent]="helpPopoverContent"
+      [helpPopoverTitle]="helpPopoverTitle"
+      [hintText]="hintText"
+      [labelText]="
+        labelText ||
+        label ||
+        ('skyux_date_range_picker_default_label' | skyLibResources)
+      "
+    >
+      <select formControlName="calculatorId" (change)="onCalculatorIdChange()">
+        @for (calculator of calculators; track calculator.calculatorId) {
+          <option [value]="calculator.calculatorId">
+            {{ calculator.shortDescription$ | async }}
+          </option>
+        }
+      </select>
+      @if (
+        hostControl?.errors?.['skyDateRange']?.errors?.[
+          'endDateBeforeStartDate'
+        ] && labelText
+      ) {
+        <sky-form-error
+          errorName="endDateBeforeStartDate"
+          [errorText]="
+            'skyux_date_range_picker_end_date_before_start_date_error_label_text'
+              | skyLibResources
+          "
+        />
+      }
+      <span class="sky-input-box-descendent-form-error">
+        <ng-content select="sky-form-error" />
+      </span>
+    </sky-input-box>
+  </div>
+  <div
+    class="sky-date-range-picker-form-group sky-date-range-datepicker-wrapper sky-date-range-picker-start-date"
+    [hidden]="!showStartDatePicker()"
+    [ngClass]="{
+      'sky-date-range-picker-last-input':
+        showStartDatePicker() && !showEndDatePicker()
+    }"
+  >
+    <sky-input-box
+      [hasErrors]="startDateHasErrors()"
+      [labelText]="
+        selectedCalculator.type
+          | skyDateRangePickerStartDateResourceKey
+          | skyLibResources
+      "
+    >
+      <sky-datepicker (calendarDateChange)="onDateChange()">
+        <input
+          formControlName="startDate"
+          name="startDate"
+          skyDatepickerInput
+          type="text"
+          [attr.aria-label]="
+            labelText || label
+              ? ('skyux_date_range_picker_default_aria_label'
+                | skyLibResources
+                  : (selectedCalculator.type
+                      | skyDateRangePickerStartDateResourceKey
+                      | skyLibResources)
+                  : (labelText ? labelText : label))
+              : (selectedCalculator.type
+                | skyDateRangePickerStartDateResourceKey
+                | skyLibResources)
+          "
+          [dateFormat]="dateFormat"
+          [required]="showStartDatePicker()"
+          (change)="onDateChange()"
+        />
+      </sky-datepicker>
+    </sky-input-box>
+  </div>
+  <div
+    class="sky-date-range-picker-form-group sky-date-range-datepicker-wrapper sky-date-range-picker-end-date"
+    [hidden]="!showEndDatePicker()"
+    [ngClass]="{ 'sky-date-range-picker-last-input': showEndDatePicker() }"
+  >
+    <sky-input-box
+      [hasErrors]="endDateHasErrors()"
+      [labelText]="
+        selectedCalculator.type
+          | skyDateRangePickerEndDateResourceKey
+          | skyLibResources
+      "
+    >
+      <sky-datepicker (calendarDateChange)="onDateChange()">
+        <input
+          formControlName="endDate"
+          name="endDate"
+          skyDatepickerInput
+          type="text"
+          [attr.aria-label]="
+            labelText || label
+              ? ('skyux_date_range_picker_default_aria_label'
+                | skyLibResources
+                  : (selectedCalculator.type
+                      | skyDateRangePickerEndDateResourceKey
+                      | skyLibResources)
+                  : (labelText ? labelText : label))
+              : (selectedCalculator.type
+                | skyDateRangePickerEndDateResourceKey
+                | skyLibResources)
+          "
+          [dateFormat]="dateFormat"
+          [required]="showEndDatePicker()"
+          (change)="onDateChange()"
+        />
+      </sky-datepicker>
+    </sky-input-box>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-text-expand-container') {
+  --sky-text-expand-see-more-margin-left: 5px;
+}
+
+.sky-text-expand-ellipsis {
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.sky-text-expand-space {
+  white-space: normal;
+}
+
+.sky-text-expand-see-more {
+  white-space: nowrap;
+  margin-left: var(
+    --sky-text-expand-see-more-margin-left,
+    var(--sky-space-gap-text_action-xs)
+  );
+}
+
+.sky-text-expand-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.sky-text-expand-container {
+  word-break: break-word;
+  word-wrap: break-word;
+  overflow: hidden;
+  height: auto;
+  transition-duration: var(--sky-global-duration-medium);
+  transition-property: max-height;
+  transition-timing-function: ease;
+}
+
+.sky-text-expand-modal-content {
+  white-space: pre-line;
+  word-wrap: break-word;
+}

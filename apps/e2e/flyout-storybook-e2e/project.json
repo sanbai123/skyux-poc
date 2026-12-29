@@ -1,0 +1,39 @@
+{
+  "name": "flyout-storybook-e2e",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/e2e/flyout-storybook-e2e/src",
+  "projectType": "application",
+  "targets": {
+    "e2e": {
+      "executor": "@nx/cypress:cypress",
+      "options": {
+        "cypressConfig": "apps/e2e/flyout-storybook-e2e/cypress.config.ts",
+        "devServerTarget": "flyout-storybook:storybook",
+        "testingType": "e2e",
+        "baseUrl": "http://localhost:4400"
+      },
+      "configurations": {
+        "production": {
+          "devServerTarget": "flyout-storybook:serve:production"
+        },
+        "ci": {
+          "devServerTarget": "flyout-storybook:static-storybook:ci",
+          "baseUrl": "http://localhost:4200",
+          "browser": "chrome"
+        },
+        "prebuilt": {
+          "devServerTarget": "flyout-storybook:static-storybook:prebuilt",
+          "baseUrl": ""
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "options": {
+        "lintFilePatterns": ["{projectRoot}/**/*.{js,ts}"]
+      }
+    }
+  },
+  "tags": [],
+  "implicitDependencies": ["flyout-storybook"]
+}

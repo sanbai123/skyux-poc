@@ -1,0 +1,222 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CYPRESS_INSTALL_BINARY: 0
+
+jobs:
+  agents:
+    name: Bootup Nx Cloud agent
+    if: ${{ !startsWith( github.head_ref || github.ref_name, 'release-please--' ) }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        agent: [1, 2, 3, 4, 5, 6]
+    env:
+      NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        id: setup-node
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - name: npm install
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Start Nx Agent ${{ matrix.agent }}
+        run: npx nx-cloud start-agent
+        if: ${{ env.NX_CLOUD_ACCESS_TOKEN }}
+        env:
+          NX_VERBOSE_LOGGING: ${{ runner.debug || '' }}
+
+  build-coverage-lint:
+    name: Build, code coverage unit tests, and linting
+    if: ${{ !startsWith( github.head_ref || github.ref_name, 'release-please--' ) }}
+    runs-on: ubuntu-latest
+    env:
+      NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - run: npx nx-cloud start-ci-run --agent-count=6 --distribute-on="manual"
+        if: ${{ env.NX_CLOUD_ACCESS_TOKEN }}
+        env:
+          NX_VERBOSE_LOGGING: ${{ runner.debug || '' }}
+      - name: npm install
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - uses: nrwl/nx-set-shas@9885af301bd1be213e975f11ae32c6daeadc4a87 # 4.3.3
+      - name: Run build, lint, test, and posttest
+        # Both commands share the Nx Cloud agents, so run them at the same time instead of one after the other.
+        run: |
+          npm_packages() { npx nx affected --target build postbuild lint test posttest --configuration ci --parallel 1 --exclude '*,!tag:npm'; }
+          non_npm_packages() { npx nx affected --target lint test posttest --configuration ci --parallel 1 --exclude 'tag:npm'; }
+          if [ -z "$NX_CLOUD_ACCESS_TOKEN" ]; then
+            # Without Nx Cloud (e.g. fork PRs) there are no agents to share, so running both commands at once
+            # would only make them compete for this runner and race on the tasks they have in common.
+            npm_packages
+            non_npm_packages
+            exit
+          fi
+          (set -o pipefail; npm_packages 2>&1 | sed -u 's/^/[npm] /') &
+          npm_packages=$!
+          (set -o pipefail; non_npm_packages 2>&1 | sed -u 's/^/[non-npm] /') &
+          non_npm_packages=$!
+          status=0
+          wait $npm_packages || status=1
+          wait $non_npm_packages || status=1
+          exit $status
+        env:
+          NX_VERBOSE_LOGGING: ${{ runner.debug || '' }}
+      - name: Stop
+        if: ${{ always() && env.NX_CLOUD_ACCESS_TOKEN }}
+        run: npx nx-cloud stop-all-agents
+        env:
+          NX_VERBOSE_LOGGING: ${{ runner.debug || '' }}
+
+  build:
+    name: Build
+    needs: build-coverage-lint
+    runs-on: ubuntu-latest
+    if: ${{ always() && !startsWith( github.head_ref || github.ref_name, 'release-please--' ) }}
+    steps:
+      - name: Run build
+        run: |
+          [ '${{ needs.build-coverage-lint.result }}' == 'success' ] && echo Built. || false
+
+  coverage:
+    name: Code coverage
+    needs: build-coverage-lint
+    runs-on: ubuntu-latest
+    if: ${{ always() && !startsWith( github.head_ref || github.ref_name, 'release-please--' ) }}
+    steps:
+      - name: Run code coverage
+        run: |
+          [ '${{ needs.build-coverage-lint.result }}' == 'success' ] && echo Code covered. || false
+
+  lint:
+    name: Lint
+    needs: build-coverage-lint
+    runs-on: ubuntu-latest
+    if: ${{ always() && !startsWith( github.head_ref || github.ref_name, 'release-please--' ) }}
+    steps:
+      - name: Run lint
+        run: |
+          [ '${{ needs.build-coverage-lint.result }}' == 'success' ] && echo Linted. || false
+
+  check-workspace:
+    name: Check dependencies and resources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # We need to fetch all branches and commits so that Nx affected has a base to compare against.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - name: npm install
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Check library dependencies
+        run: npx skyux-dev check-lib-dependencies
+      - name: Check library missing peers
+        run: npx skyux-dev check-lib-missing-peers
+      - name: Check library resources
+        run: npx skyux-dev check-lib-resources
+      - name: Check library project dependencies are up to date
+        run: |
+          npm run dev:update-library-dependencies -- --dry-run 2>&1 > ${{ runner.temp }}/update-library-dependencies.log
+          cat ${{ runner.temp }}/update-library-dependencies.log
+          if fgrep -q "UPDATE" "${{ runner.temp }}/update-library-dependencies.log"
+          then
+            echo "Some library project dependencies are out of date."
+            echo "Run 'npm run dev:update-library-dependencies' to update them."
+            exit 1
+          else
+            echo "All library project dependencies are up to date."
+          fi
+
+  format:
+    name: Check formatting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # We need to fetch all branches and commits so that Nx affected has a base to compare against.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - name: Derive appropriate SHAs for base and head for `nx affected` commands
+        uses: nrwl/nx-set-shas@9885af301bd1be213e975f11ae32c6daeadc4a87 # 4.3.3
+      - name: npm install
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Check code formatting
+        run: npx nx format:check --all
+        env:
+          NX_VERBOSE_LOGGING: ${{ runner.debug || '' }}
+
+  build-dist:
+    name: Build packages distribution
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - name: npm install
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - name: Build packages dist
+        run: npx skyux-dev create-packages-dist --skipNxCache
+      - name: Notify Slack (failure)
+        if: ${{ failure() }}
+        uses: rtCamp/action-slack-notify@e31e87e03dd19038e411e38ae27cbad084a90661 # https://github.com/rtCamp/action-slack-notify/releases/tag/v2.3.3
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_COLOR: ${{ job.status }}
+          SLACK_MESSAGE: 'Build packages distribution step failed on branch `${{ github.ref_name }}`.'
+          SLACK_ICON_EMOJI: ':github:'
+          SLACK_USERNAME: GitHub
+          #cor-skyux-notifications
+          SLACK_CHANNEL: C01GY7ZP4HM
+          SLACK_FOOTER: 'Blackbaud Sky Build User'
+
+  stop-agents:
+    name: Stop Nx Cloud agents
+    runs-on: ubuntu-latest
+    if: ${{ !cancelled() }}
+    needs: build-coverage-lint
+    steps:
+      - name: Stop Nx Cloud agents
+        run: echo "🛑 ☁️ 🕵️"

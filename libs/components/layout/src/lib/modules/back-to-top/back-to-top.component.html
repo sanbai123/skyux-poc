@@ -1,0 +1,15 @@
+<div
+  class="sky-back-to-top"
+  [skyThemeClass]="{
+    'sky-shadow': 'default',
+    'sky-elevation-3': 'modern'
+  }"
+>
+  <button
+    class="sky-btn sky-btn-link-inline"
+    type="button"
+    (click)="onScrollToTopClick()"
+  >
+    {{ 'skyux_back_to_top' | skyLibResources }}
+  </button>
+</div>

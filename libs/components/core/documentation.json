@@ -1,0 +1,99 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "id": {
+      "summary": "The ID directive assigns a unique ID to an element that can be referenced by other elements.",
+      "development": {
+        "docsIds": ["SkyIdModule", "SkyIdDirective", "SkyIdService"],
+        "primaryDocsId": "SkyIdModule"
+      },
+      "testing": {
+        "docsIds": []
+      },
+      "codeExamples": {
+        "docsIds": ["CoreIdExampleComponent"]
+      }
+    },
+    "instrumentation": {
+      "summary": "The instrumentation feature reports on user interactions with SKY UX components.",
+      "development": {
+        "docsIds": [
+          "SkyInstrumentationContext",
+          "SkyInstrumentationContextValue",
+          "provideSkyInstrumentationListener",
+          "SkyInstrumentationListener",
+          "SkyInstrumentationEvent",
+          "provideSkyInstrumentationContextFrom"
+        ],
+        "primaryDocsId": "SkyInstrumentationContext"
+      },
+      "testing": {
+        "docsIds": [
+          "provideSkyInstrumentationTesting",
+          "SkyInstrumentationTestingController"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "CoreInstrumentationBasicExample",
+          "CoreInstrumentationModalExample"
+        ]
+      }
+    },
+    "media-query": {
+      "summary": "The media queries service allows users to subscribe to screen size changes at breakpoints.",
+      "development": {
+        "docsIds": [
+          "SkyMediaQueryService",
+          "SkyMediaBreakpoints",
+          "SkyMediaQueryListener",
+          "SkyBreakpoint"
+        ],
+        "primaryDocsId": "SkyMediaQueryService"
+      },
+      "testing": {
+        "docsIds": [
+          "provideSkyMediaQueryTesting",
+          "SkyMediaQueryTestingController"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "CoreMediaQueryBasicExampleComponent",
+          "CoreMediaQueryResponsiveHostExampleComponent"
+        ]
+      }
+    },
+    "numeric": {
+      "summary": "The numeric pipe shortens long numbers and can format as currency.",
+      "development": {
+        "docsIds": [
+          "SkyNumericModule",
+          "SkyNumericPipe",
+          "SkyNumericService",
+          "SkyNumericOptions"
+        ],
+        "primaryDocsId": "SkyNumericModule"
+      },
+      "testing": {
+        "docsIds": []
+      },
+      "codeExamples": {
+        "docsIds": ["CoreNumericBasicExampleComponent"]
+      }
+    },
+    "window": {
+      "summary": "The window service allows users to reference the global window object.",
+      "development": {
+        "docsIds": ["SkyAppWindowRef"],
+        "primaryDocsId": "SkyAppWindowRef"
+      },
+      "testing": {
+        "docsIds": []
+      },
+      "codeExamples": {
+        "docsIds": []
+      }
+    }
+  }
+}

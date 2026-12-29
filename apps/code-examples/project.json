@@ -1,0 +1,116 @@
+{
+  "name": "code-examples-playground",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/code-examples/src",
+  "prefix": "app",
+  "tags": [],
+  "implicitDependencies": ["eslint-config", "skyux-eslint"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath.base}"],
+      "options": {
+        "outputPath": {
+          "base": "dist/apps/code-examples-playground",
+          "browser": "."
+        },
+        "index": "apps/code-examples/src/index.html",
+        "browser": "apps/code-examples/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/code-examples/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["{workspaceRoot}"]
+        },
+        "assets": [
+          "apps/code-examples/src/favicon.ico",
+          "apps/code-examples/src/assets"
+        ],
+        "styles": [
+          "libs/components/theme/src/lib/styles/sky.scss",
+          "libs/components/theme/src/lib/styles/themes/modern/styles.scss",
+          "libs/components/ag-grid/src/lib/styles/ag-grid-styles.scss",
+          "libs/components/docs-tools/css/styles.css",
+          "apps/code-examples/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "10mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "1mb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production",
+      "dependsOn": [
+        "^build",
+        {
+          "target": "postbuild",
+          "projects": "manifest"
+        }
+      ]
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "code-examples-playground:build:production"
+        },
+        "development": {
+          "buildTarget": "code-examples-playground:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "dependsOn": [
+        {
+          "target": "postbuild",
+          "projects": "manifest"
+        },
+        {
+          "target": "prebuild",
+          "projects": "code-examples"
+        }
+      ],
+      "continuous": true
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "code-examples-playground:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "options": {
+        "lintFilePatterns": [
+          "{projectRoot}/src/**/*.ts",
+          "{projectRoot}/src/**/*.html"
+        ]
+      },
+      "dependsOn": [
+        {
+          "target": "build",
+          "projects": "manifest"
+        }
+      ]
+    }
+  }
+}

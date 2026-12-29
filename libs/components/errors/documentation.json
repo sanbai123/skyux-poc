@@ -1,0 +1,36 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "error": {
+      "summary": "The error component provides a template for other components to display error messages.",
+      "development": {
+        "docsIds": [
+          "SkyErrorModule",
+          "SkyErrorComponent",
+          "SkyErrorImageComponent",
+          "SkyErrorTitleComponent",
+          "SkyErrorDescriptionComponent",
+          "SkyErrorActionComponent",
+          "SkyErrorType",
+          "SkyErrorModalService",
+          "ErrorModalConfig"
+        ],
+        "primaryDocsId": "SkyErrorModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyErrorHarness",
+          "SkyErrorHarnessFilters",
+          "SkyErrorActionHarness",
+          "SkyErrorImageHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ErrorsErrorEmbeddedExampleComponent",
+          "ErrorsErrorModalExampleComponent"
+        ]
+      }
+    }
+  }
+}

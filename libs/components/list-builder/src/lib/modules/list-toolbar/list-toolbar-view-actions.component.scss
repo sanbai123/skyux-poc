@@ -1,0 +1,14 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+
+:host {
+  display: flex;
+  align-items: center;
+
+  &::ng-deep > :not(:last-child) {
+    margin-right: $sky-margin-half;
+  }
+}
+
+.sky-list-toolbar-view-actions ::ng-deep > :not(:last-child) {
+  margin-right: $sky-margin-half;
+}

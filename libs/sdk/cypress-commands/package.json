@@ -1,0 +1,8 @@
+{
+  "name": "@skyux-sdk/cypress-commands",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "cypress": "*"
+  },
+  "private": true
+}

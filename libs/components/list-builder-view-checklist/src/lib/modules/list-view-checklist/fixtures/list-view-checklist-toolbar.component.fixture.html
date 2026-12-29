@@ -1,0 +1,9 @@
+<sky-list [data]="items" (selectedIdsChange)="selectedItemsChange($event)">
+  <sky-list-toolbar />
+  <sky-list-view-checklist
+    label="column2"
+    description="column3"
+    [selectMode]="selectMode()"
+    [showOnlySelected]="showOnlySelected"
+  />
+</sky-list>

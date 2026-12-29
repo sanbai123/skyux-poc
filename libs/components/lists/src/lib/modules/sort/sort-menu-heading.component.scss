@@ -1,0 +1,21 @@
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-sort-menu-heading') {
+  --sky-override-sort-heading-color: var(--sky-text-color-deemphasized);
+  --sky-override-sort-heading-margin: 4px;
+  --sky-override-sort-heading-padding: 3px #{$sky-padding-double};
+}
+
+.sky-sort-menu-heading {
+  color: var(--sky-override-sort-heading-color, var(--sky-color-text-default));
+  padding: var(
+    --sky-override-sort-heading-padding,
+    var(--sky-comp-dropdown-option-space-inset-top)
+      var(--sky-comp-dropdown-option-space-inset-right)
+      var(--sky-comp-dropdown-option-space-inset-bottom)
+      var(--sky-comp-dropdown-option-space-inset-left)
+  );
+  margin: var(--sky-override-sort-heading-margin, 0);
+  width: 100%;
+}

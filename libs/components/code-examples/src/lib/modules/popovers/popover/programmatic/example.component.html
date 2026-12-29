@@ -1,0 +1,19 @@
+<sky-help-inline
+  ariaLabel="Information about Popover using message stream"
+  [skyPopover]="myPopover"
+  [skyPopoverMessageStream]="popoverController"
+/>
+
+<sky-button
+  class="sky-theme-margin-right-s"
+  labelText="Open popover with message stream"
+  (buttonClick)="openPopover()"
+/>
+
+<sky-popover
+  #myPopover
+  (popoverClosed)="onPopoverStateChange(false)"
+  (popoverOpened)="onPopoverStateChange(true)"
+>
+  This is a popover.
+</sky-popover>

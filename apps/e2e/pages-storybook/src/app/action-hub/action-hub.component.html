@@ -1,0 +1,22 @@
+<sky-action-hub
+  [needsAttention]="needsAttention"
+  [recentLinks]="recentLinks"
+  [relatedLinks]="relatedLinks"
+  [settingsLinks]="settingsLinks"
+  [title]="title"
+>
+  <sky-action-hub-buttons>
+    @for (button of buttons; track button) {
+      <sky-button
+        class="sky-margin-inline-sm"
+        [labelText]="button.label"
+        [permalink]="{ url: button.permalink.url }"
+      />
+    }
+  </sky-action-hub-buttons>
+
+  <sky-action-hub-content>
+    <h2>Additional content</h2>
+    <p>More content can go here as needed for the functional area.</p>
+  </sky-action-hub-content>
+</sky-action-hub>

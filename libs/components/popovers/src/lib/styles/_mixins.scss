@@ -1,0 +1,6 @@
+@mixin popoverMaxHeight {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 35px;
+  max-height: calc(100vh - min(50px, 5vh));
+}

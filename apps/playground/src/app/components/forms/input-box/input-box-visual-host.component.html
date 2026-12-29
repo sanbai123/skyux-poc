@@ -1,0 +1,9 @@
+@if (!inputBoxHostSvc) {
+  <ng-container *ngTemplateOutlet="inputTemplateRef" />
+}
+
+<ng-template #inputTemplateRef>
+  <div style="width: 100%">
+    <ng-content />
+  </div>
+</ng-template>

@@ -1,0 +1,37 @@
+<form
+  class="sky-theme-padding-inset-balanced-m"
+  novalidate
+  [formGroup]="favoritesForm"
+  (ngSubmit)="onSubmit()"
+>
+  <sky-input-box
+    data-sky-id="favorite-names-field"
+    helpPopoverContent="A name can be selected from the list or added as a new name."
+    hintText="Choose a name from the list or add a new name."
+    labelText="Favorite name(s)"
+    stacked
+  >
+    <sky-lookup
+      formControlName="favoriteNames"
+      idProperty="name"
+      [enableShowMore]="true"
+      [showAddButton]="true"
+      [showMoreConfig]="showMoreConfig"
+      (searchAsync)="searchAsync($event)"
+      (addClick)="addClick($event)"
+    />
+    @if (favoritesForm.controls.favoriteNames.errors?.['letterE']) {
+      <sky-form-error
+        errorName="letterE"
+        errorText="Please only choose names that contain the letter E"
+      />
+    }
+  </sky-input-box>
+  <div
+    class="sky-theme-border-container-default sky-theme-border-radius-s sky-theme-padding-inset-balanced-m sky-theme-margin-bottom-l"
+  >
+    <strong>Form model:</strong>
+    <pre>{{ favoritesForm.value | json }}</pre>
+  </div>
+  <sky-button buttonType="submit" labelText="Submit" />
+</form>

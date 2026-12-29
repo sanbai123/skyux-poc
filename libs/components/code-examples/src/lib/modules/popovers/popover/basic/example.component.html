@@ -1,0 +1,12 @@
+<button
+  class="sky-btn sky-btn-default sky-theme-margin-right-s"
+  data-sky-id="popover-example"
+  type="button"
+  [skyPopover]="myPopover"
+>
+  Open popover
+</button>
+
+<sky-popover #myPopover [popoverTitle]="popoverTitle">
+  {{ popoverBody }}
+</sky-popover>

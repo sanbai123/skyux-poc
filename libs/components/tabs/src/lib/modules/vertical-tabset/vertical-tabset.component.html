@@ -1,0 +1,69 @@
+<div
+  class="sky-vertical-tabset"
+  [tabIndex]="tablistHasFocus ? -1 : 0"
+  (focus)="tabsetFocus()"
+>
+  <!--
+    ARIA rules do not allow tabpanel elements to be children of a tablist element.
+    However, the markup for each sky-vertical-tab component includes both the tab button
+    and its panel, making the panel element a child of its tablist. Moreover, our
+    sky-vertical-tab components can be grouped within collapsible containers, which also
+    violates accessibility rules because only tab buttons can be children of a tablist.
+    To address this, we create an empty tablist element with an aria-owns attribute,
+    pointing to each tab element individually. That way, we don't have to worry about the
+    structure for each sky-vertical-tab component in order to satisfy accessibility
+    guidelines.
+  -->
+  <span
+    class="sky-vertical-tabset-tablist"
+    [attr.aria-label]="ariaLabel"
+    [attr.aria-labelledby]="ariaLabelledBy"
+    [attr.aria-orientation]="isMobile() ? undefined : 'vertical'"
+    [attr.aria-owns]="
+      isMobile() ? undefined : (tabIdSvc.ids | async)?.join(' ') || undefined
+    "
+    [attr.role]="isMobile() ? undefined : ariaRole"
+  ></span>
+  <div
+    #groupContainerWrapper
+    class="sky-vertical-tabset-group-container"
+    skyTransitionEndHandler
+    transitionPropertyToTrack="transform"
+    [style.flex-basis]="tabGroupContainerFlexBasis()"
+    [style.max-width]="tabGroupContainerMaxWidth()"
+    [class.sky-animation-slide-enter-left]="tabService.isMobile()"
+    [ngClass]="{ 'sky-vertical-tabset-hidden': !tabService.tabsVisible() }"
+    [tabIndex]="tablistHasFocus ? -1 : 0"
+    [transitionTrigger]="tabService.tabsVisible()"
+    (keydown.arrowDown)="tabGroupsArrowDown(); $event.preventDefault()"
+    (keydown.arrowUp)="tabGroupsArrowUp(); $event.preventDefault()"
+    (focusin)="trapFocusInTablist()"
+    (focusout)="resetTabIndex()"
+    (transitionEnd)="tabsetFocus()"
+  >
+    <ng-content />
+  </div>
+  @if (maintainTabContent || tabService.contentVisible()) {
+    <div
+      #contentContainerWrapper
+      [class]="'sky-vertical-tabset-content ' + verticalTabsetContentCssClass"
+      [class.sky-animation-slide-enter-right]="tabService.isMobile()"
+      [ngClass]="{
+        'sky-vertical-tabset-content-hidden': !tabService.contentVisible()
+      }"
+      (focusin)="resetTabIndex()"
+    >
+      <div #skySideContent></div>
+      @if (!tabService.tabsVisible()) {
+        <button
+          class="sky-btn sky-btn-primary sky-vertical-tabset-show-tabs-btn"
+          type="button"
+          (click)="tabService.showTabs()"
+        >
+          <sky-icon iconName="chevron-left" />
+          {{ showTabsText }}
+        </button>
+      }
+    </div>
+  }
+</div>

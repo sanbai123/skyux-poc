@@ -1,0 +1,39 @@
+<sky-modal class="lookup-custom-picker-modal" headingText="Names">
+  <sky-modal-content>
+    @if (peopleForm(); as peopleForm) {
+      <form [formGroup]="peopleForm">
+        <sky-selection-box-grid>
+          @for (person of people(); track person.name; let i = $index) {
+            <sky-selection-box [control]="checkbox">
+              <sky-icon iconName="person" />
+              <sky-selection-box-header>
+                {{ person.name }}
+              </sky-selection-box-header>
+              <sky-selection-box-description>
+                {{ person.formal }}
+              </sky-selection-box-description>
+              <sky-checkbox
+                #checkbox
+                labelHidden
+                [formControl]="peopleForm.controls.people.at(i)"
+                [labelText]="person.name"
+              />
+            </sky-selection-box>
+          }
+        </sky-selection-box-grid>
+      </form>
+    } @else {
+      <div class="wait-container">
+        <sky-wait [isWaiting]="true" />
+      </div>
+    }
+  </sky-modal-content>
+  <sky-modal-footer>
+    <sky-button
+      buttonStyle="primary"
+      data-sky-id="custom-picker-save-button"
+      labelText="Save"
+      (buttonClick)="save()"
+    />
+  </sky-modal-footer>
+</sky-modal>

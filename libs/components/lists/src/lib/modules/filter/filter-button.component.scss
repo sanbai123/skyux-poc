@@ -1,0 +1,101 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+
+.sky-filter-btn-active,
+.sky-filter-btn-active:hover,
+.sky-filter-btn-active:focus {
+  color: $sky-highlight-color-success;
+  border: 2px solid $sky-highlight-color-success;
+  padding: 5px 11px; /* offset the thicker border to avoid button size change */
+}
+
+.sky-filter-btn-active:hover,
+.sky-filter-btn-active:focus {
+  color: $sky-text-color-default;
+}
+
+@include mixins.sky-theme-modern {
+  .sky-filter-btn-active,
+  .sky-filter-btn-active:hover,
+  .sky-filter-btn-active:focus {
+    background-color: var(--sky-color-background-selected-soft);
+    border: none;
+    box-shadow: inset 0 0 0 var(--sky-border-width-selected-s)
+      var(--sky-color-border-selected);
+    color: var(--sky-color-text-selected);
+    padding: var(--sky-comp-button-space-inset-top)
+      var(
+        --sky-comp-override-button-padding-right,
+        var(--sky-comp-button-space-inset-right)
+      )
+      var(--sky-comp-button-space-inset-bottom)
+      var(
+        --sky-comp-override-button-padding-left,
+        var(--sky-comp-button-space-inset-left)
+      );
+
+    sky-icon {
+      color: var(--sky-color-icon-selected);
+    }
+
+    &:hover {
+      box-shadow: inset 0 0 0 var(--sky-border-width-action-hover)
+        var(--sky-color-border-selected);
+    }
+
+    &:active,
+    &.sky-btn-active {
+      box-shadow: inset 0 0 0 var(--sky-border-width-action-active)
+        var(--sky-color-border-selected);
+      background-image: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &:not(:active) {
+        box-shadow: inset 0 0 0 var(--sky-border-width-action-focus)
+          var(--sky-color-border-selected);
+      }
+    }
+
+    &.sky-btn-disabled,
+    &[disabled] {
+      &,
+      &:hover,
+      &:focus-visible,
+      &.sky-btn-focus,
+      &:active,
+      &.sky-btn-active {
+        background-color: var(--sky-color-background-action-secondary-disabled);
+        box-shadow: inset 0 0 0 var(--sky-border-width-action-disabled)
+          var(--sky-color-border-action-secondary-disabled);
+        color: var(--sky-color-text-deemphasized);
+
+        sky-icon {
+          color: var(--sky-color-icon-deemphasized);
+        }
+      }
+    }
+  }
+}
+
+@include mixins.sky-host-responsive-container-xs-min() {
+  .sky-filter-btn-text {
+    display: none;
+  }
+
+  .sky-filter-btn ::ng-deep .sky-dropdown-caret {
+    display: none;
+  }
+}
+
+@include mixins.sky-host-responsive-container-sm-min() {
+  .sky-filter-btn-text {
+    display: inline;
+  }
+
+  .sky-filter-btn ::ng-deep .sky-dropdown-caret {
+    display: inline-block;
+  }
+}

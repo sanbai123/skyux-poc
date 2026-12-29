@@ -1,0 +1,49 @@
+<sky-toolbar data-sky-id="sectioned-toolbar">
+  <sky-toolbar-section data-sky-id="top-section">
+    <sky-toolbar-item data-sky-id="toolbar-item-1">
+      <sky-button
+        buttonStyle="primary"
+        data-sky-id="toolbar-button-1"
+        labelText="Button 1"
+        (buttonClick)="onButtonClicked('Button 1')"
+      />
+    </sky-toolbar-item>
+    <sky-toolbar-item data-sky-id="toolbar-item-2">
+      <sky-button
+        labelText="Button 2"
+        (buttonClick)="onButtonClicked('Button 2')"
+      />
+    </sky-toolbar-item>
+    <sky-toolbar-view-actions>
+      <sky-button
+        data-sky-id="expand-button"
+        iconName="chevron-double-down"
+        labelHidden
+        labelText="Sort descending"
+        (buttonClick)="onButtonClicked('Expand')"
+      />
+      <sky-button
+        iconName="chevron-double-up"
+        labelHidden
+        labelText="Sort ascending"
+        (buttonClick)="onButtonClicked('Collapse')"
+      />
+    </sky-toolbar-view-actions>
+  </sky-toolbar-section>
+  <sky-toolbar-section data-sky-id="bottom-section">
+    <sky-toolbar-item data-sky-id="sort-button">
+      <sky-button
+        iconName="arrow-sort"
+        labelText="Sort"
+        (buttonClick)="onButtonClicked('Sort')"
+      />
+    </sky-toolbar-item>
+    <sky-toolbar-item data-sky-id="filter-button">
+      <sky-button
+        iconName="filter"
+        labelText="Filter"
+        (buttonClick)="onButtonClicked('Filter')"
+      />
+    </sky-toolbar-item>
+  </sky-toolbar-section>
+</sky-toolbar>

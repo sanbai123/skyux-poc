@@ -1,0 +1,92 @@
+@use '../../variables' as *;
+
+.sky-theme-modern {
+  // Ensure you replace any usages of these within the monorepo.
+  // If any must remain (like viewkeeper), find a new home for them and adopt the component naming convention.
+
+  /* color */
+  // We are setting this custom property (and using this) in multiple places as a component custom property variable.
+  // Remove it and create a new token following the proper comp variable naming convention.
+  --sky-background-color-page-default: var(--sky-color-background-page);
+  --sky-background-color-container-default: var(
+    --sky-color-background-container-base
+  );
+  --sky-background-color-neutral-light: var(--sky-color-background-page);
+  --sky-background-color-primary-dark: var(
+    --sky-color-background-action-primary-base
+  );
+  --sky-background-color-disabled: var(
+    --sky-color-background-action-primary-disabled
+  );
+  --sky-background-color-selected: var(--sky-color-background-selected-soft);
+  --sky-background-color-info: var(--sky-color-background-container-info);
+  --sky-background-color-info-light: var(--sky-color-background-selected-soft);
+  --sky-background-color-success: var(--sky-color-background-container-success);
+  --sky-background-color-warning: var(--sky-color-background-container-warning);
+  --sky-background-color-danger: var(--sky-color-background-container-danger);
+  --sky-background-color-danger-dark: var(
+    --sky-color-background-action-danger-base
+  );
+
+  --sky-border-color-neutral-medium: var(--sky-color-border-container-base);
+  --sky-border-color-neutral-medium-dark: var(--sky-color-border-switch-base);
+
+  --sky-category-color-green: var(--sky-color-category-green);
+  --sky-category-color-teal: var(--sky-color-category-teal);
+  --sky-category-color-purple: var(--sky-color-category-purple);
+  --sky-category-color-orange: var(--sky-color-category-orange);
+  --sky-category-color-blue: var(--sky-color-category-blue);
+  --sky-category-color-yellow: var(--sky-color-category-yellow);
+  --sky-category-color-red: var(--sky-color-category-red);
+
+  --sky-highlight-color-info: var(--sky-color-border-info);
+  --sky-highlight-color-success: var(--sky-color-border-success);
+  --sky-highlight-color-warning: var(--sky-color-border-warning);
+  --sky-highlight-color-danger: var(--sky-color-border-danger);
+
+  --sky-text-color-default: var(--sky-color-text-default);
+  --sky-text-color-deemphasized: var(--sky-color-text-deemphasized);
+  --sky-text-color-on-dark: var(--sky-color-text-inverse);
+  --sky-text-color-action-primary: var(--sky-color-text-action);
+  --sky-text-color-action-primary-hover: darken(
+    var(--sky-color-text-action),
+    10%
+  );
+
+  /* margin */
+  --sky-margin-inline-xs: #{$sky-theme-modern-margin-inline-xs};
+  --sky-margin-inline-sm: #{$sky-theme-modern-margin-inline-sm};
+  --sky-margin-inline-lg: #{$sky-theme-modern-margin-inline-lg};
+  --sky-margin-inline-xl: #{$sky-theme-modern-margin-inline-xl};
+  --sky-margin-inline-xxl: #{$sky-theme-modern-margin-inline-xxl};
+
+  --sky-margin-stacked-xs: #{$sky-theme-modern-margin-stacked-xs};
+  --sky-margin-stacked-sm: #{$sky-theme-modern-margin-stacked-sm};
+  --sky-margin-stacked-lg: #{$sky-theme-modern-margin-stacked-lg};
+  --sky-margin-stacked-xl: #{$sky-theme-modern-margin-stacked-xl};
+  --sky-margin-stacked-xxl: #{$sky-theme-modern-margin-stacked-xxl};
+
+  /* padding */
+  --sky-padding-even-md: #{$sky-theme-modern-space-md};
+  --sky-padding-even-xl: #{$sky-theme-modern-space-xl};
+  --sky-padding-half: #{$sky-padding-half};
+
+  /* component colors */
+  --sky-background-color-input-selected: var(
+    --sky-color-background-selected-soft
+  );
+  --sky-background-color-item-selected: var(
+    --sky-color-background-selected-soft
+  );
+
+  /* headings */
+  --sky-theme-modern-font-heading-4-weight: var(--sky-font-style-heading-4);
+  --sky-theme-modern-font-heading-5-weight: var(--sky-font-style-heading-5);
+
+  /* switch */
+  --sky-switch-size: #{$sky-switch-size-modern};
+
+  /* viewkeeper */
+  --sky-viewkeeper-opacity: 1;
+  --sky-viewkeeper-box-shadow: var(--modern-shadow-size-3);
+}

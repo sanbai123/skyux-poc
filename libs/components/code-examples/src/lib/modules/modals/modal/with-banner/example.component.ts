@@ -1,0 +1,36 @@
+import { Component, DestroyRef, inject } from '@angular/core';
+import { SkyButton } from '@skyux/forms';
+import { SkyModalInstance, SkyModalService } from '@skyux/modals';
+
+import { ModalComponent } from './modal.component';
+
+/**
+ * @title Modal with banner
+ */
+@Component({
+  selector: 'app-modals-modal-with-banner-example',
+  imports: [SkyButton],
+  template: `<sky-button
+    ariaHasPopup="dialog"
+    labelText="Open modal example"
+    (buttonClick)="openModal()"
+  />`,
+})
+export class ModalsModalBasicWithBannerExampleComponent {
+  readonly #instances: SkyModalInstance[] = [];
+  readonly #modalSvc = inject(SkyModalService);
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      this.#instances.forEach((i) => {
+        i.close();
+      });
+    });
+  }
+
+  protected openModal(): void {
+    const instance = this.#modalSvc.open(ModalComponent);
+
+    this.#instances.push(instance);
+  }
+}

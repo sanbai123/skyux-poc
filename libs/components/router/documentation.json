@@ -1,0 +1,31 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "href": {
+      "summary": "The href directive creates links to other applications and hides the link or displays unlinked text when users cannot access the destination.",
+      "development": {
+        "docsIds": [
+          "SkyHrefModule",
+          "SkyHrefDirective",
+          "SkyHrefResolverService",
+          "SkyHrefResolver",
+          "SkyHref",
+          "SkyHrefChange",
+          "SkyHrefQueryParams",
+          "SkyHrefResolverArgs"
+        ],
+        "primaryDocsId": "SkyHrefModule"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyHrefHarness",
+          "SkyHrefHarnessFilters",
+          "SkyHrefTestingModule"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": ["RouterHrefBasicExampleComponent"]
+      }
+    }
+  }
+}

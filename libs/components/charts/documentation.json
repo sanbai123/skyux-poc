@@ -1,0 +1,139 @@
+{
+  "$schema": "../manifest-generator/documentation-schema.json",
+  "groups": {
+    "chart-bar": {
+      "summary": "Bar charts provide a simple, declarative way to visualize categorical data.",
+      "development": {
+        "docsIds": [
+          "SkyChart",
+          "SkyChartAxisCategory",
+          "SkyChartAxisValue",
+          "SkyChartBar",
+          "SkyChartBarSeries",
+          "SkyChartBarOrientation",
+          "SkyChartBarSeriesLayout",
+          "SkyChartBarSeriesValue",
+          "SkyChartDataPointClickArgs",
+          "SkyChartHeadingLevel",
+          "SkyChartHeadingStyle",
+          "SkyChartValueFormat",
+          "SkyChartValueScaleType"
+        ],
+        "primaryDocsId": "SkyChart"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyChartBarHarness",
+          "SkyChartBarHarnessFilters",
+          "SkyChartHarness",
+          "SkyChartHarnessFilters",
+          "SkyChartDataPointHarness",
+          "SkyChartDataPointHarnessFilters",
+          "SkyChartLegendItemHarness",
+          "SkyChartLegendItemHarnessFilters",
+          "SkyChartTableModalHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ChartsChartBarBasicExample",
+          "ChartsChartBarHorizontalExample",
+          "ChartsChartBarMultipleSeriesExample",
+          "ChartsChartBarStackedExample",
+          "ChartsChartBarGroupedStackedExample",
+          "ChartsChartBarFloatingExample",
+          "ChartsChartBarFloatingMultipleSeriesExample",
+          "ChartsChartBarHiddenLabelsExample",
+          "ChartsChartBarLogarithmicExample",
+          "ChartsChartBarValueBoundsExample",
+          "ChartsChartBarValueFormatExample",
+          "ChartsChartBarAsyncExample",
+          "ChartsChartBarDataPointClickExample"
+        ]
+      }
+    },
+    "chart-line": {
+      "summary": "Line charts provide a simple, declarative way to show how values change across ordered categories, such as time periods.",
+      "development": {
+        "docsIds": [
+          "SkyChart",
+          "SkyChartAxisCategory",
+          "SkyChartAxisCategoryTime",
+          "SkyChartAxisValue",
+          "SkyChartLine",
+          "SkyChartLineSeries",
+          "SkyChartLineSeriesValue",
+          "SkyChartDataPointClickArgs",
+          "SkyChartHeadingLevel",
+          "SkyChartHeadingStyle",
+          "SkyChartTimeUnit",
+          "SkyChartValueFormat",
+          "SkyChartValueScaleType"
+        ],
+        "primaryDocsId": "SkyChart"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyChartLineHarness",
+          "SkyChartLineHarnessFilters",
+          "SkyChartHarness",
+          "SkyChartHarnessFilters",
+          "SkyChartDataPointHarness",
+          "SkyChartDataPointHarnessFilters",
+          "SkyChartLegendItemHarness",
+          "SkyChartLegendItemHarnessFilters",
+          "SkyChartTableModalHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ChartsChartLineBasicExample",
+          "ChartsChartLineAsyncExample",
+          "ChartsChartLineMultipleSeriesExample",
+          "ChartsChartLineEmphasizedExample",
+          "ChartsChartLineGapsExample",
+          "ChartsChartLineTimeScaleExample",
+          "ChartsChartLineValueFormatExample",
+          "ChartsChartLineDataPointClickExample"
+        ]
+      }
+    },
+    "chart-pie": {
+      "summary": "Pie charts provide a simple, declarative way to show how parts make up a whole.",
+      "development": {
+        "docsIds": [
+          "SkyChart",
+          "SkyChartPie",
+          "SkyChartPieSlice",
+          "SkyChartPieDisplayMode",
+          "SkyChartDataPointClickArgs",
+          "SkyChartHeadingLevel",
+          "SkyChartHeadingStyle",
+          "SkyChartValueFormat"
+        ],
+        "primaryDocsId": "SkyChart"
+      },
+      "testing": {
+        "docsIds": [
+          "SkyChartPieHarness",
+          "SkyChartPieHarnessFilters",
+          "SkyChartHarness",
+          "SkyChartHarnessFilters",
+          "SkyChartDataPointHarness",
+          "SkyChartDataPointHarnessFilters",
+          "SkyChartLegendItemHarness",
+          "SkyChartLegendItemHarnessFilters",
+          "SkyChartTableModalHarness"
+        ]
+      },
+      "codeExamples": {
+        "docsIds": [
+          "ChartsChartPieBasicExample",
+          "ChartsChartPieDonutExample",
+          "ChartsChartPieAsyncExample",
+          "ChartsChartPieDataPointClickExample"
+        ]
+      }
+    }
+  }
+}

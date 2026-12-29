@@ -1,0 +1,136 @@
+@use 'libs/components/theme/src/lib/styles/mixins' as mixins;
+@use 'libs/components/theme/src/lib/styles/variables' as *;
+@use 'libs/components/theme/src/lib/styles/compat-tokens-mixins' as compatMixins;
+
+@include compatMixins.sky-default-overrides('.sky-inline-form') {
+  --sky-override-inline-form-background-color: #{$sky-background-color-neutral-light};
+  --sky-override-inline-form-border: 1px solid
+    #{$sky-border-color-neutral-medium};
+  --sky-override-inline-form-box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.3);
+  --sky-override-inline-form-button-margin-right: #{$sky-margin-stacked-compact};
+  --sky-override-inline-form-padding: #{$sky-padding-even-default};
+  --sky-override-inline-form-footer-margin-top: #{$sky-margin-stacked-separate};
+}
+
+.sky-inline-form {
+  // The background rule can be removed when default theme support is dropped as it comes from the `sky-box` class.
+  background: var(
+    --sky-override-inline-form-background-color,
+    var(--sky-color-background-container-base)
+  );
+  // Box shadow and border rules can be removed when default support is dropped as it will come from the `sky-elevation-1-bordered` class.
+  border: var(
+    --sky-override-inline-form-border,
+    var(--sky-border-style-elevation) var(--sky-border-width-container-base)
+      var(--sky-color-border-container-base)
+  );
+  box-shadow: var(
+    --sky-override-inline-form-box-shadow,
+    var(--sky-elevation-raised-100)
+  );
+  // Padding rule can be removed when default is removed as it will come from the `sky-padding-even-md` class
+  padding: var(
+    --sky-override-inline-form-padding,
+    var(--sky-comp-inline_form-space-inset-top)
+      var(--sky-comp-inline_form-space-inset-right)
+      var(--sky-comp-inline_form-space-inset-bottom)
+      var(--sky-comp-inline_form-space-inset-left)
+  );
+  width: 100%;
+
+  .sky-inline-form-footer {
+    margin-top: var(
+      --sky-override-inline-form-footer-margin-top,
+      var(--sky-space-gap-form-xl)
+    );
+    // Set on the wrapper, not on .sky-btn-link alone: also covers any a or
+    // .sky-btn-link-inline a consumer projects into this footer.
+    --sky-comp-override-link-text-decoration-line: var(
+      --sky-font-text_decoration-standalone_link-base
+    );
+    --sky-comp-override-link-text-decoration-line-hover: var(
+      --sky-font-text_decoration-standalone_link-hover
+    );
+    --sky-comp-override-link-text-decoration-line-active: var(
+      --sky-font-text_decoration-standalone_link-active
+    );
+    --sky-comp-override-link-text-decoration-line-focus: var(
+      --sky-font-text_decoration-standalone_link-focus
+    );
+    --sky-comp-override-link-text-decoration-line-disabled: var(
+      --sky-font-text_decoration-standalone_link-disabled
+    );
+    --sky-comp-override-inline-link-text-decoration-line: var(
+      --sky-font-text_decoration-standalone_link-base
+    );
+    --sky-comp-override-inline-link-text-decoration-line-hover: var(
+      --sky-font-text_decoration-standalone_link-hover
+    );
+    --sky-comp-override-inline-link-text-decoration-line-active: var(
+      --sky-font-text_decoration-standalone_link-active
+    );
+    --sky-comp-override-inline-link-text-decoration-line-focus: var(
+      --sky-font-text_decoration-standalone_link-focus
+    );
+    --sky-comp-override-inline-link-text-decoration-line-disabled: var(
+      --sky-font-text_decoration-standalone_link-disabled
+    );
+
+    button {
+      margin: 0
+        var(
+          --sky-override-inline-form-button-margin-right,
+          var(--sky-space-gap-action_group-m)
+        )
+        0 0;
+    }
+  }
+}
+
+// When the read-only content re-enters after closing the form, fade it in.
+.sky-slide-dissolve-first {
+  @starting-style {
+    opacity: 0;
+  }
+
+  transition-property: opacity;
+  transition-duration: var(--sky-global-duration-short);
+  transition-timing-function: ease-in;
+}
+
+// When the form enters, expand height first, then fade in opacity (sequential).
+// When the form leaves, snap opacity to 0 immediately, then collapse height.
+.sky-slide-dissolve-last {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+
+  // On enter: height expands (no delay), then opacity fades in after height finishes.
+  // On leave (.sky-slide-dissolve-leaving): overrides below snap opacity and collapse height.
+  transition-property: grid-template-rows, opacity;
+  transition-duration:
+    var(--sky-global-duration-medium), var(--sky-global-duration-medium);
+  transition-timing-function: ease-in, ease-in;
+  transition-delay: 0ms, var(--sky-global-duration-medium);
+
+  @starting-style {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  > .sky-inline-form {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.sky-slide-dissolve-leaving {
+  grid-template-rows: 0fr;
+  opacity: 0;
+
+  // Snap opacity immediately; height collapses while already invisible.
+  transition-property: grid-template-rows, opacity;
+  transition-duration: var(--sky-global-duration-medium), 0ms;
+  transition-timing-function: ease-in, ease-in;
+  transition-delay: 0ms, 0ms;
+}
